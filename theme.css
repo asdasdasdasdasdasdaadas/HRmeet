@@ -1,0 +1,366 @@
+:root {
+  color-scheme: light;
+  --canvas: #fff;
+  --control: #f1f2f4;
+  --highlight: #f3fccf;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --wash: #0e0f10;
+  --canvas: #191b1c;
+  --panel: var(--canvas);
+  --raised: #212325;
+  --control: #2a2d2f;
+  --surface: #252829;
+  --softBg: var(--surface);
+  --hoverBg: #343839;
+  --highlight: #30391e;
+  --selectedInk: #def981;
+  --text: #f3f5f4;
+  --ink: var(--text);
+  --secondary: #d1d5d4;
+  --muted: #a7afaf;
+  --gray: var(--muted);
+  --inverse: #101210;
+  --edge: #2e3132;
+  --border: var(--edge);
+  --line: #474d4d;
+  --strongLine: #929b98;
+  --success: #73dbaa;
+  --danger: #ff9a94;
+  --info: #9dcaff;
+  --tinted: var(--highlight);
+  --cool: #203348;
+  --warm: #452b29;
+  --fade: #191b1cec;
+  background: var(--wash);
+  scrollbar-color: var(--line) transparent;
+  accent-color: var(--lime);
+}
+[data-theme="dark"] .hrLogo {
+  filter: brightness(0) invert(1);
+}
+[data-theme="dark"]
+  :is(
+    button.lime,
+    .activityLinks .newInvites,
+    .companyBody .soft[aria-pressed="true"]
+  ) {
+  color: #141519;
+}
+[data-theme="dark"] body :is(.heroWrap .hero .runSearch, .search button.lime) {
+  background: var(--lime);
+  color: #141519;
+}
+[data-theme="dark"]
+  body
+  :is(.heroWrap .hero .runSearch, .search button.lime)
+  svg {
+  color: inherit;
+}
+[data-theme="dark"]
+  body
+  :is(.heroWrap .hero .runSearch, .search button.lime):hover {
+  background: #c2eb28;
+}
+[data-theme="dark"] body .chatFab {
+  background: var(--lime);
+  color: #141519;
+}
+[data-theme="dark"] .chatFab .chatBadge {
+  background: var(--raised);
+  color: var(--text);
+  box-shadow: 0 0 0 2px var(--wash);
+}
+[data-theme="dark"] .notice {
+  background: var(--hoverBg);
+  border: 1px solid var(--line);
+  --ink: #121315;
+}
+[data-theme="dark"] :is(input, textarea)::placeholder {
+  color: var(--muted);
+}
+[data-theme="dark"] :is(.drop, .geo, .chatPanel, .dialog) {
+  background: var(--raised);
+  border-color: #ffffff19;
+  box-shadow: 0 20px 60px #0008, 0 3px 12px #0003;
+}
+.themeChooser,
+.themeChooser > div,
+.locationHint,
+.locationHint > div,
+.detected > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.themeChooser {
+  justify-content: space-between;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.themeChooser > div {
+  background: var(--control);
+  padding: 4px;
+  gap: 2px;
+  border-radius: 16px;
+}
+body .themeChooser button,
+body .themeCycle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 34px;
+  padding: 0;
+  border-radius: 12px;
+  color: var(--gray);
+}
+body .themeChooser button:hover,
+body .themeCycle:hover {
+  color: var(--ink);
+  background: var(--canvas);
+}
+body .themeChooser button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--canvas);
+  box-shadow: 0 1px 5px #0002;
+}
+.locationHint {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  margin: 16px 0;
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  gap: 12px;
+}
+.locationHint small,
+.detect small {
+  display: block;
+  color: var(--gray);
+  font-size: 13px;
+  margin-top: 3px;
+  line-height: 1.45;
+}
+.locationHint svg {
+  flex: none;
+}
+.locationHint button,
+.detected button {
+  border-radius: 24px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+.locationHint button:hover,
+.detected button:hover {
+  background: var(--control);
+}
+body .confirmPlace,
+body .confirmPlace:hover {
+  background: var(--lime);
+  color: #141519;
+}
+body .confirmPlace:hover {
+  background: #c5ed26;
+}
+.geo .regionList {
+  min-height: 0;
+  padding: 0 4px;
+}
+.geo .regionList button[aria-pressed] {
+  border: 0;
+  min-height: 44px;
+  margin: 0;
+  text-align: left;
+}
+.geo .regionList button[aria-pressed="true"] {
+  background: var(--highlight);
+  color: var(--ink);
+  font-weight: 700;
+}
+.geo .regionList h3 {
+  margin: 16px 10px 6px;
+  font-weight: 600;
+}
+.geo .regionList .locate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-weight: 700;
+  background: transparent;
+}
+.geo .regionList .locate svg {
+  color: inherit;
+}
+.detect {
+  padding: 0 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.detected > div {
+  margin-top: 10px;
+}
+.detected button {
+  padding: 9px 12px;
+}
+@media (max-width: 540px) {
+  .locationHint {
+    padding: 13px;
+  }
+  .locationHint > div:last-child {
+    width: 100%;
+  }
+  .locationHint button {
+    flex: 1;
+    padding: 10px 6px;
+    justify-content: center;
+  }
+  .geo {
+    padding: 14px;
+    gap: 10px;
+  }
+  .geo .regionPicker {
+    gap: 8px;
+  }
+}
+[data-theme="dark"] header .bar nav .mobileCreate .navIcon {
+  color: var(--lime);
+}
+[data-theme="dark"] .wizLinks button[aria-current] span {
+  background: var(--lime);
+  color: #141519;
+}
+.bar .account .themeChooser > span {
+  display: inline;
+}
+.bar .account .themeChooser button {
+  justify-content: center;
+  justify-items: center;
+}
+.bar .account .themeChooser button svg {
+  margin: 0;
+  width: 19px;
+}
+.geo .regionList .locate:hover {
+  opacity: .78;
+}
+.geo .regionList .locate[aria-busy="true"] svg {
+  animation: locating 1s linear infinite;
+}
+@keyframes locating {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .geo .regionList .locate[aria-busy="true"] svg {
+    animation: none;
+  }
+}
+.initial,
+.check input:checked:after {
+  color: #141519;
+}
+
+/* Surfaces and emphasis in dark mode */
+[data-theme="dark"] body,
+[data-theme="dark"] .loginPage {
+  background: var(--wash);
+}
+[data-theme="dark"] body header {
+  background: #141617;
+  border-color: var(--edge);
+}
+[data-theme="dark"] .heroWrap:before {
+  background: none;
+  box-shadow: none;
+  border-image: linear-gradient(#141617, var(--wash)) fill 0 / / 0 100vmax;
+}
+[data-theme="dark"] body .heroWrap .hero form,
+[data-theme="dark"] body form.search {
+  background: var(--raised);
+  border-color: #ffffff24;
+  box-shadow: 0 8px 26px #0003;
+}
+[data-theme="dark"] body .heroWrap .hero form:focus-within,
+[data-theme="dark"] body .regionQuery:focus-within {
+  border-color: #c7e565;
+  box-shadow: 0 0 0 4px #d5fa4314;
+}
+[data-theme="dark"] body :is(button, a, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--selectedInk);
+  outline-offset: 3px;
+}
+[data-theme="dark"] body :is(input,textarea):focus {
+  caret-color: var(--lime);
+  border-color: var(--selectedInk);
+}
+[data-theme="dark"] ::selection {
+  color: var(--ink);
+  background: #465625;
+}
+[data-theme="dark"] body .overlay {
+  background: #050607ac;
+}
+[data-theme="dark"] body .heroWrap .hero .homeFilter {
+  background: var(--hoverBg);
+}
+[data-theme="dark"] body .heroWrap .hero .homeFilter:hover {
+  background: var(--line);
+}
+[data-theme="dark"] body .locationHint .confirmPlace {
+  background: var(--highlight);
+  color: var(--selectedInk);
+}
+[data-theme="dark"] body .locationHint .confirmPlace:hover {
+  background: #414d26;
+}
+[data-theme="dark"] .guestCv {
+  background: linear-gradient(140deg, #30381f, var(--canvas));
+  box-shadow: inset 0 0 0 1px #d5fa431a;
+}
+[data-theme="dark"] body .shortcuts button[aria-pressed="false"]:not(:hover) {
+  background: var(--surface);
+  color: var(--secondary);
+}
+[data-theme="dark"] body :is(
+  .homeGrid .picks .shortcuts button[aria-pressed="true"],
+  .shortcuts button[aria-pressed="true"],
+  .themeChooser button[aria-pressed="true"],
+  .threadFilters button[aria-pressed="true"],
+  .relatedModes button[aria-pressed="true"],
+  .wizLinks button[aria-current],
+  .pickBar .density[aria-pressed="true"],
+  .bar nav .active .navIcon
+) {
+  color: var(--selectedInk);
+  background: var(--highlight);
+  box-shadow: inset 0 0 0 1px #d5fa432b;
+}
+[data-theme="dark"] body .bar .account button.newResume.lime,
+[data-theme="dark"] body header .bar nav button.mobileCreate .navIcon {
+  background: #d5fa431c;
+  color: var(--selectedInk);
+}
+[data-theme="dark"] body .bar .account button.newResume.lime:hover {
+  background: #d5fa4333;
+}
+[data-theme="dark"] body .follow {
+  background: var(--control);
+  color: var(--ink);
+}
+[data-theme="dark"] body .follow:hover {
+  background: var(--hoverBg);
+}
+[data-theme="dark"] body .homeGrid .jobShelf article:hover {
+  border-color: var(--line);
+  box-shadow: 0 8px 20px #0003;
+}
+@media (min-width: 701px) {
+  [data-theme="dark"] body header .bar nav button.active {
+    background: var(--control);
+    color: var(--ink);
+  }
+}

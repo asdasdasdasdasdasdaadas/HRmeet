@@ -1,0 +1,944 @@
+:root {
+  --signal: #d5fa43;
+  --carbon: #111315;
+  --type: "Onest Variable", Arial, sans-serif;
+  --lime: var(--signal);
+  font-family: var(--type);
+  font-weight: 450;
+  letter-spacing: -0.012em;
+}
+:root:not([data-theme="dark"]) {
+  --wash: #f6f7f8;
+  --gray: #606670;
+  --border: #e3e5e8;
+}
+body :is(button, input, textarea, select, kbd),
+.heroWrap .hero kbd {
+  font-family: var(--type);
+}
+body button {
+  font-weight: 540;
+}
+body :is(h1, h2, h3) {
+  text-wrap: pretty;
+}
+body :is(h2, h3) {
+  letter-spacing: -0.035em;
+}
+body :is(.lime, .soft, .newResume, .feedMore, .runSearch) {
+  font-weight: 600;
+  border-radius: 999px;
+}
+body :is(button, a, summary):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+body :is(button, a)[aria-disabled="true"],
+body button:disabled {
+  cursor: not-allowed;
+}
+body :is(.count, .badge, .stat, .pay, .metric, .salary, time) {
+  font-variant-numeric: tabular-nums;
+}
+body:has(.firstSteps) {
+  background: var(--wash);
+}
+main:has(.firstSteps) {
+  padding-top: 0;
+}
+body .heroWrap {
+  padding: 26px 0 0;
+}
+body .heroWrap:before {
+  display: none;
+}
+body .heroWrap .hero {
+  background: linear-gradient(
+    108deg,
+    #e1ff72 0%,
+    var(--signal) 55%,
+    #c9ef33 100%
+  );
+  border-radius: 34px;
+  padding: 36px 3.5% 34px;
+  position: relative;
+}
+body .heroWrap .hero h1 {
+  font: 680 clamp(48px, 5vw, 71px)/1.06 var(--type);
+  letter-spacing: -0.06em;
+  color: var(--carbon);
+  margin: 0;
+}
+.heroPromise {
+  font-size: clamp(17px, 1.42vw, 21px);
+  line-height: 1.32;
+  color: #30351d;
+  letter-spacing: -0.023em;
+  margin: 12px 0 0;
+  font-weight: 450;
+}
+.hero .flight {
+  position: absolute;
+  z-index: -1;
+  right: 3.3%;
+  bottom: 88px;
+  top: 8%;
+  width: 48%;
+  background: url("/trajectory.webp") right bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+body .heroWrap .hero form {
+  width: 100%;
+  margin-top: 27px;
+  border-color: transparent;
+  border-radius: 22px;
+  box-shadow: 0 6px 18px #3647000b;
+}
+body .heroWrap .hero form:focus-within {
+  box-shadow: 0 0 0 3px #11131555;
+  border-color: #111315;
+}
+body .heroWrap .hero .runSearch,
+body .heroWrap .hero .homeFilter {
+  border-radius: 16px;
+}
+body .heroWrap .hero .runSearch:hover {
+  background: #33363a;
+}
+body .heroWrap + .locationHint {
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 13px 0 -7px;
+}
+.heroWrap + .locationHint small {
+  display: none;
+}
+.heroWrap + .locationHint strong {
+  font-weight: 500;
+}
+.heroWrap + .locationHint button {
+  padding: 8px 14px;
+  min-height: 36px;
+}
+.heroWrap + .locationHint .confirmPlace {
+  background: var(--canvas);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--ink);
+}
+.heroWrap + .locationHint .confirmPlace:hover {
+  background: var(--highlight);
+}
+.firstSteps {
+  margin-top: 34px;
+}
+.firstSteps h2 {
+  font-size: clamp(26px, 2.7vw, 36px);
+  margin: 0 0 20px;
+  letter-spacing: -0.045em;
+}
+.startGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.startGrid > :is(a, button) {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 8px;
+  white-space: normal;
+  text-align: left;
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 26px;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+  text-decoration: none;
+}
+.startGrid > :is(a, button):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px #161d2910;
+}
+.startGrid span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: var(--signal);
+  color: var(--carbon);
+  border-radius: 17px;
+  margin-bottom: 12px;
+}
+.startGrid > :nth-child(2) span {
+  background: #dedaff;
+}
+.startGrid > :nth-child(3) span {
+  background: #ffdfc5;
+}
+.startGrid strong {
+  font-size: clamp(19px, 1.78vw, 25px);
+  font-weight: 630;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.startGrid small {
+  font-weight: 430;
+  color: var(--gray);
+  font-size: 16px;
+  line-height: 1.46;
+  max-width: 34ch;
+}
+.startGrid > * > svg {
+  position: absolute;
+  right: 23px;
+  top: 24px;
+  transition: transform 0.2s;
+}
+.startGrid > *:hover > svg {
+  transform: translate(2px, -2px);
+}
+.startNotice,
+.startNotice a,
+.startNotice button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.startNotice {
+  margin: 24px 0;
+  flex-wrap: wrap;
+  color: var(--gray);
+  padding: 16px 0;
+}
+.startNotice a,
+.startNotice button {
+  margin-left: auto;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 560;
+}
+.startNotice a:hover,
+.startNotice button:hover {
+  opacity: .78;
+}
+.homeGrid .picks .emptyBox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 26px;
+}
+.homeGrid .emptyBox :is(h3, p) {
+  width: 100%;
+  margin: 0;
+}
+.homeGrid .emptyBox p {
+  color: var(--gray);
+}
+body .loginPage .dialog {
+  padding: clamp(20px, 3vw, 34px);
+  border-radius: 28px;
+}
+body .authBrand img.hrLogo {
+  width: 145px;
+}
+body .loginPage .dialog h2 {
+  letter-spacing: -0.04em;
+}
+body .guestTools p,
+body .guestIntro p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+body .homeGrid .jobShelf article {
+  border-radius: 24px;
+}
+body .homeGrid .jobShelf h3 {
+  letter-spacing: -0.035em;
+}
+body .homeGrid .jobShelf .bottom :is(.soft, .lime) {
+  border-radius: 999px;
+}
+@media (min-width: 901px) {
+  .heroWrap:has(~ .homeGrid .activityPanel) .hero {
+    padding-block: 26px;
+  }
+  .heroWrap:has(~ .homeGrid .activityPanel) .hero h1 {
+    font-size: 54px;
+  }
+  .heroWrap:has(~ .homeGrid .activityPanel) .heroPromise {
+    display: none;
+  }
+  .heroWrap:has(~ .homeGrid .activityPanel) .flight {
+    width: 31%;
+    bottom: 79px;
+    right: 6%;
+  }
+}
+@media (max-width: 900px) {
+  .startGrid {
+    gap: 12px;
+  }
+  .startGrid > :is(a, button) {
+    padding: 18px;
+  }
+  .startGrid small {
+    font-size: 14px;
+  }
+  .hero .flight {
+    width: 44%;
+    height: 145px;
+    top: auto;
+    bottom: 91px;
+  }
+}
+@media (max-width: 700px) {
+  body .heroWrap {
+    padding-top: 15px;
+  }
+  body .heroWrap .hero {
+    border-radius: 24px;
+    padding: 22px 12px 12px;
+  }
+  body .heroWrap .hero h1 {
+    font-size: clamp(31px, 8.5vw, 43px);
+    max-width: 55%;
+    margin-left: 7px;
+    line-height: 1;
+  }
+  .hero .flight {
+    width: 46%;
+    height: clamp(70px, 19vw, 93px);
+    bottom: 57px;
+    right: 3%;
+  }
+  .heroPromise {
+    display: none;
+  }
+  body .heroWrap .hero form {
+    margin-top: 19px;
+    border-radius: 17px;
+    gap: 4px;
+    padding: 5px;
+  }
+  body .heroWrap .hero .runSearch,
+  body .heroWrap .hero .homeFilter {
+    border-radius: 12px;
+  }
+  body .heroWrap .hero .runSearch {
+    padding-inline: 13px;
+  }
+  body .heroWrap .hero .heroQuery > svg {
+    margin-left: 3px;
+  }
+  body .heroWrap .hero input {
+    font-size: 16px;
+    min-width: 0;
+  }
+  body .heroWrap .hero input::placeholder {
+    font-size: 13px;
+  }
+  body .heroWrap + .locationHint {
+    gap: 3px 6px;
+    margin: 9px 0 0;
+    font-size: 14px;
+  }
+  .heroWrap + .locationHint > div:last-child {
+    width: auto;
+    gap: 0;
+  }
+  .heroWrap + .locationHint button {
+    padding: 8px 10px;
+    flex: none;
+    font-size: 13px;
+  }
+  .heroWrap + .locationHint > div {
+    gap: 4px;
+  }
+  .firstSteps {
+    margin-top: 22px;
+  }
+  .firstSteps h2 {
+    margin-bottom: 14px;
+  }
+  .startGrid {
+    grid-template-columns: 1fr;
+  }
+  .startGrid > :is(a, button) {
+    grid-template-columns: 44px auto;
+    gap: 4px 14px;
+    border-radius: 20px;
+    padding: 17px 36px 17px 16px;
+  }
+  .startGrid span {
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    margin: 0;
+  }
+  .startGrid > * > svg {
+    right: 12px;
+    top: 16px;
+    width: 19px;
+  }
+  .startNotice {
+    gap: 7px;
+    margin: 18px 0;
+    padding: 0;
+    font-size: 14px;
+  }
+  .startNotice a,
+  .startNotice button {
+    margin: 0 0 0 30px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 380px) {
+  body .heroWrap .hero .heroQuery > svg {
+    display: none;
+  }
+  body .heroWrap .hero input {
+    padding-left: 6px;
+  }
+  .heroWrap + .locationHint svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+body .heroWrap .hero {
+  isolation: isolate;
+}
+[data-theme="dark"] body .heroWrap .hero {
+  background: linear-gradient(115deg, #22272a, #2e3627 58%, #53652b);
+  box-shadow: inset 0 0 0 1px #ffffff12;
+}
+[data-theme="dark"] body .heroWrap .hero h1 {
+  color: #f5f7f4;
+}
+[data-theme="dark"] body .heroPromise {
+  color: #d8dfd3;
+}
+[data-theme="dark"] body .heroWrap .hero form {
+  background: #151718;
+  box-shadow: 0 3px 12px #1114;
+}
+[data-theme="dark"] body .heroWrap .hero form:focus-within {
+  border-color: var(--lime);
+}
+@media (max-width: 700px) {
+  body .heroWrap .hero h1 {
+    max-width: 48%;
+  }
+  .firstSteps {
+    margin-top: 24px;
+  }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  body .heroWrap .hero h1 {
+    font-size: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flight {
+    animation: launch 0.55s cubic-bezier(0.2, 0.7, 0.35, 1) both;
+  }
+}
+@keyframes launch {
+  from {
+    transform: translate(-5px, 8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+section.firstSteps {
+  padding: 0;
+  border-bottom: 0;
+}
+.startNotice {
+  margin: 18px 0;
+  padding: 14px 0;
+}
+body:has(.profileGrid, .inboxPage, .discoveryCard, .vacancyPage) {
+  background: var(--wash);
+}
+body
+  :is(
+    .profileGrid .person,
+    .cvgrid .cvcard,
+    .inboxPage .application,
+    .discoveryCard,
+    .vacancyPage .description
+  ) {
+  background: var(--canvas);
+  border-color: var(--border);
+}
+body .cvgrid .cvcard .paper {
+  background: var(--highlight);
+  color: var(--ink);
+  border-radius: 14px;
+}
+body .cvgrid .cvcard .p1 {
+  background: var(--control);
+}
+body .cvgrid .cvcard .paper svg {
+  transform: none;
+}
+body .cvgrid .cvcard .cvNumbers {
+  font-variant-numeric: tabular-nums;
+}
+body .cvgrid .cvcard h3 {
+  letter-spacing: -0.032em;
+}
+body .inboxPage .application {
+  border-radius: 24px;
+}
+body .inboxPage .stage {
+  font-size: 13px;
+  font-weight: 550;
+}
+body .recruitShell .talent .personCell strong {
+  letter-spacing: -0.025em;
+  font-weight: 620;
+}
+body .recruitShell .talent .searchBadge {
+  border-radius: 9px;
+}
+body .recruitShell .talent .rateNow {
+  font-weight: 600;
+}
+body .recruitShell .talentFacts {
+  color: var(--gray);
+  line-height: 1.45;
+}
+body .recruitShell .queueItem:has(.talent):focus-within {
+  border-color: var(--strongLine, #747b83);
+}
+body .recruitShell .hrHeading h1 {
+  letter-spacing: -0.045em;
+}
+@media (hover: hover) {
+  body
+    :is(
+      .cvgrid .cvcard,
+      .discoveryCard,
+      .homeGrid .jobShelf article,
+      .recruitShell .queueItem:has(.talent)
+    ) {
+    transition:
+      border-color 0.18s,
+      box-shadow 0.18s;
+  }
+  body
+    :is(
+      .cvgrid .cvcard,
+      .discoveryCard,
+      .homeGrid .jobShelf article,
+      .recruitShell .queueItem:has(.talent)
+    ):hover {
+    border-color: color-mix(in srgb, var(--ink) 24%, var(--canvas));
+    box-shadow: 0 6px 20px #11131509;
+  }
+}
+body footer .signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+body footer .signature img {
+  width: 88px;
+  height: auto;
+}
+@media (max-width: 700px) {
+  body .inboxPage .application {
+    border-radius: 19px;
+  }
+  .hero .flight {
+    height: clamp(74px, 22vw, 103px);
+  }
+  .startNotice {
+    padding: 4px 0;
+  }
+}
+@media (min-width: 500px) and (max-width: 700px) {
+  body .heroWrap .hero h1 {
+    max-width: 43%;
+    font-size: 43px;
+  }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  header .guestBar.bar .guestActions button.lime {
+    width: auto;
+    min-width: 80px;
+    padding: 0 18px;
+    font-size: 15px;
+    display: inline-flex;
+    justify-content: center;
+  }
+}
+@media (max-width: 700px) {
+  .startGrid small {
+    line-height: 1.35;
+  }
+  .startGrid > :is(a, button) {
+    padding-block: 15px;
+  }
+  .startNotice {
+    margin: 12px 0;
+  }
+}
+/* Compact identity and interaction states */
+.startGrid > :is(button, a) > span:nth-child(1) {
+  background: transparent;
+  width: 94px;
+  height: 86px;
+  margin: -8px 0 7px -6px;
+}
+.startGrid span img,
+.objectMark {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 6px #15181b16);
+}
+.startGrid span img {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.28s cubic-bezier(0.15, 0.7, 0.25, 1);
+}
+.startGrid > * > svg {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--control);
+}
+@media (hover: hover) {
+  .startGrid > :is(button, a):hover span img {
+    transform: translateY(-3px) rotate(-6deg);
+  }
+  .startGrid > :is(button, a):hover > svg {
+    color: #111315;
+    background: var(--lime);
+  }
+}
+.startGrid strong {
+  font-weight: 655;
+}
+.startGrid > :is(a, button) {
+  padding: 24px 28px 28px;
+}
+body .startGrid small {
+  line-height: 1.42;
+}
+.startGrid > :is(a, button):focus-visible {
+  outline-offset: 3px;
+}
+body .searchEmpty,
+body .blankState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: clamp(24px, 4vw, 48px) 18px;
+  background: var(--canvas);
+  border-radius: 24px;
+  overflow-wrap: anywhere;
+}
+body :is(.searchEmpty, .blankState) :is(h3, p) {
+  margin: 0;
+  max-width: 45ch;
+}
+body :is(.searchEmpty, .blankState) p {
+  font-size: 15px;
+  line-height: 1.52;
+  color: var(--gray);
+}
+body :is(.searchEmpty, .blankState) h3 {
+  font-size: clamp(21px, 2.1vw, 26px);
+}
+body .emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+body :is(.searchEmpty, .blankState) :is(button, a) {
+  margin: 4px 0 0;
+  min-height: 44px;
+}
+body .speedRule {
+  display: block;
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.45;
+  margin: 4px 0 12px;
+  color: var(--gray);
+}
+body .actualReplies {
+  row-gap: 19px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+body .actualReplies > div:nth-child(3) {
+  border: 0;
+}
+body .actualReplies > div strong {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+body .actualReplies > div span {
+  font-size: 12px;
+  line-height: 1.3;
+}
+body .replyDetails .actualReplies > div strong {
+  font-size: clamp(17px, 4.5vw, 22px);
+}
+body .replySummary .actualReplies {
+  background: var(--control);
+}
+body .replyDetails p {
+  margin-block: 10px;
+}
+.networkLost,
+#syncError {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  top: 14px;
+  padding: 14px 20px;
+  max-width: 480px;
+  width: calc(100% - 24px);
+  background: #242729;
+  color: white;
+  border: 1px solid #ffffff25;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px #0002;
+  font-size: 15px;
+}
+#syncError button {
+  margin-top: 12px;
+}
+a.skipMain {
+  position: fixed;
+  top: -150px;
+  left: 12px;
+  z-index: 100;
+  background: #d5fa43;
+  color: #111315;
+  padding: 14px 18px;
+  border-radius: 16px;
+}
+a.skipMain:focus {
+  top: 12px;
+}
+#content:focus {
+  outline: none;
+}
+/* Treat the country prefix and number as one field, on both login surfaces.
+   A contrasting border on the whole control replaces competing outlines. */
+body .auth .tel,
+body .auth input[name="pin"] {
+  border: 2px solid var(--line, #a9afb4);
+}
+body .auth .tel {
+  min-block-size: 52px;
+  gap: 8px;
+  padding-inline: 14px;
+}
+body .auth .tel > input[type="tel"] {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 48px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+body .auth .tel:focus-within,
+body .auth input[name="pin"]:focus {
+  border-color: var(--field-focus);
+  box-shadow: none;
+}
+/* Keep the visible focus on the field even when the browser applies its
+   native :focus style or a validation error takes focus back from submit. */
+body .auth input[data-focus-ring="field"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+body .auth .tel:has(input[aria-invalid="true"]):not(:focus-within),
+body .auth input[name="pin"][aria-invalid="true"]:not(:focus) {
+  border-color: var(--danger, #b43229);
+}
+@media (forced-colors: active) {
+  body .auth .tel:focus-within,
+  body .auth input[name="pin"]:focus {
+    forced-color-adjust: none;
+    color: CanvasText;
+    background: Canvas;
+    border-color: Highlight;
+  }
+}
+.auth input[name="pin"] {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-align: center;
+  font-size: 24px;
+}
+.auth .authError {
+  background: var(--warm, #fff2ef);
+  color: var(--danger, #ab2b22);
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+.auth .authInfo {
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--gray);
+}
+.auth .authRoles {
+  padding: 5px;
+}
+.auth .authRoles:before {
+  inset: 5px auto 5px 5px;
+  width: calc(50% - 5px);
+}
+.auth .authRoles button[aria-pressed="true"] {
+  font-weight: 630;
+}
+.auth .authRoles button[aria-pressed="true"] svg {
+  color: var(--ink);
+}
+.auth button:disabled {
+  opacity: 0.64;
+}
+@media (min-width: 701px) {
+  body .loginPage .dialog {
+    width: min(466px, 100%);
+    padding: 38px;
+    box-shadow: 0 14px 64px #1519210a;
+  }
+  body .authBrand img.hrLogo {
+    width: 158px;
+  }
+}
+@media (max-width: 900px) {
+  .startGrid > :is(a, button) {
+    padding: 20px;
+  }
+  .startGrid > :is(button, a) > span:nth-child(1) {
+    width: 78px;
+    height: 76px;
+    margin-left: -4px;
+  }
+  .startGrid > * > svg {
+    right: 14px;
+    top: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .startGrid > :is(a, button) {
+    grid-template-columns: 56px minmax(0, 1fr);
+    padding: 16px 34px 16px 12px;
+    gap: 4px 10px;
+  }
+  .startGrid > :is(button, a) > span:nth-child(1) {
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    align-self: center;
+  }
+  .startGrid > * > svg {
+    width: 19px;
+    height: 19px;
+    top: 16px;
+    right: 11px;
+    padding: 0;
+    background: none;
+  }
+  .startGrid strong {
+    font-size: 18px;
+  }
+  body .startGrid small {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  body .startNotice {
+    gap: 4px;
+    margin: 14px 0;
+  }
+  .startNotice :is(a, button) {
+    min-height: 36px;
+  }
+  .startNotice > svg {
+    width: 20px;
+  }
+  .startNotice > span {
+    max-width: calc(100% - 26px);
+  }
+  body .searchEmpty button {
+    padding-inline: 19px;
+  }
+  body .emptyActions {
+    flex-direction: column;
+  }
+  body .heroWrap + .locationHint button {
+    min-height: 40px;
+  }
+  body .search input,
+  body input[type="tel"],
+  body .tel input,
+  body .dialog textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 369px) {
+  .startGrid > :is(a, button) {
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding-left: 9px;
+  }
+  .startGrid > :is(button, a) > span:nth-child(1) {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Keep only the library's primary action fully opaque. */
+body .library button.createLibrary.lime {
+  background: var(--lime, #d5fa43);
+  color: #111315;
+}
+body .library button.createLibrary.lime:hover:not(:disabled) {
+  background: #c4ec38;
+}
+body .library button.createLibrary.lime:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,287 @@
+.choiceButton {
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  border-radius: 14px;
+  padding: 8px 12px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.choiceButton span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.choiceButton:focus-within {
+  outline: none;
+}
+.choiceButton:focus-visible,
+.drop button:focus-visible,
+.geo button:focus-visible {
+  outline: 2px solid var(--strongLine, #191a1d);
+  outline-offset: -2px;
+}
+.choiceButton:hover,
+.choiceButton[aria-expanded="true"] {
+  background: var(--softBg, #eff0f3);
+  color: var(--text, #17181b);
+}
+.choiceButton svg:last-child {
+  transition: transform 0.18s;
+}
+.choiceButton[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.person .choiceButton,
+.response .choiceButton {
+  width: 100%;
+  margin: 7px 0;
+  background: var(--softBg, #f4f5f7);
+}
+.person .choiceButton {
+  font-size: 14px;
+}
+.reportRange,
+.inboxTools .choiceButton {
+  display: flex;
+  align-items: center;
+}
+.inboxTools .choiceButton {
+  margin-left: auto;
+}
+.choiceList,
+.bar .account .drop,
+.geo,
+.hero .suggestions {
+  background: var(--panel, white);
+  border: 1px solid var(--edge, #e6e7ea);
+  box-shadow:
+    0 12px 42px #13141b18,
+    0 2px 6px #13141b06;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.choiceList {
+  position: fixed;
+  z-index: 20;
+  padding: 6px;
+  border-radius: 18px;
+  overflow: auto;
+  animation: choiceIn 0.15s ease-out;
+}
+.choiceList [role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.choiceList .pointed,
+.choiceList [role="option"]:hover,
+.drop button:focus-visible {
+  background: var(--softBg, #f4f5f7);
+}
+.choiceList [aria-selected="true"] {
+  background: var(--tinted, #efffb4);
+  font-weight: 580;
+}
+.choiceList .pointed:not([aria-selected="true"]) {
+  box-shadow: inset 0 0 0 1px var(--hoverBg, #dadbe0);
+}
+.choiceList:has([role="option"]:hover)
+  .pointed:not(:hover, [aria-selected="true"]) {
+  background: var(--panel, white);
+  box-shadow: none;
+}
+.choiceList [aria-selected="true"]:hover {
+  background: var(--tinted, #e8fc9a);
+}
+@keyframes choiceIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.notice {
+  position: fixed;
+  z-index: 30;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 18px;
+  background: #1a1b1e;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  max-width: min(520px, calc(100vw - 28px));
+  width: max-content;
+  padding: 13px 12px 13px 17px;
+  font-size: 15px;
+  box-shadow: 0 8px 30px #12131924;
+  overflow: hidden;
+  animation: noticeIn 0.2s ease-out;
+}
+.notice > svg {
+  color: var(--lime);
+  stroke-width: 2.4;
+}
+.notice button {
+  font-size: 14px;
+  color: var(--lime);
+  padding: 6px;
+  flex-shrink: 0;
+  gap: 5px;
+  border-radius: 10px;
+}
+.notice button:hover {
+  background: #ffffff1a;
+}
+.notice button:last-of-type {
+  color: #e1e2e4;
+}
+.notice i {
+  position: absolute;
+  height: 2px;
+  inset: auto 0 0;
+  background: var(--lime);
+  transform-origin: left;
+}
+.notice.error > svg {
+  color: #ffafa2;
+}
+.notice.error i {
+  background: #ffafa2;
+}
+@keyframes noticeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}
+.question {
+  width: min(418px, calc(100vw - 28px));
+  padding: 0;
+  border: none;
+  border-radius: 25px;
+  background: var(--panel, white);
+  color: var(--text, #191a1d);
+  box-shadow: 0 12px 60px #15162126;
+  animation: choiceIn 0.18s ease-out;
+}
+.question::backdrop {
+  background: #12131c55;
+  backdrop-filter: blur(3px);
+}
+.question > div {
+  padding: 26px;
+}
+.question > div > svg {
+  width: 46px;
+  height: 46px;
+  color: var(--danger, #bf362a);
+  background: var(--warm, #fff0eb);
+  padding: 11px;
+  border-radius: 50%;
+}
+.question h2 {
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 16px 0 9px;
+}
+.question p {
+  margin: 0 0 22px;
+  line-height: 1.5;
+  color: var(--muted, #60626b);
+  overflow-wrap: anywhere;
+}
+.question > div > div {
+  display: flex;
+  gap: 10px;
+}
+.question button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 30px;
+}
+.acceptRisk {
+  background: #c73328;
+  color: white;
+}
+.acceptRisk:hover {
+  background: #ae271f;
+  color: white;
+}
+body:has(.question[open]) {
+  overflow: hidden;
+}
+.auth [role="alert"],
+.wizPanel [role="alert"],
+.cvIssue {
+  background: var(--softBg, #fff1ed);
+  color: var(--danger, #ac351e);
+  font-size: 14px;
+  line-height: 1.45;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+@media (max-width: 700px) {
+  .notice {
+    bottom: auto;
+    top: calc(10px + env(safe-area-inset-top));
+    padding: 10px 8px 10px 13px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .notice button:first-of-type:not(:last-of-type) svg {
+    display: none;
+  }
+  .question > div {
+    padding: 20px;
+  }
+  .inboxTools .choiceButton {
+    padding: 5px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notice,
+  .question,
+  .choiceList,
+  .bar .account .drop,
+  .geo {
+    animation: none;
+  }
+}
+.jobMenu [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: flex-start;
+  width: 100%;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text, #19191c);
+  text-decoration: none;
+}
+.jobMenu [role="menuitem"]:hover,
+.jobMenu [role="menuitem"]:focus-visible {
+  background: var(--softBg, #f3f4f6);
+  outline: none;
+}
+.jobMenu [role="menuitem"] svg {
+  color: var(--muted, #626672);
+}
+.jobMenu [role="menuitem"]:last-child {
+  margin-top: 5px;
+}
+.tools button[aria-expanded="true"] {
+  background: var(--softBg, #eff0f3);
+  color: var(--text, #17181b);
+}

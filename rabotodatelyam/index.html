@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    
+    <meta property="og:site_name" content="HRmeet">
+    <meta property="og:image" content="/share-company.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Поиск сотрудников и подбор персонала для работодателей | HRmeet
+    </title>
+    <meta
+      name="description"
+      content="HRmeet для работодателей. Подготовьте вакансию, разберите отклики и пригласите кандидатов на собеседование. Шаблоны вакансий и примеры обратной связи."
+    />
+    <meta
+      property="og:title"
+      content="HRmeet для работодателей — поиск сотрудников"
+    />
+    <meta
+      property="og:description"
+      content="Составьте вакансию с открытыми условиями и посмотрите, как работать с откликами в HRmeet."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <!--canonical-->
+    <link rel="icon" href="/hr-icon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "HRmeet для работодателей",
+        "about": { "@type": "Thing", "name": "Подбор персонала" },
+        "audience": { "@type": "Audience", "audienceType": "Работодатели" },
+        "isPartOf": { "@type": "WebSite", "name": "HRmeet", "url": "/" },
+        "inLanguage": "ru-RU"
+      }
+    </script>
+    <script>
+      try {
+        const mode = localStorage.getItem("hrmeet-theme");
+        if (["light", "dark"].includes(mode))
+          document.documentElement.dataset.theme = mode;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="../rabota/landing.css" />
+    <link rel="stylesheet" href="./employer.css" />
+    <script type="module" src="./employer.js"></script>
+  </head>
+  <body>
+    <a class="skipMain" href="#landing-content">К содержанию</a>
+    <header>
+      <a href="/rabotodatelyam/"
+        ><img class="hrMark" src="/hr-icon.svg" width="44" height="44" alt="HRmeet"
+      /></a>
+      <nav aria-label="Разделы страницы">
+        <a href="#how">Как нанимать</a><a href="#templates">Шаблоны</a
+        ><a href="#pool">Отклики</a><a href="#faq">Вопросы</a>
+      </nav>
+      <a class="employer" href="/rabota/">Ищу работу</a
+      ><a class="pill" id="login" href="/#/login/employer">Войти</a>
+    </header>
+    <main id="landing-content" tabindex="-1">
+      <section class="hero">
+        <div>
+          <div class="kicker">HRmeet для работодателей</div>
+          <h1>Найдите людей<br /><span>в свою команду</span></h1>
+          <p>
+            Покажите условия работы до отклика. Выберите, кого позвать на
+            встречу, и обсудите детали с кандидатом в чате.
+          </p>
+          <div class="heroActions">
+            <a class="pill" href="/#/employer/new">Создать вакансию ↗</a
+            ><a class="pill" href="#templates">Шаблоны вакансий ↓</a>
+          </div>
+          <small><a class="registerLink" href="/#/register/employer">Создать аккаунт работодателя</a></small>
+        </div>
+        <figure>
+          <img
+            src="./recruiter.webp"
+            width="1050"
+            height="1050"
+            alt="Рекрутер рассматривает резюме за ноутбуком"
+            fetchpriority="high"
+          />
+        </figure>
+      </section>
+      <section class="rules" id="how">
+        <h2>Что важно знать <span class="marker">до отклика</span></h2>
+        <div>
+          <div>
+            <img src="../rabota/paid.webp" width="130" height="130" alt="" />
+            <h3>Сколько платите</h3>
+            <p>
+              Укажите диапазон дохода на руки за месяц. Если оклад
+              фиксированный, впишите одинаковую сумму в оба поля. В описании
+              поясните, от чего зависит премия.
+            </p>
+          </div>
+          <div>
+            <img src="../rabota/terms.webp" width="130" height="130" alt="" />
+            <h3>Как оформляете</h3>
+            <p>
+              Выберите трудовой договор или ГПХ. Если работаете с ИП или
+              самозанятыми, отметьте это сразу. Уточните график и место работы.
+            </p>
+          </div>
+          <div>
+            <img src="../rabota/voice.webp" width="130" height="130" alt="" />
+            <h3>Как проходит отбор</h3>
+            <p>
+              Расскажите, с кем предстоит встретиться и какие этапы ждут
+              кандидата. Укажите, когда можно ожидать первый ответ.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="feature" id="templates">
+        <div>
+          <span class="kicker">Шаблоны вакансий</span>
+          <h2>С чего начать <span class="marker">описание?</span></h2>
+          <p>
+            Выберите близкую роль. Замените цифры и условия на свои, добавьте
+            задачи первой недели и расскажите, кто поможет освоиться.
+          </p>
+          <p>
+            Примеры зарплат условные. Они показывают, как объяснить расчёт
+            дохода.
+          </p>
+          <p>
+            Нажмите «Открыть в кабинете». После входа мы подставим условия
+            выбранного примера в форму. Вы сможете изменить их до сохранения.
+          </p>
+        </div>
+        <div class="samples" data-switch>
+          <div hidden role="group" aria-label="Пример вакансии">
+            <button aria-controls="coffee">Бариста</button
+            ><button aria-controls="sales">Продажи</button
+            ><button aria-controls="design">Дизайн</button>
+          </div>
+          <!--templates-->
+          <a class="pill useTemplate" href="/#/employer/new/coffee" hidden
+            >Открыть в кабинете ↗</a
+          >
+          <button class="copy" hidden>
+            Скопировать текст
+          </button><span class="srOnly" role="status" aria-atomic="true" data-copy-status></span>
+        </div>
+      </section>
+      <section id="pool" class="feature">
+        <div class="poolCard">
+          <small>Демо · Бариста в Казани</small>
+          <div class="poolTitle">
+            <h3>Отклики</h3>
+            <b id="total" aria-live="polite">3 из 3</b>
+          </div>
+          <label hidden><input type="checkbox" />Только с опытом бариста</label>
+          <div class="person">
+            <span>АВ</span>
+            <div>
+              <strong>Анна Власова</strong>
+              <p>Бариста · 2 года</p>
+              <small>Свободна с 14:00</small>
+            </div>
+          </div>
+          <div class="person" data-entry>
+            <span>ИЛ</span>
+            <div>
+              <strong>Илья Лебедев</strong>
+              <p>Официант · 8 месяцев</p>
+              <small>Готов учиться, удобны утренние смены</small>
+            </div>
+          </div>
+          <div class="person">
+            <span>МК</span>
+            <div>
+              <strong>Мария Ким</strong>
+              <p>Старший бариста · 3 года</p>
+              <small>Ищет частичную занятость</small>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="kicker">Разбор откликов</span>
+          <h2>Кого позвать <span class="marker">на встречу?</span></h2>
+          <p>
+            Допустим, вы ищете бариста на утренние смены. Попробуйте оставить
+            только тех, кто уже работал за стойкой.
+          </p>
+          <p id="poolTip" aria-live="polite">
+            У Ильи есть опыт в зале и подходящий график. Если готовы обучать,
+            стоит обсудить с ним работу.
+          </p>
+          <p>
+            Фильтр меняет только список на экране. Никто из кандидатов не
+            получит автоматический отказ.
+          </p>
+        </div>
+      </section>
+      <section id="response" class="feature">
+        <div>
+          <span class="kicker">Работа с откликами</span>
+          <h2>За решением стоит человек</h2>
+          <p>
+            Отфильтруйте отклики по опыту и откройте резюме. Фильтр помогает
+            разобрать список. Решение по каждому кандидату принимаете вы.
+          </p>
+          <p>
+            Приглашая на встречу, предложите время и формат. При отказе выберите
+            причину и объясните, какое требование оказалось решающим.
+          </p>
+        </div>
+        <div class="timeline" data-switch>
+          <small>Пример отклика · Бариста</small>
+          <h3>Анна Власова</h3>
+          <p>
+            Два года в кофейне. Обучала новых сотрудников. Может работать с
+            14:00.
+          </p>
+          <div hidden class="outcomes" role="group" aria-label="Пример решения">
+            <button aria-controls="yes">Пригласить</button
+            ><button aria-controls="no">Отказать</button>
+          </div>
+          <div id="yes">
+            <blockquote>
+              Анна, здравствуйте! Хотим обсудить ваш опыт обучения новичков. У
+              нас есть вечерние смены. Удобно созвониться в четверг в 15:00 на
+              20 минут?
+            </blockquote>
+            <small>Кандидат сможет уточнить детали в чате.</small>
+          </div>
+          <div id="no">
+            <blockquote>
+              Анна, спасибо за отклик! Сейчас нам нужен бариста на открытие
+              кофейни в 7:00. К сожалению, с вашим графиком эта смена не
+              совпадает.
+            </blockquote>
+            <small>Причина отказа — график или формат работы.</small>
+          </div>
+        </div>
+      </section>
+      <section class="feature" id="interview">
+        <div>
+          <span class="kicker">План собеседования</span>
+          <h2>Первая встреча <span class="marker">за 30 минут</span></h2>
+          <p>
+            План для управляющего кофейней. Задайте каждому кандидату одинаковые
+            основные вопросы, чтобы оценить навыки по общим критериям.
+          </p>
+        </div>
+        <div class="prompts">
+          <details open>
+            <summary>5 минут · Обсудить условия</summary>
+            <p>
+              «Смена начинается в 7:00. Первые три смены вы будете работать с
+              наставником. Насколько вам подходит такой график?»
+            </p>
+          </details>
+          <details>
+            <summary>10 минут · Узнать об опыте</summary>
+            <p>
+              «Расскажите о самой загруженной смене. Как вы распределили задачи
+              с коллегами? Что помогло справиться с очередью?»
+            </p>
+          </details>
+          <details>
+            <summary>10 минут · Разобрать ситуацию</summary>
+            <p>
+              «Гость недоволен напитком, а у кассы очередь. Что скажете гостю и
+              о чём попросите напарника?» Уточните, как кандидат проверит, что
+              проблему решили.
+            </p>
+          </details>
+          <details>
+            <summary>5 минут · Договориться об ответе</summary>
+            <p>
+              Оставьте время на вопросы кандидата. Назовите день и канал связи.
+              Например, «Я напишу вам в чат HRmeet до пятницы, даже если решение
+              задержится».
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="feature" id="company">
+        <img
+          src="../rabota/interview.webp"
+          width="1254"
+          height="1254"
+          alt="Кандидат и работодатель обсуждают резюме"
+          loading="lazy"
+        />
+        <div>
+          <span class="kicker">Страница компании</span>
+          <h2>
+            Покажите, <span class="marker">с кем</span> предстоит работать
+          </h2>
+          <p>
+            Кандидаты видят информацию о компании и открытые позиции в одном
+            месте. В кабинете можно описать компанию и настроить подборку
+            вакансий на её странице.
+          </p>
+          <div class="example">
+            <h3>Как попробовать</h3>
+            <p>
+              Войдите как работодатель и откройте раздел «Компания». Когда позиция
+              закрыта, остановите набор в кабинете.
+            </p>
+          </div>
+          <a class="pill" href="/#/login/employer">Открыть кабинет ↗</a>
+        </div>
+      </section>
+      <section id="guide">
+        <div>
+          <h2>Как кандидаты видят ваш найм</h2>
+          <img
+            src="../rabota/reply.webp"
+            width="220"
+            height="220"
+            loading="lazy"
+            alt=""
+          />
+        </div>
+        <div>
+          <small>Пример показателей работодателя</small>
+          <dl>
+            <dt>2 дня</dt>
+            <dd>
+              <h3>Медиана первого ответа</h3>
+              <p>
+                Медиана за 30 дней. Если решение задерживается, напишите
+                кандидату, когда вернётесь с новостями.
+              </p>
+            </dd>
+            <dt>92%</dt>
+            <dd>
+              <h3>Доля откликов с первым ответом</h3>
+              <p>
+                В примере 92 из 100 откликов получили первый ответ. Открытие
+                резюме и групповое уведомление не считаются ответом или решением.
+              </p>
+            </dd>
+            <dt>95%</dt>
+            <dd>
+              <h3>Индекс вежливости</h3>
+              <p>
+                19 из 20 опрошенных назвали общение уважительным. Отдельно
+                кандидаты оценивают процесс найма по пятибалльной шкале.
+              </p>
+            </dd>
+          </dl>
+        </div>
+      </section>
+      <section id="closeHiring" class="feature">
+        <div>
+          <span class="kicker">Завершение найма</span>
+          <h2>
+            Сотрудник найден.<br /><span class="marker">Что дальше?</span>
+          </h2>
+          <p>
+            Закрытие набора останавливает новые отклики. Тем, кто уже потратил
+            время на отбор, важно отдельно сообщить решение.
+          </p>
+          <small
+            >Это памятка. Отметки не меняют данные в кабинете и не отправляют
+            сообщения.</small
+          >
+        </div>
+        <div class="checklist">
+          <h3>Перед закрытием вакансии</h3>
+          <progress
+            value="0"
+            max="4"
+            aria-label="Готовность к закрытию"
+            hidden
+          ></progress>
+          <label
+            ><input type="checkbox" />Согласовали с кандидатом условия и дату
+            выхода</label
+          >
+          <label
+            ><input type="checkbox" />Ответили всем, кто ждёт решения после
+            интервью</label
+          >
+          <label
+            ><input type="checkbox" />Обновили статус кандидатов, с которыми завершили отбор</label
+          >
+          <label
+            ><input type="checkbox" />Остановили набор и обновили подборку
+            вакансий компании</label
+          >
+          <div class="checkFoot" hidden>
+            <span role="status">Готово 0 из 4</span><button>Сбросить</button>
+          </div>
+        </div>
+      </section>
+      <section id="faq">
+        <h2>Вопросы работодателей</h2>
+        <details>
+          <summary>Как создать профиль компании?</summary>
+          <p>
+            Откройте <a href="/#/register/employer">регистрацию работодателя</a>.
+            Введите название компании, имя, почту и пароль. Ознакомьтесь с документами и подтвердите их.
+            Для соискателя и работодателя можно использовать одну почту. Кабинеты раздельные.
+          </p>
+        </details>
+        <details>
+          <summary>Можно ли уже опубликовать вакансию?</summary>
+          <p>
+            Да. В кабинете укажите условия работы, проверьте карточку и нажмите «Опубликовать».
+          </p>
+        </details>
+        <details>
+          <summary>Сколько стоит размещение?</summary>
+          <p>
+            В демонстрационной версии платежей нет. Условия платного размещения
+            пока не объявлены.
+          </p>
+        </details>
+        <details>
+          <summary>Можно ли скрыть зарплату?</summary>
+          <p>
+            Нет. Для сохранения вакансии укажите минимальный и максимальный
+            доход на руки за месяц. Дополнительные выплаты опишите отдельно.
+          </p>
+        </details>
+        <details>
+          <summary>Есть ли автоматический отбор?</summary>
+          <p>
+            Вы можете отфильтровать отклики по опыту. Остальные останутся в
+            списке, их можно увидеть после сброса фильтра. Автоматических
+            отказов нет.
+          </p>
+        </details>
+        <details>
+          <summary>Как ответить кандидату после интервью?</summary>
+          <p>
+            Откройте чат по отклику и напишите, о чём договорились. Если
+            обсуждение затянулось, сообщите новую дату решения.
+          </p>
+        </details>
+      </section>
+      <section class="finish">
+        <h2>Кого вы ищете?</h2>
+        <div>
+          <a class="pill" href="/#/login/employer">Открыть кабинет ↗</a
+          ><a class="pill" href="#templates">Выбрать шаблон ↑</a>
+        </div>
+        <a href="/rabota/">Я ищу работу ↗</a>
+      </section>
+    </main>
+    <footer>
+      <a href="/rabotodatelyam/"
+        ><img src="/hrmeet.svg" width="112" alt="HRmeet" /></a
+      ><a href="/rabota/">Работа в России</a
+      ><a href="/#/login/employer">Кабинет работодателя</a
+      ><a href="#">Наверх ↑</a>
+    </footer>
+  </body>
+</html>

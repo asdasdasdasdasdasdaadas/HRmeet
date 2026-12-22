@@ -1,0 +1,43 @@
+/*
+ * Scrollable controls need their focus indicator inside the clipping area.
+ * The existing contrasting focus color remains unchanged.
+ */
+body :is(.strip > .shortcuts, .jobTabs, .regionList, .filterScroll) :is(button, a, summary):focus-visible:not(#content) {
+  outline-offset: -2px;
+}
+body .jobBoard .jobTabs > button {
+  padding-inline: 8px;
+  border-radius: 7px;
+}
+body .filterScroll section > .group {
+  padding-inline: 7px;
+  border-radius: 6px;
+}
+body .jobBoard .jobTabs > button:focus-visible:not(#content) {
+  outline-offset: -4px;
+}
+
+/* Place carousel arrows beside the scrolling lane, never on top of a chip. */
+body .strip:has(> .slide) {
+  padding-inline: 40px;
+}
+body .strip > .shortcuts {
+  scroll-padding-inline: 0;
+}
+body .strip:has(> .slide) > .shortcuts {
+  mask-image: none !important;
+}
+@media (max-width: 720px) {
+  body .strip:has(> .slide) {
+    padding-inline: 37px;
+  }
+}
+
+
+/* Keep the ring inside scrollable lists and compact popovers. */
+body :is(.threadList > button, .drop button, .jobPopover button,
+  .jobMenu [role="menuitem"], .hero .suggestions button, .wizReset,
+  .chatGuide summary):focus-visible:not(#content) {
+  outline-offset: -2px;
+  box-shadow: none;
+}

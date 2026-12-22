@@ -1,0 +1,247 @@
+.guestActions,
+.guestActions a,
+.guestActions button,
+.guestRoles button,
+.firmList .companyLink {
+  display: flex;
+  align-items: center;
+}
+.guestActions {
+  gap: 16px;
+}
+.guestActions a,
+.guestIntro a {
+  color: var(--ink);
+  font-weight: 550;
+  text-decoration: none;
+}
+.guestActions a:hover,
+.guestIntro a:hover {
+  opacity: .78;
+}
+.guestActions button.lime {
+  padding: 0 24px;
+  height: 44px;
+}
+.guestTools {
+  grid-column: 1;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.guestCv,
+.guestRoles,
+.guestIntro,
+.firmList .companyLink {
+  background: var(--panel, #fff);
+  border-radius: 24px;
+  padding: 22px;
+  border: 1px solid var(--edge, #e8e9eb);
+}
+.guestCv {
+  background: var(--highlight);
+  border: none;
+}
+.guestCv p,
+.guestIntro p {
+  line-height: 1.45;
+  color: var(--secondary, #464b53);
+  margin: 10px 0 18px;
+  font-size: 15px;
+}
+.guestTools h2,
+.homeGrid .fastFirms h2 {
+  font-size: 21px;
+  margin: 0 0 12px;
+  letter-spacing: -0.04em;
+}
+.guestCv .lime {
+  width: 100%;
+  gap: 8px;
+}
+.guestRoles button {
+  width: 100%;
+  justify-content: space-between;
+  font-size: 15px;
+  padding: 10px 0;
+  text-align: left;
+}
+.guestRoles button:hover {
+  color: var(--success, #147048);
+}
+.fastFirms .companyLink > div {
+  min-width: 0;
+}
+.fastFirms .companyLink small {
+  display: block;
+  white-space: normal !important;
+  line-height: 1.35;
+}
+.fastFirms .companyLink .logo {
+  flex: none;
+}
+.guestIntro {
+  padding: clamp(22px, 3vw, 42px);
+  margin: 32px 0;
+}
+.guestIntro > div,
+.firmList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+.guestIntro h3 {
+  font-size: 19px;
+}
+.firmList .companyLink {
+  gap: 14px;
+  text-decoration: none;
+  justify-content: flex-start;
+  font-size: 18px;
+  font-weight: 650;
+}
+.firmList .companyLink > svg {
+  margin-left: auto;
+}
+.firmList .companyLink small {
+  display: block;
+  font-size: 14px;
+  color: var(--gray);
+  margin-top: 5px;
+  font-weight: 500;
+}
+.firmList .logo {
+  flex: none;
+}
+.guestNote {
+  color: var(--gray);
+  font-size: 14px;
+  margin: 12px 0;
+}
+.guestBar .guestNav button {
+  white-space: nowrap;
+}
+.guestBar .guestNav .helpNav {
+  display: flex;
+}
+@media (max-width: 1140px) {
+  .guestActions a {
+    display: none;
+  }
+  .firmList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1000px) {
+  .guestBar .guestNav .helpNav {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .guestTools {
+    order: 2;
+    grid-template-columns: 1fr 1fr;
+  }
+  .homeGrid .fastFirms {
+    order: 3;
+  }
+  .guestActions {
+    gap: 8px;
+  }
+  .guestActions button.lime {
+    height: 38px;
+    padding: 0 17px;
+  }
+  .guestIntro > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  header .guestBar.bar {
+    gap: 8px;
+  }
+  header .guestBar.bar nav button {
+    font-size: 14px;
+    padding: 8px;
+  }
+  header .guestBar.bar nav {
+    gap: 2px;
+    margin: 0;
+  }
+  .guestActions button:first-child {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  header .guestBar.bar nav.guestNav {
+    padding-right: 5px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  header .guestBar.bar nav.guestNav button {
+    font-size: clamp(10px, 2.7vw, 12px);
+  }
+  header .guestBar.bar .location {
+    margin-left: auto;
+    max-width: 31vw;
+  }
+  .guestTools,
+  .firmList {
+    grid-template-columns: 1fr;
+  }
+  header .guestBar.bar {
+    gap: 8px;
+  }
+  .guestActions button:first-child {
+    display: none;
+  }
+}
+.guestRecent {
+  margin: 32px 0;
+}
+.guestRecent .row button {
+  color: var(--gray);
+  font-size: 14px;
+}
+.recentList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.recentList button {
+  padding: 18px;
+  background: var(--panel, #fff);
+  border-radius: 20px;
+  align-items: center;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 12px;
+  border: 1px solid var(--edge, #e8e9eb);
+}
+.recentList button:hover {
+  border-color: var(--strongLine, #aaa);
+}
+.recentList .logo {
+  flex: none;
+}
+.recentList small {
+  display: block;
+  color: var(--gray);
+  margin-top: 5px;
+  font-weight: 500;
+}
+@media (max-width: 900px) {
+  .recentList {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .recentList {
+    grid-template-columns: 1fr;
+  }
+  .guestRecent .row h2 {
+    font-size: 21px;
+  }
+}

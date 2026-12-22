@@ -1,0 +1,469 @@
+.filterTop,
+.activeFilters,
+.filterGrid label,
+.reviewNav,
+.scoreHeading,
+.reviewTabs,
+.rubric > div,
+.brandTools,
+.swatches,
+.brandPick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.filterTop {
+  padding: 18px;
+}
+.filterTop label,
+.filterTop .choiceButton,
+.filterTop .showFilters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--tint);
+  border-radius: 14px;
+  min-height: 46px;
+  padding: 0 16px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.filterTop label {
+  flex: 1;
+  min-width: 0;
+  color: var(--gray);
+}
+.filterTop label:focus-within {
+  box-shadow: inset 0 0 0 1px var(--gray);
+}
+.filterTop label input {
+  background: transparent;
+  padding: 0;
+  border: none;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 15px;
+}
+.filterTop .showFilters {
+  background: var(--ink);
+  color: var(--inverse, white);
+}
+.filterTop .showFilters[aria-expanded="true"] {
+  background: var(--highlight);
+  color: var(--ink);
+}
+.filterGrid,
+.brandFields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  padding: 18px 22px;
+  border-top: var(--hair);
+}
+.filterGrid strong,
+.brandFields b {
+  font-size: 15px;
+  display: block;
+  margin-bottom: 10px;
+}
+.filterGrid > div > div {
+  max-height: 168px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.filterGrid label,
+.brandPick {
+  font-size: 14px;
+  align-items: flex-start;
+  line-height: 1.45;
+  padding: 5px 0;
+  cursor: pointer;
+}
+.filterGrid input,
+.shareScore input,
+.brandPick input {
+  accent-color: var(--ink);
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin: 1px 0;
+}
+.activeFilters {
+  padding: 0 18px 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.activeFilters button {
+  font-size: 13px;
+  padding: 8px 11px;
+  background: var(--tint);
+  border-radius: 20px;
+}
+.activeFilters .lime {
+  background: var(--lime);
+  color: #171717;
+  margin-left: auto;
+}
+.queueActions .rateNow {
+  color: var(--ink);
+  background: var(--control);
+  font-size: 13px;
+  width: auto;
+  padding: 0 11px;
+  margin-right: 6px;
+  border-radius: 20px;
+}
+.queueActions .rateNow[data-rated="true"] {
+  background: var(--highlight);
+  color: var(--selectedInk, #364812);
+}
+body .dialog:has(.reviewWork) {
+  width: min(1080px, 96vw);
+  max-width: 96vw;
+  height: auto;
+  max-height: 94dvh;
+  padding: 24px;
+  overflow: auto;
+}
+body .overlay:has(.reviewWork) {
+  justify-items: center;
+}
+.reviewPanes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.reviewPanes > div {
+  min-width: 0;
+  max-height: calc(94dvh - 184px);
+  overflow: auto;
+  padding-right: 10px;
+  scrollbar-width: thin;
+}
+.reviewNav {
+  padding: 10px 0 14px;
+  font-size: 14px;
+}
+.reviewNav button,
+.reviewTabs button {
+  background: var(--control);
+  border-radius: 14px;
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.reviewNav button:disabled,
+.scorePane button:disabled,
+.brandBuilder button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.reviewNav button:nth-of-type(3) {
+  margin-left: auto;
+}
+.reviewPanes .reviewTitle {
+  margin-top: 0;
+}
+.reviewTabs {
+  position: sticky;
+  top: 0;
+  padding: 4px;
+  gap: 3px;
+  background: var(--control);
+  border-radius: 17px;
+  z-index: 1;
+}
+.reviewTabs button {
+  flex: 1;
+  white-space: nowrap;
+  font-size: 13px;
+  padding: 8px;
+}
+.reviewTabs button[aria-pressed="true"],
+.reviewNav button[aria-pressed="true"] {
+  background: var(--panel, white);
+  box-shadow: 0 1px 4px #0001;
+}
+.scorePane {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.scorePane > * {
+  flex: none;
+}
+.scorePane small,
+.scorePane p {
+  line-height: 1.5;
+  font-size: 14px;
+  white-space: pre-line;
+}
+.scorePane h3 {
+  margin: 0;
+  font-size: 21px;
+}
+.scoreHeading {
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.scoreHeading b {
+  background: var(--highlight);
+  padding: 7px 12px;
+  border-radius: 12px;
+}
+.rubric strong,
+.scorePane label,
+.brandFields label {
+  font-size: 14px;
+  font-weight: 620;
+}
+.rubric div {
+  margin-top: 8px;
+  gap: 7px;
+}
+.rubric button {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+}
+.rubric button:hover {
+  background: var(--control);
+}
+.rubric button[aria-pressed="true"] {
+  background: var(--lime);
+  color: #121313;
+}
+.scorePane label textarea,
+.brandFields :is(input:not([type="checkbox"]), textarea) {
+  background: var(--control);
+  border: 0;
+  width: 100%;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  line-height: 1.45;
+  margin-top: 8px;
+  min-height: 98px;
+  color: var(--ink);
+  display: block;
+}
+.scorePane .shareScore {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.candidateFeedback {
+  padding: 16px;
+  background: var(--highlight);
+  border-radius: 16px;
+  margin: 12px 0;
+}
+.candidateFeedback p,
+.companyHome .aboutFirm p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.brandBuilder {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px;
+  margin: 18px 0;
+}
+.brandTools {
+  flex-wrap: wrap;
+}
+.brandTools h2 {
+  margin: 0 auto 0 0;
+  font-size: 23px;
+}
+.brandFields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 20px 0 0;
+}
+.brandFields input:not([type="checkbox"]) {
+  min-height: 46px;
+}
+.brandFields textarea {
+  min-height: 150px;
+}
+.swatches {
+  flex-wrap: wrap;
+}
+.swatches button {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  color: #191919;
+}
+.swatches button[aria-pressed="true"] {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+.companyHome .cover {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1101px) {
+  .queueRow,
+  .queueHead {
+    grid-template-columns: 1.1fr 1.15fr minmax(110px, 0.72fr) minmax(
+        92px,
+        0.62fr
+      ) 191px;
+  }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .queueRow,
+  .queueHead {
+    grid-template-columns: 1fr 1fr 112px 102px;
+  }
+  .queueActions {
+    flex-wrap: wrap;
+  }
+  .queueActions .rateNow {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+@media (max-width: 900px) {
+  .reviewPanes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .reviewPanes > div {
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+  .filterGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .filterTop {
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 7px;
+  }
+  .filterTop label {
+    flex-basis: 100%;
+  }
+  .filterTop .choiceButton,
+  .filterTop .showFilters {
+    padding: 0 10px;
+    min-height: 41px;
+    font-size: 13px;
+    flex: auto;
+    gap: 5px;
+  }
+  .filterGrid,
+  .brandFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .activeFilters:has(.lime) {
+    position: sticky;
+    bottom: 78px;
+    background: var(--panel, white);
+    padding: 10px;
+  }
+  .queueRow .queueActions .rateNow {
+    position: absolute;
+    right: 13px;
+    bottom: 12px;
+    margin: 0;
+    height: 30px;
+  }
+  .queueRow {
+    position: relative;
+  }
+  .queueRow .dateCell {
+    grid-column: 1/-1;
+    grid-row: 4;
+    text-align: left;
+  }
+  .queueRow .stageCell {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+  .queueRow .dateCell small {
+    display: inline;
+    margin-left: 6px;
+  }
+  .queueRow .personCell {
+    padding-right: 86px;
+  }
+  body .dialog:has(.reviewWork) {
+    padding: 15px;
+  }
+  .reviewNav {
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .reviewNav button,
+  .reviewTabs button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .brandBuilder {
+    padding: 14px;
+  }
+}
+body:has(.recruitShell) .overlay {
+  z-index: 20;
+}
+.recruitShell .queueActions .rateNow {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.queueActions button {
+  flex-shrink: 0;
+}
+.filterWrap {
+  overflow: visible;
+}
+.queue:has(.filterGrid) {
+  overflow: visible;
+}
+.filterGrid label:has(input:checked) {
+  color: var(--ink);
+  font-weight: 680;
+}
+body .dialog .scorePane :is(.lime, .soft) {
+  min-height: 44px;
+}
+body .dialog .scorePane .reviewTabs button {
+  flex: 1;
+  padding: 8px 4px;
+  line-height: 1.25;
+}
+@media (min-width: 1101px) {
+  .recruitShell :is(.queueRow, .queueHead) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.12fr) 116px 96px 190px;
+  }
+}
+@media (max-width: 900px) {
+  body .dialog:has(.reviewWork) {
+    width: 100%;
+    max-width: 100%;
+    padding: 14px;
+  }
+  body .overlay:has(.reviewWork) {
+    padding: 8px;
+  }
+  .reviewPanes {
+    display: flex;
+    flex-direction: column;
+  }
+  .reviewPanes .resumePane {
+    max-height: 34dvh;
+    overflow: auto;
+    background: var(--tint);
+    padding: 12px;
+    border-radius: 16px;
+  }
+  .reviewTabs button {
+    white-space: normal;
+  }
+}

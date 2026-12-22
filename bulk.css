@@ -1,0 +1,265 @@
+.bulkBar,
+.bulkBar label,
+.bulkBar button,
+.deadlineBox > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bulkBar {
+  flex-wrap: wrap;
+  margin: 0 15px 10px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  min-height: 44px;
+}
+.bulkBar:has(.bulkReview) {
+  background: var(--tint);
+}
+.bulkBar label,
+.bulkBar button {
+  font-size: 14px;
+  font-weight: 580;
+  cursor: pointer;
+}
+.bulkBar button {
+  border-radius: 24px;
+  padding: 10px 13px;
+  background: var(--canvas);
+}
+.bulkBar label {
+  margin-right: auto;
+  min-height: 32px;
+}
+.bulkBar button.bulkReview {
+  background: var(--lime);
+  color: #171717;
+}
+.bulkBar button:hover {
+  box-shadow: inset 0 0 0 1px var(--strongLine, #aaa);
+}
+.bulkBar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.queueItem[data-bulk="true"] {
+  position: relative;
+}
+.queueItem[data-bulk="true"] .talent {
+  padding-left: 50px;
+}
+.queueItem[data-selected="true"] .talent {
+  background: color-mix(in srgb, var(--highlight) 53%, var(--canvas));
+}
+.pickCandidate {
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+}
+.bulkBar input[type="checkbox"],
+.pickCandidate input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--lime);
+}
+.deadlineBox {
+  background: var(--canvas);
+  color: var(--ink);
+  border: 0;
+  border-radius: 25px;
+  padding: 25px;
+  width: min(460px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.deadlineBox::backdrop {
+  background: #10111366;
+  backdrop-filter: blur(4px);
+}
+.deadlineBox > div {
+  justify-content: space-between;
+}
+.deadlineBox h2 {
+  margin: 0;
+}
+.deadlineBox p,
+.deadlineBox li {
+  font-size: 15px;
+  line-height: 1.45;
+}
+.deadlineBox ul {
+  margin: 10px 0 16px;
+  padding: 0;
+  max-height: 160px;
+  overflow: auto;
+}
+.deadlineBox li {
+  list-style: none;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.deadlineBox label {
+  display: block;
+}
+.deadlineBox input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--control);
+  color: inherit;
+  border: 0;
+}
+.deadlineBox button.lime {
+  width: 100%;
+  margin-top: 15px;
+  justify-content: center;
+  min-height: 46px;
+  background: var(--lime);
+  color: #151515;
+}
+.messageSample,
+.rejectionNote {
+  background: var(--tint, var(--control));
+  padding: 16px;
+  border-radius: 17px;
+  overflow-wrap: anywhere;
+}
+.rejectionNote strong,
+.rejectionNote small {
+  display: block;
+  margin: 0 0 6px;
+}
+.rejectionNote p,
+.reviewLetter {
+  white-space: pre-line;
+}
+.rejectionNote p {
+  line-height: 1.5;
+  margin: 6px 0 14px;
+}
+.rejectionNote p:last-child {
+  margin-bottom: 0;
+}
+.decisionForm small {
+  line-height: 1.5;
+  margin: 0;
+}
+.decisionForm [role="alert"],
+.deadlineBox [role="alert"] {
+  color: var(--danger, #af3229);
+}
+@media (max-width: 800px) {
+  .queueItem[data-bulk="true"] .talent {
+    padding-left: 16px;
+  }
+  .queueItem[data-bulk="true"] .personCell {
+    padding-left: 29px;
+  }
+  .pickCandidate {
+    top: 19px;
+    left: 0;
+  }
+  .bulkBar {
+    margin: 0 8px 8px;
+  }
+  .bulkBar button {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .bulkBar label {
+    flex: 1 0 70%;
+  }
+  .bulkBar > button[aria-label] {
+    order: -1;
+  }
+  .bulkBar > button.bulkReview {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.recruitShell .queueItem[data-bulk="true"] .queueRow.talent {
+  padding-left: 50px;
+}
+@media (max-width: 800px) {
+  .recruitShell .queueItem[data-bulk="true"] .queueRow.talent {
+    padding-left: 16px;
+  }
+  .recruitShell .queueItem[data-bulk="true"] .queueRow.talent .personCell {
+    padding-left: 28px;
+  }
+  .bulkBar button {
+    flex: 1;
+    padding: 8px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .bulkBar button[aria-label] {
+    flex: none;
+  }
+  .bulkBar button.bulkReview {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 800px) {
+  .bulkBar:has(.bulkReview) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: relative;
+  }
+  .bulkBar label,
+  .bulkBar button.bulkReview {
+    grid-column: 1/-1;
+  }
+  .bulkBar button[aria-label] {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+  }
+  .bulkBar button {
+    min-width: 0;
+    white-space: normal;
+    min-height: 40px;
+  }
+  .bulkBar button svg {
+    flex: none;
+  }
+}
+.bulkBar .noticeRule {
+  flex-basis: 100%;
+  grid-column: 1/-1;
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 4px;
+}
+.listedTerms {
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 12px;
+  border-left: 3px solid var(--lime);
+  background: var(--control);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.deadlineBox summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.deadlineBox li p {
+  font-size: 14px;
+  line-height: 1.45;
+}

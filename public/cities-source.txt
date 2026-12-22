@@ -1,0 +1,1 @@
+City centres: https://github.com/pensnarik/russian-cities (based on Wikipedia, https://creativecommons.org/licenses/by-sa/4.0/). Adapted to include names and coordinates only, with disambiguation of duplicate names.

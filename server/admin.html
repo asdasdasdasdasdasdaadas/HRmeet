@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/admin/hr-icon.svg" />
+    <title>HRmeet · Администрирование</title>
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <link rel="stylesheet" href="/admin/feed-ad.css" />
+    <script defer src="/admin/admin.js"></script>
+  </head>
+  <body>
+    <a class="skipMain" href="#auth">К содержанию</a>
+    <header>
+      <a href="/" title="К сервису"
+        ><img width="44" height="44" src="/admin/hr-icon.svg" alt="HRmeet" /></a
+      ><span>Администрирование</span><strong id="person"></strong
+      ><button hidden id="exit">Выйти</button>
+    </header>
+    <main id="auth" hidden tabindex="-1" aria-labelledby="signin-title">
+      <form id="signin">
+        <svg aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+        >
+          <path d="M12 2 3.5 5.5V11Q4 19 12 22Q20 19 20.5 11V5.5Z" />
+          <path d="m8 12 3 3 5-6" />
+        </svg>
+        <h1 id="signin-title" tabindex="-1">Вход в панель</h1>
+        <p>Для сотрудников HRmeet</p>
+        <label
+          >Логин<input
+            required
+            name="login"
+            autocomplete="username"
+            maxlength="40"
+            autocapitalize="none"
+            pattern="[a-zA-Z][a-zA-Z0-9._\-]{2,39}"
+        /></label>
+        <label
+          >Пароль<input
+            required
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            maxlength="200"
+        /></label>
+        <label
+          >Код из приложения<input
+            required
+            name="code"
+            aria-describedby="code-hint"
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            placeholder="6 цифр"
+            autocomplete="off"
+        /></label>
+        <span class="srOnly" id="code-hint">6 цифр из приложения для аутентификации</span>
+        <button class="primary">Войти</button>
+        <small>После 15 минут бездействия потребуется повторный вход.</small>
+        <div role="alert" id="err"></div>
+      </form>
+    </main>
+    <main id="desk" hidden tabindex="-1" aria-labelledby="heading">
+      <nav aria-label="Разделы модерации"></nav>
+      <section>
+        <div class="row">
+          <div class="deskTitle">
+            <h1 id="heading" tabindex="-1"></h1>
+            <span id="onlineNow" hidden title="Браузеры, в которых сайт был виден за последнюю минуту">
+              <i aria-hidden="true"></i>Сейчас онлайн <b>—</b>
+            </span>
+          </div>
+          <div class="tools">
+            <div id="period" role="group" aria-label="Период статистики" hidden>
+              <button data-days="7">7 дней</button>
+              <button data-days="14">14 дней</button>
+              <button data-days="30">30 дней</button>
+            </div>
+            <button id="refresh">Обновить</button>
+          </div>
+        </div>
+        <form id="filter">
+          <input
+            type="search"
+            aria-label="Поиск"
+            placeholder="Поиск в разделе"
+            maxlength="120"
+          /><button>Найти</button>
+        </form>
+        <p id="info" role="status" aria-atomic="true"></p>
+        <div id="list"></div>
+        <footer>
+          <button id="prev">Назад</button><span id="range"></span
+          ><button id="next">Далее</button>
+        </footer>
+      </section>
+    </main>
+    <template id="adEditor">
+      <div class="adLayout">
+        <form class="surface adForm">
+          <h2>Баннер на главной</h2>
+          <p>Слева под компаниями. На телефоне — после ленты вакансий.</p>
+          <label>Рекламодатель<input name="advertiser" required maxlength="60" placeholder="Название компании"></label>
+          <label>Заголовок<input name="title" required maxlength="70"></label>
+          <label>Описание<textarea name="description" rows="3" required maxlength="160"></textarea></label>
+          <label>Текст кнопки<input name="button" required maxlength="32"></label>
+          <label>Ссылка<input name="link" required maxlength="1024" placeholder="https://example.com"></label>
+          <small>HTTPS или внутренняя ссылка, например /#/vacancies</small>
+          <label>Оформление<select name="theme"><option value="lime">Лаймовое</option><option value="dark">Графитовое</option><option value="sky">Голубое</option></select></label>
+          <label class="adActive"><input type="checkbox" name="active"> Показывать на сайте</label>
+          <div role="alert"></div>
+          <button class="primary" type="submit">Сохранить</button>
+        </form>
+        <div class="adPreview">
+          <h2>Предпросмотр</h2>
+          <div class="feedAd">
+            <small></small><h2></h2><p></p><span class="adCta"></span>
+          </div>
+        </div>
+      </div>
+    </template>
+    <dialog aria-labelledby="decision-title" aria-describedby="decision-entry decision-hint">
+      <form id="decision">
+        <h2 id="decision-title"></h2>
+        <p id="decision-entry"></p>
+        <label
+          >Обоснование<textarea
+            required
+            aria-describedby="decision-hint"
+            minlength="8"
+            maxlength="600"
+            rows="5"
+            placeholder="Укажите причину решения"
+          ></textarea>
+        </label>
+        <small id="decision-hint"></small>
+        <div role="alert" aria-atomic="true"></div>
+        <div class="row">
+          <button type="button" id="cancel">Отмена</button
+          ><button class="primary">Подтвердить</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+/* Keep the search layout stable when focus moves between controls. */
+body form.search > label:first-child {
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding-inline: 12px;
+  border-radius: 12px;
+}
+body form.search > label:first-child > input {
+  min-inline-size: 0;
+}
+/* A single neutral edge follows the existing outline of the search bar. */
+body .heroWrap .hero form:has(> .heroQuery > input:focus),
+body form.search:has(> label:first-child > input:focus) {
+  outline: 2px solid var(--field-focus);
+  outline-offset: -2px;
+}
+body form.search > label:first-child > input[type="search"]:focus:not(#content) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+@media (max-width: 600px) {
+  body form.search > label:first-child {
+    padding-block: 8px;
+  }
+}

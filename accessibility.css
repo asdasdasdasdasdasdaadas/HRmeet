@@ -1,0 +1,150 @@
+/* Visible keyboard focus, readable controls and small-viewport refinements.
+   Keep the existing layout/brand; these tokens override earlier cosmetic resets. */
+.srOnly {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+}
+:root {
+  --key-ring: #324bd5;
+  --key-halo: #fff;
+}
+:root[data-theme="dark"] {
+  --key-ring: #e2fb79;
+  --key-halo: #151718;
+}
+/* Auth composites own a single 2px border on the complete field. */
+body :is(a,button,input,textarea,select,summary,[tabindex]):focus-visible:not(#content):not(:where([data-focus-ring="field"])) {
+  outline: 2px solid var(--key-ring) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--key-halo);
+}
+body :is(input[type="checkbox"],input[type="radio"]):focus-visible {
+  outline-offset: 2px;
+}
+:root[data-theme="light"] body .salaryInput {
+  color: #61666f;
+}
+:root[data-theme="light"] .salaryInput input::placeholder {
+  color: #61666f;
+  opacity: 1;
+}
+:root[data-theme="dark"] .salaryInput input::placeholder {
+  color: #b6bdc2;
+  opacity: 1;
+}
+.loginPage .loginHeading {
+  font-size: clamp(24px, 5vw, 29px);
+  margin: 0 0 16px;
+  line-height: 1.15;
+}
+.person h1 {
+  font-size: 24px;
+  margin: 0 0 10px;
+}
+.person .profileMode { font-size: 14px; }
+.jobText h2 { font-size: 19px; margin: 0; }
+body .grid aside .facetTitle,
+body .dialog .facetTitle {
+  font-size: 20px;
+  margin: 0;
+}
+.application .head h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.application .head h2 a { color: inherit; text-decoration: none; }
+.application .head h2 a:hover { opacity: .78; }
+.geo h2 { font-size: 18px; margin: 0; }
+body .repBrand button.repInline, body button.repInline { min-block-size: 24px; }
+body :is(.grid aside,.dialog) .check { min-block-size: 32px; }
+body :is(.grid aside,.dialog) .check input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+body :is(.overlay,.question) { overscroll-behavior: contain; }
+body .overlay > .dialog { scroll-padding-block: 9px; }
+/* Keep the live region mounted, without painting or reserving space. */
+body .auth .authError:empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+body .applyForm .workflowError:empty,
+body .wizPanel .workflowError:empty,
+body .vacancyError:empty { margin: 0; padding: 0; border: 0; }
+@media (max-width: 700px) {
+  .application .head h2 { font-size: 18px; }
+  body .notice { bottom: calc(76px + env(safe-area-inset-bottom)); top: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  body :is(a,button,input,textarea,select,summary,[tabindex]):focus-visible:not(#content):not(:where([data-focus-ring="field"])) {
+    outline-color: Highlight !important;
+  }
+}
+@media (max-width: 700px) {
+  body main.wrap:not(:has(.recruitShell)) { padding-bottom: 0; }
+  body .appFooter { padding-bottom: calc(105px + env(safe-area-inset-bottom)); }
+}
+
+:root[data-theme="dark"] body .hrTabs button b { color: #e2fb79; background: #39431d; }
+
+body .vacancyPassport h2 { font-size: 20px; }
+body .fairGrid small, body .fairConsent small {
+  opacity: 1;
+  color: #565c65;
+}
+:root[data-theme="dark"] body :is(.fairGrid small,.fairConsent small) { color: #c4ccce; }
+body .overlay > .dialog:has(.filterScroll) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  gap: 12px;
+}
+body .dialog:has(.filterScroll) > .row:first-child { margin-bottom: 0; }
+body .dialog .filterScroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: 100%;
+  padding: 5px 5px 8px;
+  scrollbar-width: thin;
+}
+body .dialog .filterScroll section { padding: 10px 0; }
+body .dialog .filterScroll section > .group { min-height: 33px; }
+body .dialog .applyFilters { position: static; box-shadow: none; }
+
+body .notice.noticeInline {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 12px;
+  animation: none;
+}
+
+/* Keep global feedback away from the message composer while chat is open. */
+body:has(.chatDock:not([hidden]) .chatPanel) .notice:not(.noticeInline) {
+  top: calc(10px + env(safe-area-inset-top));
+  bottom: auto;
+}

@@ -1,0 +1,1039 @@
+:root {
+  font:
+    420 15px "Inter Variable",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.015em;
+  background: var(--panel, #fff);
+  color: var(--text, #17191c);
+  --gray: #666e78;
+  --border: #e3e6e9;
+  --surface: #f5f6f7;
+  --ink: #17191c;
+  --lime: #d5fa43;
+}
+body {
+  font-variant-numeric: lining-nums;
+}
+input,
+textarea,
+select,
+button {
+  letter-spacing: inherit;
+}
+button,
+a {
+  transition:
+    background-color 0.14s,
+    color 0.14s,
+    border-color 0.14s;
+}
+button:active,
+body .lime:hover,
+.bar .account .bell:hover svg,
+body article:hover,
+body .cvcard:hover {
+  transform: none;
+  box-shadow: none;
+}
+body button {
+  font-weight: 500;
+}
+body
+  :is(
+    .lime,
+    .soft,
+    .follow,
+    .newResume,
+    .acceptRisk,
+    .cvPills button,
+    .shortcuts button,
+    .arrows button,
+    .choiceButton,
+    .switch button,
+    .chatTop button,
+    .tools button,
+    .question button,
+    .replyActions button,
+    .inboxTools button
+  ) {
+  border-radius: 10px;
+}
+body :is(.lime, .runSearch) {
+  font-weight: 560;
+}
+body .lime:hover,
+.hero .runSearch:hover {
+  background: #c5ed26;
+  color: var(--ink);
+}
+body .soft {
+  background: var(--softBg, #f1f3f5);
+}
+body
+  :is(
+    .dialog,
+    .question,
+    .notice,
+    .choiceList,
+    .geo,
+    .chatPanel,
+    .officeBox,
+    .cvcard,
+    .person,
+    .description,
+    .decision,
+    .wizPanel,
+    .wizSteps,
+    .firmSide,
+    .blankState,
+    .cvPlace,
+    .cvVisible,
+    .applyForm,
+    .response,
+    aside,
+    article,
+    .loginPage .dialog,
+    .bar .account .drop,
+    .hero .suggestions
+  ) {
+  border-radius: 16px;
+}
+body
+  :is(
+    .dialog input:not([type="checkbox"]),
+    .dialog textarea,
+    .search,
+    .search .lime,
+    .localSearch,
+    .regionQuery,
+    .cvField input,
+    .cvField textarea,
+    .officeBox input,
+    .officeBox textarea,
+    .threadSearch,
+    .chatPanel .composer input,
+    .tel,
+    .currentCv,
+    .drop button,
+    .choiceList [role="option"],
+    .jobMenu [role="menuitem"],
+    .wizLinks button,
+    .geo .regionList button,
+    .quickRegions button,
+    .switch
+  ) {
+  border-radius: 10px;
+}
+body :is(.tags span, .jobShelf .tags span, .visibility, .stage, .paper) {
+  border-radius: 6px;
+}
+body
+  :is(
+    .logo,
+    .jobShelf .shelfCompany .logo,
+    .employers .logo,
+    .chatPanel .logo,
+    .application .logo
+  ) {
+  border-radius: 10px;
+}
+body
+  :is(
+    h1,
+    h2,
+    .sectionTitle h2,
+    .wizTitle h1,
+    .wizPanel h2,
+    .office h1,
+    .inboxPage h1,
+    .question h2
+  ) {
+  font-weight: 590;
+  letter-spacing: -0.036em;
+}
+body
+  :is(
+    h3,
+    .head h3,
+    .cvcard h3,
+    .jobShelf h3,
+    .dialog h3,
+    .verifiedName,
+    .accountTop button
+  ) {
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+body .pay,
+body .jobShelf .pay {
+  font-weight: 520;
+  letter-spacing: -0.02em;
+}
+body .sectionTitle h2 {
+  font-size: clamp(21px, 2.1vw, 26px);
+}
+body
+  :is(
+    .heading h1,
+    .support h1,
+    .inboxPage h1,
+    .wizTitle h1,
+    .office h1,
+    .companyHome h1,
+    .description h1
+  ) {
+  font-size: clamp(27px, 3vw, 36px);
+  line-height: 1.17;
+}
+header {
+  border-bottom: 1px solid var(--border);
+  transition: top 0.16s ease;
+}
+.bar .brand,
+.authBrand {
+  gap: 8px;
+  align-items: center;
+  color: var(--ink);
+}
+header .bar .brand img,
+.authBrand img {
+  height: 34px;
+  width: 34px;
+}
+.wordmark {
+  font:
+    670 27px/1 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.058em;
+}
+.bar nav button {
+  border-radius: 9px;
+  letter-spacing: -0.015em;
+  font-weight: 480;
+}
+.bar nav button.active {
+  background: var(--softBg, #f1f3f4);
+  color: var(--text, #101114);
+}
+.bar .account .newResume {
+  height: 40px;
+  font-size: 14px;
+  padding: 0 16px;
+}
+.bar .location {
+  font-size: 14px;
+}
+.bar .account img,
+.bar .initial {
+  height: 38px;
+  width: 38px;
+}
+.bar .account .bell svg {
+  width: 21px;
+  height: 21px;
+}
+.heroWrap .hero {
+  margin: 38px 0 0;
+  isolation: auto;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+.heroWrap .hero h1 {
+  max-width: none;
+  min-height: 0;
+  font-size: clamp(30px, 3vw, 38px);
+  font-weight: 590;
+  letter-spacing: -0.04em;
+  line-height: 1.17;
+}
+.heroWrap .hero form {
+  width: 100%;
+  margin-top: 20px;
+  padding: 6px;
+  gap: 12px;
+  border: 1px solid var(--line, #cdd2d8);
+  border-radius: 14px;
+  box-shadow: 0 2px 6px #10182006;
+}
+.heroWrap .hero form:focus-within {
+  border-color: var(--strongLine, #656d75);
+  box-shadow: 0 0 0 3px #16263309;
+}
+.heroWrap .hero input {
+  font-size: 16px;
+  letter-spacing: -0.012em;
+}
+.heroWrap .hero .runSearch {
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 9px;
+  height: 46px;
+  padding: 0 45px;
+}
+.heroWrap .hero .runSearch:hover {
+  background: #c7ee2d;
+}
+.heroWrap .hero .homeRegion {
+  color: var(--text, #353a40);
+  background: none;
+  max-width: 28%;
+  border-radius: 0;
+  padding: 0 15px 0 24px;
+  gap: 9px;
+  border-left: 1px solid var(--border);
+  height: 30px;
+  font-size: 15px;
+}
+.hero .homeRegion span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hero .homeRegion svg:last-child {
+  width: 16px;
+  color: var(--gray);
+}
+.hero .homeRegion:hover span {
+  opacity: .78;
+}
+.hero .suggestions {
+  right: auto;
+  width: min(700px, 100%);
+  max-height: 48dvh;
+  overflow: auto;
+}
+.hero .suggestions button {
+  border-radius: 9px;
+}
+.picks .sectionTitle,
+.companies .sectionTitle {
+  margin: 34px 0 16px;
+}
+.picks .shortcuts {
+  gap: 8px;
+  padding-bottom: 18px;
+}
+.picks .shortcuts button,
+.inboxPage .shortcuts button {
+  font-size: 14px;
+  padding: 9px 14px;
+}
+.picks .shortcuts button {
+  border: 0;
+  background: var(--surface);
+}
+body .arrows button {
+  width: 34px;
+  height: 34px;
+}
+.jobShelf article {
+  padding: 21px;
+  box-shadow: none;
+  border-color: var(--edge, #dde1e5);
+  transition: border-color 0.15s;
+}
+body .jobShelf article:hover {
+  box-shadow: 0 3px 12px #15181b08;
+  border-color: var(--line, #b8c0c8);
+}
+.jobShelf .shelfCompany .logo {
+  width: 40px;
+  height: 40px;
+  font-size: 25px;
+}
+.jobShelf .shelfCompany .O {
+  font-size: 11px;
+}
+.shelfCompany {
+  font-size: 15px;
+}
+.jobShelf h3 {
+  font-size: 20px;
+  line-height: 1.26;
+  min-height: 0;
+  margin: 20px 0 9px;
+}
+.jobShelf .pay {
+  font-size: 17px;
+}
+.jobShelf .tags span {
+  font-weight: 440;
+}
+.jobShelf .bottom .lime {
+  height: 40px;
+  padding: 0 16px;
+}
+.jobShelf .stats button {
+  font-size: 13px;
+  font-weight: 490;
+}
+.employers {
+  gap: 0 28px;
+}
+.employers .companyLink {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 15px 0;
+  font-weight: 520;
+}
+.employers .companyLink:hover {
+  border-color: var(--strongLine, #707881);
+}
+.employers .logo {
+  width: 38px;
+  height: 38px;
+  font-size: 25px;
+}
+.employers .O {
+  font-size: 11px;
+}
+.companies .sectionTitle {
+  margin-bottom: 5px;
+}
+.employers .companyLink > svg {
+  color: var(--muted, #8b9199);
+}
+.employers .companyLink:hover > svg {
+  color: var(--ink);
+}
+.companyHome .cover {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 28px;
+}
+.aboutFirm,
+.support details,
+.blankState {
+  border: 0;
+  padding: 20px 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.support details {
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+  padding: 0;
+}
+.support summary {
+  min-block-size: 46px;
+  padding: 9px 14px;
+  font-weight: 520;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.support summary svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.support details > p {
+  padding-inline: 14px;
+  margin: 0 0 12px;
+}
+.support details > button {
+  margin: 0 14px 12px;
+}
+body .support details[open] {
+  background: var(--panel, white);
+}
+body .paper,
+.cvcard .paper,
+.blankState > svg {
+  background: var(--softBg, #f2f4f6);
+  color: var(--secondary, #424a53);
+}
+body .search {
+  border: 1px solid var(--line, #cdd2d8);
+  box-shadow: none;
+}
+body .stage,
+.cvNumbers,
+.cvNumbers b,
+.jobText p,
+.jobText li {
+  letter-spacing: -0.01em;
+}
+body .chatHistory .mine {
+  background: var(--tinted, #eff8d7);
+}
+body .chatPanel .chatHistory > div {
+  border-radius: 12px;
+}
+.loginPage .dialog {
+  box-shadow: 0 5px 25px #19191907;
+}
+.wizSteps {
+  border: none;
+  background: var(--surface);
+}
+.wizLinks button span {
+  background: var(--panel, white);
+}
+.wizLinks button[aria-current] span {
+  background: var(--lime);
+}
+body .wizLinks button {
+  font-weight: 500;
+}
+body .cvField {
+  font-weight: 510;
+}
+body
+  :is(
+    .drop,
+    .geo,
+    .chatPanel,
+    .dialog,
+    .notice,
+    .choiceList,
+    .question,
+    .hero .suggestions
+  ) {
+  animation-duration: 0.14s;
+}
+body .chatFab:hover {
+  transform: none;
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  header .bar .brand img {
+    width: 29px;
+    height: 29px;
+  }
+  .wordmark {
+    font-size: 23px;
+  }
+  .jobShelf article {
+    padding: 16px;
+  }
+  .bar .account .newResume {
+    padding: 0 12px;
+  }
+  .jobShelf h3 {
+    font-size: 19px;
+  }
+}
+@media (max-width: 700px) {
+  header .bar .brand img {
+    width: 28px;
+    height: 28px;
+  }
+  .wordmark {
+    font-size: 22px;
+  }
+  .bar .account img,
+  .bar .initial {
+    width: 33px;
+    height: 33px;
+  }
+  .bar .location {
+    font-size: 13px;
+  }
+  .heroWrap .hero {
+    margin-top: 22px;
+  }
+  .heroWrap .hero h1 {
+    font-size: 28px;
+  }
+  .heroWrap .hero form {
+    margin-top: 14px;
+    gap: 7px;
+    padding: 5px;
+    border-radius: 12px;
+  }
+  .heroWrap .hero .heroQuery > svg {
+    margin-left: 7px;
+    width: 18px;
+  }
+  .heroWrap .hero input {
+    font-size: 16px;
+  }
+  .heroWrap .hero input::placeholder {
+    font-size: 13px;
+  }
+  .heroWrap .hero .runSearch {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  .heroWrap .hero .homeRegion {
+    display: none;
+  }
+  .picks .sectionTitle,
+  .companies .sectionTitle {
+    margin-top: 26px;
+    margin-bottom: 12px;
+  }
+  .picks .shortcuts {
+    padding-bottom: 12px;
+  }
+  .picks .shortcuts button,
+  .inboxPage .shortcuts button {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  .jobShelf article {
+    padding: 16px;
+  }
+  .jobShelf h3 {
+    font-size: 18px;
+    margin: 15px 0 7px;
+    min-height: 2.52em;
+  }
+  .jobShelf .pay {
+    font-size: 16px;
+  }
+  .employers {
+    column-gap: 14px;
+  }
+  .employers .companyLink {
+    padding: 12px 0;
+    gap: 9px;
+    font-size: 14px;
+  }
+  .employers .logo {
+    width: 32px;
+    height: 32px;
+    font-size: 21px;
+  }
+  .employers .O {
+    font-size: 9px;
+  }
+  .employers .companyLink > svg {
+    display: none;
+  }
+  .companyHome .cover {
+    padding: 18px;
+  }
+  body .sectionTitle h2 {
+    font-size: 20px;
+  }
+  body .bar nav button {
+    border-radius: 0;
+  }
+}
+@media (max-width: 370px) {
+  .wordmark {
+    font-size: 19px;
+  }
+  header .bar .brand img {
+    width: 25px;
+    height: 25px;
+  }
+  .jobShelf .bottom .lime {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .jobShelf .stats .speed {
+    font-size: 12px;
+  }
+  .employers .companyLink {
+    font-size: 13px;
+  }
+  .heroWrap .hero input::placeholder {
+    font-size: 12px;
+  }
+  .heroWrap .hero .runSearch {
+    padding: 0 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    transition: none !important;
+  }
+}
+.employers .logo.coffee svg {
+  display: block;
+  color: inherit;
+  margin: 0;
+  width: 61%;
+}
+.bar:has(.officeActions) {
+  display: flex;
+  justify-content: space-between;
+}
+.heroWrap .hero .homeRegion svg {
+  display: block;
+}
+.wizLinks button[aria-current] span {
+  color: var(--ink);
+}
+body .wizLinks button:not([aria-current]):hover {
+  background: var(--hoverBg, #e8ebee);
+  color: var(--ink);
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  header .bar .account .newResume {
+    grid-column: 4/6;
+    grid-row: 2;
+  }
+  header .bar .account > button[aria-label="Меню профиля"] {
+    justify-self: end;
+  }
+  header .bar {
+    grid-template-columns: auto minmax(0, 1fr) 42px 42px 38px;
+  }
+  header .bar nav {
+    grid-column: 1/3;
+  }
+  header.away:not(:has(:focus-visible, [aria-expanded="true"])) {
+    top: -125px;
+  }
+}
+@media (max-width: 700px) {
+  .wizSteps {
+    background: transparent;
+  }
+  header .bar nav button.active {
+    background: transparent;
+  }
+  header .bar nav .navIcon {
+    border-radius: 9px;
+    width: 44px;
+  }
+  header .bar nav .active .navIcon {
+    background: var(--softBg, #edf0f2);
+    color: var(--text, #15171a);
+  }
+  header .bar nav .mobileCreate .navIcon {
+    background: var(--tinted, #e8fc9d);
+  }
+  .picks .sectionTitle h2,
+  .picks .moreJobs {
+    white-space: nowrap;
+  }
+  .picks .sectionTitle h2 {
+    font-size: clamp(17px, 5vw, 20px);
+  }
+  .picks .arrows button {
+    width: 30px;
+    height: 32px;
+  }
+  .picks .moreJobs {
+    font-size: 12px;
+  }
+  .picks .sectionTitle {
+    gap: 4px;
+  }
+  .employers {
+    row-gap: 0;
+  }
+  .heroWrap .hero input::placeholder {
+    font-size: 14px;
+  }
+  .authBrand .wordmark {
+    font-size: 26px;
+  }
+}
+@media (max-width: 380px) {
+  .picks .moreJobs {
+    font-size: 11px;
+    margin-right: 2px;
+  }
+  .picks .arrows {
+    gap: 2px;
+  }
+  .picks .arrows button {
+    width: 27px;
+  }
+  .heroWrap .hero input::placeholder {
+    font-size: 12px;
+  }
+}
+
+/* Search workspace */
+.heroWrap .hero {
+  background: var(--softBg, #f4f5f6);
+  padding: 30px 32px 32px;
+  border-radius: 18px;
+  margin-top: 26px;
+}
+.heroWrap .hero h1 {
+  font-size: clamp(34px, 3.2vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.052em;
+}
+.heroWrap .hero form {
+  border-color: var(--edge, #e2e4e6);
+  box-shadow: 0 2px 6px #10182004;
+}
+.heroWrap .hero kbd {
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted, #686e76);
+  font:
+    500 13px "Inter Variable",
+    sans-serif;
+}
+.heroWrap .hero .runSearch {
+  background: var(--text, #17191c);
+  color: var(--inverse, white);
+  padding: 0 30px;
+  font-weight: 510;
+  gap: 17px;
+}
+.heroWrap .hero .runSearch:hover {
+  background: var(--secondary, #313438);
+  color: var(--inverse, white);
+}
+.heroWrap .hero .runSearch svg {
+  color: var(--lime);
+  stroke-width: 2;
+}
+.picks .sectionTitle,
+.companies .sectionTitle {
+  margin-top: 32px;
+}
+.picks .shortcuts {
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+  gap: 24px;
+  margin: 0 0 20px;
+}
+.picks .shortcuts button,
+.picks .shortcuts button[aria-pressed="true"],
+.picks .shortcuts button:hover:not([aria-pressed="true"]) {
+  background: none;
+  color: var(--muted, #646b75);
+  position: relative;
+  padding: 11px 1px 14px;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 480;
+}
+.picks .shortcuts button[aria-pressed="true"],
+.picks .shortcuts button:hover:not([aria-pressed="true"]) {
+  color: var(--ink);
+}
+.picks .shortcuts button[aria-pressed="true"] {
+  font-weight: 600;
+}
+.picks .shortcuts button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: transparent;
+  transition: background 0.16s;
+}
+.picks .shortcuts button[aria-pressed="true"]::after {
+  background: #b4dd10;
+}
+.picks .shortcuts button:hover:not([aria-pressed="true"])::after {
+  background: var(--hoverBg, #c9cdd2);
+}
+.picks .shortcuts button:focus-visible {
+  outline-offset: -2px;
+}
+.picks .sectionTitle {
+  margin-bottom: 6px;
+}
+.jobShelf .bottom .lime {
+  padding-inline: 18px;
+}
+.jobShelf article {
+  padding: 22px;
+  border-color: var(--edge, #e0e3e7);
+}
+.jobShelf h3 {
+  margin-top: 22px;
+}
+.jobShelf .pay {
+  margin: 0 0 16px;
+}
+.jobShelf .bottom {
+  padding-top: 16px;
+}
+.tools,
+.jobShelf .tools {
+  gap: 2px;
+  flex-shrink: 0;
+  margin-right: -7px;
+}
+.tools button svg,
+.jobShelf .tools svg {
+  width: 19px;
+  height: 19px;
+}
+@media (min-width: 701px) and (max-width: 1120px) {
+  .jobShelf article {
+    padding: 16px;
+  }
+  .jobShelf .bottom .lime {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+  .jobShelf .speed {
+    font-size: 12px;
+  }
+  .jobShelf .tags span {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .tools {
+    gap: 0;
+  }
+  .grid .tools button {
+    width: 30px;
+  }
+}
+@media (max-width: 700px) {
+  .heroWrap .hero {
+    margin: 22px 0 0;
+    background: none;
+    padding: 0;
+  }
+  .heroWrap .hero h1 {
+    font-size: 30px;
+  }
+  .heroWrap .hero kbd,
+  .heroWrap .hero .runSearch svg {
+    display: none;
+  }
+  .heroWrap .hero .runSearch {
+    padding: 0 17px;
+  }
+  .heroWrap .hero form {
+    border-color: var(--line, #cdd2d8);
+  }
+  .picks .shortcuts {
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+  .picks .shortcuts button,
+  .picks .shortcuts button[aria-pressed="true"],
+  .picks .shortcuts button:hover:not([aria-pressed="true"]) {
+    padding: 10px 0 12px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .picks .sectionTitle {
+    margin: 24px 0 4px;
+  }
+  .jobShelf article {
+    padding: 17px;
+  }
+  .jobShelf h3 {
+    margin-top: 16px;
+  }
+  .jobShelf .pay {
+    margin-bottom: 12px;
+  }
+  .jobShelf .bottom .lime {
+    padding-inline: 14px;
+  }
+  .jobShelf .tools button {
+    width: 36px;
+    height: 40px;
+  }
+  .shelfProgress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--muted, #676d75);
+    font-variant-numeric: tabular-nums;
+  }
+  .shelfProgress div {
+    flex: 1;
+    background: var(--hoverBg, #edeef0);
+    height: 3px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .shelfProgress i {
+    height: 100%;
+    display: block;
+    background: var(--ink);
+    border-radius: 6px;
+    transition: transform 0.16s;
+  }
+  .companies .sectionTitle {
+    margin-top: 24px;
+  }
+  .top .tools {
+    gap: 0;
+    margin-right: -8px;
+  }
+  .top .tools button {
+    width: 32px;
+  }
+  .top .tools svg {
+    width: 18px;
+    height: 18px;
+  }
+  header .bar nav {
+    padding-right: 60px;
+    grid-template-columns: 1fr 1fr 1fr 1.15fr;
+  }
+  header .bar nav button {
+    font-size: clamp(10px, 2.7vw, 12px);
+  }
+  body:has(header nav) .chatDock:not(.lifted) {
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    right: 10px;
+    --room: 86px;
+  }
+  body:has(header nav) .chatDock .chatFab {
+    width: 46px;
+    height: 46px;
+    box-shadow: none;
+  }
+  body:has(header nav) .chatDock:not(.lifted) .chatPanel:not([style*="position"]) {
+    bottom: calc(100% + 18px);
+    width: min(398px, calc(100vw - 20px));
+  }
+}
+@media (max-width: 420px) {
+  header .bar nav button.mobileCreate {
+    font-size: 0;
+  }
+  header .bar nav button.mobileCreate::after {
+    content: "Резюме";
+    font-size: 11px;
+    margin-top: -3px;
+  }
+  .heroWrap .hero .runSearch {
+    padding: 0 12px;
+  }
+  .grid .top .tools button,
+  .single .top .tools button,
+  .companyBody .top .tools button {
+    width: 29px;
+  }
+  .grid .head,
+  .single .head,
+  .companyBody .head {
+    gap: 8px;
+  }
+  .jobShelf .bottom .lime {
+    padding-inline: 11px;
+  }
+}
+@media (max-width: 700px) {
+  .heroWrap .hero input::placeholder {
+    font-size: 13px;
+  }
+  .search input::placeholder {
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .heroWrap .hero input::placeholder {
+    font-size: 12px;
+  }
+}
+
+/* Résumés is a destination, not the separate create action. */
+header .bar nav .mobileResumes:not(.active) .navIcon {
+  background: transparent;
+}

@@ -1,0 +1,169 @@
+body .bar .account .drop.notes {
+  display: flex;
+  flex-direction: column;
+  width: min(406px, 92vw);
+  overflow: hidden;
+  padding: 0;
+  background: var(--raised, white);
+  color: var(--ink);
+  text-align: left;
+}
+.notes .noteHead,
+.notes .noteMeta,
+.notes .noteStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.notes .noteHead {
+  padding: 14px 16px 12px 22px;
+  border-bottom: 1px solid var(--border);
+  font:
+    650 21px/1.2 "Onest Variable",
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.notes .noteHead b {
+  display: grid;
+  place-items: center;
+  background: var(--lime);
+  color: #141517;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 6px;
+  border-radius: 22px;
+  font:
+    700 13px/1 "Manrope Variable",
+    sans-serif;
+  letter-spacing: 0;
+}
+body .notes .noteHead button {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.notes .noteHead button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.notes .noteList {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 8px;
+  scrollbar-width: thin;
+}
+body .notes button.noteItem {
+  align-items: flex-start;
+  text-align: left;
+  padding: 14px;
+  gap: 12px;
+  color: inherit;
+  white-space: normal;
+}
+.notes .noteItem + .noteItem {
+  margin-top: 2px;
+}
+.notes .noteItem .logo {
+  width: 42px;
+  height: 42px;
+  font-size: 24px;
+  border-radius: 13px;
+}
+.notes .noteItem .logo.O {
+  font-size: 12px;
+}
+.notes .noteItem .logo.А {
+  background: #f5f6f7;
+}
+.notes .noteCopy {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+.notes .noteMeta strong {
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+.notes .noteMeta i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--selectedInk, #588100);
+  flex: none;
+}
+.notes .noteMeta time {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--gray);
+  white-space: nowrap;
+}
+.notes .noteRole {
+  font-size: 14px;
+  color: var(--secondary, #50555d);
+  margin-top: 2px;
+}
+.notes .noteStatus {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray);
+  gap: 5px;
+  margin-top: 7px;
+}
+.notes .noteStatus.invitation {
+  color: var(--success, #147648);
+}
+body .notes button.noteAll {
+  flex: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  justify-content: center;
+  padding: 16px;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+body .notes button.noteAll svg {
+  margin: 0;
+  color: inherit;
+}
+.notes .noteEmpty {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--gray);
+}
+.notes .noteEmpty strong {
+  font-size: 17px;
+  color: var(--ink);
+}
+body .bar .account .drop.notes button:focus-visible {
+  outline-offset: -3px;
+}
+.notes .noteHead strong {
+  font-weight: 650;
+}
+.notes .noteHead button svg {
+  width: 21px;
+}
+.notes .noteItem .logo.А svg {
+  width: 80%;
+  height: 80%;
+}
+body .bar .account .notes button.noteAll {
+  border-radius: 0;
+}
+@media (max-height: 480px) {
+  .notes .noteHead {
+    padding-block: 4px;
+  }
+  body .notes button.noteAll {
+    padding-block: 9px;
+  }
+}

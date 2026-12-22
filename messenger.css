@@ -1,0 +1,329 @@
+.chatDock .chatPanel {
+  container: chats / inline-size;
+  width: min(880px, calc(100vw - 48px));
+  height: min(620px, calc(100dvh - var(--room)));
+}
+.messenger {
+  --list: clamp(302px, 38%, 390px);
+  display: grid;
+  grid-template-columns: var(--list) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+.messenger .chatTop {
+  grid-column: 1/-1;
+  gap: 4px;
+  padding: 0 12px 0 0;
+  height: 70px;
+  border-bottom: 1px solid var(--border);
+}
+.listTitle,
+.activeTitle,
+.threadFilters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.listTitle {
+  width: calc(var(--list) - 48px);
+  justify-content: space-between;
+  padding-left: 13px;
+}
+.activeTitle {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px 0 18px;
+  margin-left: 6px;
+  border-left: 1px solid var(--border);
+}
+.messenger .chatTop button:not(:hover) {
+  background: transparent;
+  color: var(--secondary, #555b64);
+}
+.messenger .chatTop .backToList {
+  display: none;
+}
+.dialogList,
+.conversation {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dialogList {
+  border-right: 1px solid var(--border);
+  padding: 16px 0 0;
+}
+.dialogList .threadSearch {
+  margin-bottom: 12px;
+}
+.threadFilters {
+  gap: 6px;
+  padding: 0 16px 12px;
+}
+.threadFilters button {
+  font-size: 13px;
+  padding: 0 13px;
+  height: 34px;
+  gap: 6px;
+  border-radius: 20px;
+  color: var(--gray);
+}
+.threadFilters button:hover {
+  background: var(--surface);
+}
+.threadFilters button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--canvas);
+}
+.threadFilters .chatBadge {
+  font-size: 11px;
+  min-width: 18px;
+  height: 18px;
+}
+.messenger .threadList {
+  padding: 0 8px 10px;
+  scrollbar-width: thin;
+}
+.messenger .threadList > button {
+  padding: 14px 10px;
+  border-radius: 16px;
+  gap: 10px;
+  text-align: left;
+}
+.threadList .threadInfo {
+  font-size: 13px;
+  gap: 3px;
+}
+.threadList .threadInfo b {
+  font-size: 15px;
+  letter-spacing: -0.025em;
+}
+.threadList .threadInfo small {
+  font-weight: 500;
+  color: var(--gray);
+}
+.threadList > button[aria-current="true"] {
+  background: var(--highlight);
+  color: var(--ink);
+}
+.threadList > button[aria-current="true"] :is(time, small) {
+  color: var(--secondary, #555f42);
+}
+.threadList .threadMeta {
+  padding-top: 2px;
+  gap: 12px;
+}
+.threadList .logo {
+  margin-top: 2px;
+}
+.messenger.focused {
+  grid-template-columns: 1fr;
+}
+.messenger.focused :is(.dialogList, .listTitle) {
+  display: none;
+}
+.messenger.focused .foldList {
+  margin-left: 12px;
+}
+.messenger .chatHistory {
+  padding: 18px;
+  gap: 8px;
+  scrollbar-width: thin;
+}
+.messenger .chatHistory > small {
+  font-size: 12px;
+  margin: 4px 0;
+}
+.messenger .chatHistory > small:nth-child(2) {
+  margin-top: auto;
+  padding-top: 12px;
+}
+.messenger .chatHistory > .readDivider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+.readDivider:before,
+.readDivider:after {
+  content: "";
+  height: 1px;
+  background: var(--line, #d6d7da);
+  flex: 1;
+}
+body .chatPanel .messenger .chatHistory > div {
+  max-width: min(86%, 550px);
+  padding: 11px 15px;
+  line-height: 1.5;
+  border-radius: 18px 18px 18px 5px;
+}
+body .chatPanel .messenger .chatHistory > .mine {
+  border-radius: 18px 18px 5px 18px;
+  background: var(--highlight);
+}
+.messenger .mine time {
+  color: var(--secondary, #596340);
+}
+.chatPanel .messenger .composer {
+  gap: 8px;
+  align-items: end;
+  border-top: 1px solid var(--border);
+}
+.composer textarea {
+  height: auto;
+  min-height: 44px;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+  flex: 1;
+  padding: 11px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 21px;
+  field-sizing: content;
+  resize: none;
+  font-size: 16px;
+  line-height: 22px;
+  max-height: min(132px, 24dvh);
+}
+.composer textarea:focus {
+  outline: 1px solid var(--strongLine, #9b9da3);
+}
+.chatPanel .messenger .composer button.lime:disabled {
+  background: var(--surface);
+  color: var(--gray);
+  opacity: 1;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+.chatGuide {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 28px clamp(16px, 4cqw, 42px);
+  width: min(100%, 630px);
+  align-self: center;
+  scrollbar-width: thin;
+}
+.guideIcon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  background: var(--highlight);
+  border-radius: 18px;
+  margin: 0 auto;
+}
+.chatGuide h3 {
+  text-align: center;
+  margin: 12px 0 18px;
+  font-size: 24px;
+}
+.chatGuide .threadSearch {
+  margin: 0 0 12px;
+}
+.chatGuide summary {
+  list-style: none;
+  padding: 15px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.chatGuide summary svg {
+  flex: none;
+  color: var(--gray);
+}
+.chatGuide details[open] svg {
+  transform: rotate(180deg);
+}
+.chatGuide details {
+  border-bottom: 1px solid var(--border);
+}
+.chatGuide p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 16px;
+  color: var(--secondary, #525660);
+}
+@container chats (max-width:679px) {
+  .messenger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .messenger .chatTop {
+    height: 60px;
+    padding-inline: 8px;
+    gap: 1px;
+  }
+  .messenger .listTitle {
+    width: auto;
+    flex: 1;
+    padding-left: 2px;
+  }
+  .messenger .foldList,
+  .messenger:not(.reading) :is(.conversation, .activeTitle),
+  .messenger.reading :is(.listTitle, .dialogList) {
+    display: none;
+  }
+  .messenger.reading .chatTop .backToList {
+    display: flex;
+  }
+  .messenger .activeTitle {
+    border: 0;
+    padding: 0 4px;
+    margin: 0;
+    gap: 7px;
+  }
+  .messenger .activeTitle .threadInfo b {
+    font-size: 14px;
+  }
+  .messenger .activeTitle .threadInfo small {
+    font-size: 12px;
+  }
+  .messenger .dialogList {
+    border: 0;
+    padding-top: 12px;
+  }
+  .messenger .chatHistory {
+    padding: 12px;
+  }
+  .messenger .chatTop .logo {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+  .messenger .chatTop .logo.O {
+    font-size: 9px;
+  }
+}
+@container chats (max-width:365px) {
+  .messenger .chatTop .logo {
+    display: none;
+  }
+  .messenger .chatTop button {
+    width: 30px;
+  }
+  .messenger .threadList .logo {
+    width: 34px;
+    height: 34px;
+  }
+  .messenger .threadList > button {
+    padding-inline: 6px;
+    gap: 7px;
+  }
+}
+
+.chatPanel .chatSendError {
+  margin: 0;
+  padding: 7px 12px;
+  color: var(--danger, #ad302a);
+  font-size: 13px;
+  line-height: 1.35;
+  flex: none;
+  overflow-wrap: anywhere;
+}

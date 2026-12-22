@@ -1,0 +1,314 @@
+.queueList:has(.talent) {
+  padding: 4px 14px 14px;
+  display: grid;
+  gap: 10px;
+}
+.queueList .queueItem:has(.talent) {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--canvas);
+}
+.recruitShell .queueRow.talent {
+  display: grid;
+  grid-template-columns: 1.28fr 1.1fr 0.74fr auto;
+  grid-template-areas: "name role fit actions" "facts facts stage date";
+  gap: 16px 18px;
+  padding: 20px 22px;
+  align-items: center;
+}
+.talent > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.queueRow.talent .personCell {
+  grid-area: name;
+  padding: 0;
+  gap: 13px;
+  width: auto;
+}
+.talent .personCell img,
+.talent .personCell i {
+  width: 53px;
+  height: 53px;
+  flex-shrink: 0;
+}
+.talent .personCell strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+.talent .roleCell {
+  grid-area: role;
+  padding: 0;
+}
+.talent .roleCell strong {
+  font-size: 15px;
+}
+.talent .roleCell small {
+  margin-top: 5px;
+}
+.talent .matchCell {
+  grid-area: fit;
+}
+.queueRow.talent .stageCell {
+  grid-area: stage;
+}
+.queueRow.talent .dateCell {
+  grid-area: date;
+  text-align: right;
+  font-size: 13px;
+  color: var(--muted);
+}
+.talent .queueActions {
+  grid-area: actions;
+  justify-content: end;
+}
+.queueRow.talent .queueActions .rateNow {
+  position: static;
+  background: var(--highlight);
+  color: var(--selectedInk, #364812);
+  min-height: 36px;
+  padding: 0 14px;
+}
+.talentFacts {
+  grid-area: facts;
+  font-size: 14px;
+  color: var(--secondary);
+}
+.searchBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 20px;
+  background: var(--control);
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 570;
+  padding: 5px 9px;
+  color: var(--secondary);
+  letter-spacing: 0;
+}
+.searchBadge:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.searchBadge[data-tone="ready"] {
+  color: var(--success, #08794a);
+  background: color-mix(in srgb, #30be83 13%, transparent);
+}
+.searchBadge[data-tone="open"] {
+  color: var(--info, #395ec1);
+  background: color-mix(in srgb, #558cf6 13%, transparent);
+}
+.fitLabel {
+  font-size: 14px;
+  line-height: 1.35;
+  --bar: #6999ee;
+  text-align: left;
+}
+.fitLabel[data-full="true"] {
+  --bar: #23b67b;
+}
+.fitLabel[data-empty="true"] {
+  --bar: var(--muted);
+}
+.fitTrack {
+  margin-top: 7px;
+  max-width: 126px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--border);
+  overflow: hidden;
+}
+.fitTrack i {
+  display: block;
+  background: var(--bar);
+  height: 100%;
+  border-radius: inherit;
+}
+.candidateResume {
+  overflow-wrap: anywhere;
+  padding: 4px 2px 24px;
+}
+.cvTop,
+.fitDetail summary,
+.fitDetail summary span,
+.fitCheck,
+.cvTags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cvTop img,
+.cvTop i {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex: none;
+}
+.cvTop i {
+  background: var(--control);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-style: normal;
+}
+.dialog .cvTop h2 {
+  margin: 0 0 7px;
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.12;
+}
+.dialog .candidateResume h3 {
+  margin: 20px 0 5px;
+  font-size: 20px;
+}
+.cvFacts,
+.candidateResume p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--secondary);
+  white-space: pre-line;
+}
+.cvJob {
+  border-radius: 19px;
+  background: var(--control);
+  padding: 17px;
+  margin: 18px 0;
+}
+.cvJob > b {
+  display: block;
+  margin: 6px 0 14px;
+  font-size: 16px;
+}
+.fitDetail summary {
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.fitDetail summary span {
+  gap: 4px;
+}
+.fitCheck {
+  margin-top: 11px;
+  font-size: 14px;
+}
+.fitCheck svg {
+  flex: none;
+}
+.fitCheck svg[weight="fill"] {
+  color: var(--success, #08794a);
+}
+.fitCheck small {
+  margin-left: auto;
+}
+.candidateResume .fitDetail p {
+  font-size: 13px;
+}
+.candidateResume h4 {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  margin: 22px 0 10px;
+}
+.cvTags {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cvTags span {
+  font-size: 14px;
+  background: var(--control);
+  padding: 7px 11px;
+  border-radius: 11px;
+}
+.candidateResume p {
+  margin: 6px 0 14px;
+}
+@media (max-width: 1180px) {
+  .recruitShell .queueRow.talent {
+    grid-template-columns: 1.2fr 1fr auto;
+    grid-template-areas: "name role actions" "facts fit stage" "facts fit date";
+    gap: 9px 16px;
+  }
+  .talent .stageCell {
+    justify-self: end;
+  }
+}
+@media (max-width: 800px) {
+  .queueList:has(.talent) {
+    padding: 4px 8px 10px;
+  }
+  .recruitShell .queueRow.talent {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "name name" "role role" "facts facts" "fit stage" "date date" "actions actions";
+    padding: 16px;
+    gap: 12px;
+  }
+  .queueRow.talent .personCell {
+    justify-content: start;
+  }
+  .queueRow.talent .dateCell {
+    text-align: left;
+  }
+  .talent .queueActions {
+    justify-content: space-between;
+    width: 100%;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+  .talent .queueActions .rateNow {
+    margin-right: auto;
+  }
+  .talent .roleCell strong,
+  .talent .roleCell small {
+    display: inline;
+    margin-right: 6px;
+  }
+  .talent .roleCell {
+    display: block;
+  }
+  .talent .fitLabel {
+    font-size: 13px;
+  }
+  .reviewPanes .resumePane {
+    max-height: 49dvh;
+  }
+  .cvTop img,
+  .cvTop i {
+    width: 48px;
+    height: 48px;
+  }
+  .fitDetail summary {
+    flex-wrap: wrap;
+  }
+  .cvJob {
+    padding: 12px;
+  }
+}
+.dialog .candidateResume small {
+  margin: 0;
+  line-height: 1.35;
+}
+.dialog .candidateResume .fitCheck small {
+  margin-left: auto;
+}
+.dialog .candidateResume h4 {
+  color: var(--ink);
+}
+.fitCheck svg:first-child {
+  color: var(--muted);
+}
+.fitCheck svg.matchedIcon:first-child {
+  color: var(--success, #08794a);
+}
+@media (max-width: 900px) {
+  .dialog .reviewPanes:has(.fitDetail[open]) .resumePane {
+    max-height: 58dvh;
+  }
+}

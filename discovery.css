@@ -1,0 +1,320 @@
+body .bar .account button.newResume.lime,
+body header .bar nav button.mobileCreate .navIcon {
+  background: rgb(213 250 67 / 50%);
+  color: #111315;
+  box-shadow: none;
+}
+body .bar .account button.newResume.lime:hover,
+body header .bar nav button.mobileCreate:hover .navIcon {
+  background: rgb(213 250 67 / 72%);
+}
+.discovery {
+  margin: 38px 0 26px;
+}
+.discoveryHead,
+.discoveryBrand,
+.discoveryFoot,
+.featureRow,
+.featureActions,
+.relatedModes,
+.salaryLine,
+.salaryLine label,
+.salaryPresets,
+.salaryDiscovery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.discoveryHead,
+.discoveryFoot,
+.salaryDiscovery {
+  justify-content: space-between;
+}
+.discoveryHead {
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.discoveryHead h2,
+.salaryDiscovery h2 {
+  margin: 0;
+  font-size: clamp(23px, 2.4vw, 31px);
+}
+.discoveryHead button,
+.salaryPlace {
+  gap: 7px;
+  font-size: 14px;
+  padding-block: 6px;
+}
+.relatedModes,
+.salaryPresets,
+.featureActions {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.relatedModes {
+  margin-bottom: 16px;
+}
+.relatedModes button,
+.salaryPresets button {
+  border-radius: 24px;
+  padding: 10px 15px;
+  background: var(--control);
+  font-size: 14px;
+}
+.relatedModes button[aria-pressed="true"],
+.salaryPresets button[aria-pressed="true"] {
+  color: var(--canvas);
+  background: var(--ink);
+}
+.discoveryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 395px), 1fr));
+  gap: 16px;
+}
+.discoveryGrid .discoveryCard {
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  margin: 0;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.discoveryCard:has(a):hover {
+  border-color: var(--line, #c9cdd2);
+}
+.discoveryCard:not(:has(a)) {
+  cursor: default;
+}
+.discoveryBrand {
+  font-weight: 700;
+  gap: 6px;
+  min-height: 38px;
+}
+.discoveryBrand .logo {
+  width: 38px;
+  height: 38px;
+  margin-right: 5px;
+  font-size: 23px;
+  border-radius: 12px;
+}
+.discoveryBrand .logo.O {
+  font-size: 10px;
+}
+.discoveryBrand > div:last-child {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+.discoveryBrand button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--gray);
+}
+.discoveryBrand button:hover {
+  background: var(--surface);
+}
+.discoveryBrand button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.discoveryCard h3 {
+  margin: 17px 0 7px;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+.discoveryCard h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.discoveryCard h3 a:hover {
+  opacity: .78;
+}
+.discoveryPay {
+  font-size: 18px;
+  font-weight: 700;
+}
+.discoveryPay small,
+.discoveryCard p,
+.salaryDiscovery p,
+.discovery > p,
+.featureEdit p {
+  color: var(--gray);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.discoveryCard p {
+  margin: 10px 0 0;
+}
+.discoveryFoot {
+  margin-top: auto;
+  padding-top: 20px;
+  flex-wrap: wrap;
+}
+.discoveryFoot > button:first-child {
+  color: var(--success, #13764a);
+  gap: 6px;
+  font-size: 13px;
+}
+.discoveryFoot .lime {
+  padding: 0 20px;
+  height: 42px;
+}
+.featured {
+  margin-top: 26px;
+}
+.featured h2 {
+  font-size: 24px;
+}
+.featureEdit,
+.salaryDiscovery {
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+}
+.featureRow {
+  border-bottom: 1px solid var(--border);
+  gap: 4px;
+  padding-block: 6px;
+}
+.featureRow button:first-child {
+  flex: 1;
+  text-align: left;
+  justify-content: start;
+  padding: 9px;
+  gap: 10px;
+}
+.featureRow button[aria-pressed="true"] {
+  background: var(--highlight);
+  color: var(--ink);
+}
+.featureRow small {
+  display: block;
+  color: var(--gray);
+  margin-top: 3px;
+}
+.featureRow button {
+  width: 38px;
+  min-height: 40px;
+  border-radius: 12px;
+}
+.featureRow button:hover {
+  background: var(--surface);
+}
+.featureRow button svg {
+  flex: none;
+}
+.featureActions,
+.ownerPage {
+  margin-top: 16px;
+}
+.salaryDiscovery {
+  gap: 24px;
+  padding: 32px;
+  margin: -26px 0 50px;
+}
+.salaryDiscovery p {
+  margin: 10px 0 6px;
+}
+.salaryDiscovery form {
+  width: min(50%, 490px);
+}
+.salaryLine label {
+  background: var(--surface);
+  padding: 0 16px;
+  border-radius: 16px;
+  flex: 1;
+  height: 48px;
+  min-width: 0;
+}
+.salaryLine label:focus-within {
+  outline: 1px solid var(--gray);
+}
+.salaryLine input {
+  width: 100%;
+  font-size: 17px;
+  outline: none;
+  font-weight: 650;
+}
+.salaryPresets {
+  margin-top: 12px;
+}
+.salaryPresets button {
+  font-size: 13px;
+  padding: 8px 12px;
+}
+@media (max-width: 900px) {
+  .salaryDiscovery {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+    gap: 14px;
+  }
+  .salaryDiscovery form {
+    width: 100%;
+  }
+}
+@media (max-width: 560px) {
+  .discovery {
+    margin-block: 24px;
+  }
+  .discoveryGrid .discoveryCard,
+  .featureEdit {
+    padding: 16px;
+  }
+  .discoveryHead h2 {
+    font-size: 22px;
+  }
+  .relatedModes button,
+  .discoveryFoot .lime {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .discoveryFoot .lime {
+    height: 39px;
+  }
+  .salaryLine {
+    flex-wrap: wrap;
+  }
+  .salaryLine label {
+    flex-basis: 145px;
+  }
+  .salaryLine .lime {
+    flex: auto;
+    font-size: 14px;
+    padding-inline: 14px;
+  }
+  .featureActions button {
+    padding-inline: 14px;
+  }
+  .discoveryBrand button {
+    width: 31px;
+  }
+  .discoveryCard h3 {
+    font-size: 20px;
+  }
+}
+.discoveryPay small {
+  display: inline;
+  white-space: nowrap;
+}
+.featureRow button:first-child span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.discoveryGrid {
+  grid-auto-rows: 1fr;
+}
+.salaryPresets button:hover:not([aria-pressed="true"]),
+.relatedModes button:hover:not([aria-pressed="true"]) {
+  background: var(--hoverBg, #e5e7ea);
+}
+@media (max-width: 400px) {
+  .salaryPresets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

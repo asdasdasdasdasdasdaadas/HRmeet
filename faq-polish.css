@@ -1,0 +1,46 @@
+/* Standalone Help page only. The FAQ inside the chat has different markup. */
+body .support > details,
+body .support > details[open] {
+  --faq-inset: clamp(14px, 3.5vw, 22px);
+  --faq-radius: 14px;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 1px solid var(--border, #e3e5e8);
+  border-radius: var(--faq-radius);
+  overflow: clip;
+  background: var(--raised, var(--canvas, #fff));
+}
+body .support > details > summary {
+  box-sizing: border-box;
+  min-block-size: 50px;
+  padding: 13px var(--faq-inset);
+  border-radius: calc(var(--faq-radius) - 1px);
+  color: var(--ink, #17191c);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+body .support > details[open] > summary {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+body .support > details > summary:hover {
+  background: var(--hoverBg, #f3f5f6);
+}
+body .support > details > summary:focus-visible:not(#content) {
+  /* Keep the shared visible keyboard ring on the row, away from card edges. */
+  outline-offset: -3px;
+  box-shadow: none;
+}
+body .support > details > summary > svg {
+  color: var(--muted, #686972);
+  flex: 0 0 18px;
+}
+body .support > details > p {
+  margin: 0;
+  padding: 0 var(--faq-inset) 16px;
+  color: var(--secondary, #53565c);
+  overflow-wrap: anywhere;
+}
+body .support > details > button {
+  margin: 0 var(--faq-inset) 14px;
+}

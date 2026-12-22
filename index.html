@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta property="og:title" content="HRmeet — работа с обратной связью"><meta property="og:type" content="website">
+    <meta property="og:site_name" content="HRmeet">
+    <meta property="og:image" content="/share-search.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Resolve before CSS loads to avoid flashing the opposite theme.
+      (() => {
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const root = document.documentElement;
+        window.applyTheme = (value) => {
+          const mode = ["light", "dark"].includes(value) ? value : "system";
+          root.dataset.preference = mode;
+          root.dataset.theme =
+            mode === "system" ? (system.matches ? "dark" : "light") : mode;
+          document.querySelector('meta[name="theme-color"]').content =
+            root.dataset.theme === "dark" ? "#141617" : "#ffffff";
+          window.dispatchEvent(new Event("themechange"));
+        };
+        let saved;
+        try {
+          saved = localStorage.getItem("hrmeet-theme");
+        } catch {}
+        window.applyTheme(saved);
+        system.addEventListener("change", () =>
+          window.applyTheme(root.dataset.preference),
+        );
+        window.addEventListener("storage", (e) => {
+          if (!e.key || e.key === "hrmeet-theme") window.applyTheme(e.newValue);
+        });
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/hr-icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="application-name" content="HRmeet" />
+    <meta
+      name="description"
+      content="HRmeet — поиск работы и сотрудников. Находите вакансии, следите за откликами и общайтесь с работодателями."
+    />
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>HRmeet — поиск работы и сотрудников</title>
+  </head>
+  <body style="margin: 0">
+    <style>
+    #boot,#startup{box-sizing:border-box;font:16px/1.5 system-ui,sans-serif;color:#111315;position:fixed;inset:0;text-align:center;padding:24px;align-content:center;background:#f6f7f8}
+    #boot{opacity:0;animation:bootIn .2s .18s forwards}
+    #boot img{display:block;margin:0 auto 16px}
+    #boot i{display:block;margin:0 auto 18px;height:4px;width:104px;border-radius:4px;overflow:hidden;background:#91959540}
+    #boot i:after{content:"";display:block;width:52px;height:100%;background:#a3bc17;animation:bootMove .75s ease-in-out infinite alternate}
+    #startup a{color:inherit;text-decoration:none;font-weight:650}
+    #startup a:first-of-type{background:#d5fa43;color:#111315;padding:12px 20px;display:inline-block;text-decoration:none;border-radius:40px}
+    @keyframes bootIn{to{opacity:1}} @keyframes bootMove{to{transform:translateX(100%)}}
+    [data-theme=dark] :is(#boot,#startup){background:#0e0f10;color:#f3f5f4}
+    @media(prefers-reduced-motion:reduce){#boot{animation:none;opacity:1}#boot i:after{animation:none;width:100%}}
+    </style>
+    <div id="root">
+    <div id="boot" role="status" hidden><img src="/hr-icon.svg" alt="" width="58" height="58"><i></i>Загружаем HRmeet…</div>
+    <script>document.getElementById("boot").hidden=false</script>
+      <main id="startup" lang="ru" hidden>
+        <img src="/hr-icon.svg" alt="HRmeet" width="48" height="48">
+        <h1 style="font-size:25px">Не удалось открыть HRmeet</h1>
+        <p>Проверьте подключение к интернету и попробуйте ещё раз.</p>
+        <a href="">Повторить попытку</a><br><br> <a href="/rabota/">Работа в России</a> · <a href="/rabotodatelyam/">Работодателям</a>
+      </main>
+      <noscript>Для работы HRmeet включите JavaScript или перейдите в раздел <a href="/rabota/">Работа в России</a>.</noscript>
+    </div>
+    <script>
+      setTimeout(() => {
+        const panel = document.getElementById("startup");
+        if(panel){document.getElementById("boot")?.remove();panel.hidden=false}
+      }, 16000);
+    </script>
+    <script type="module" src="/src.jsx"></script>
+  </body>
+</html>

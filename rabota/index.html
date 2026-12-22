@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    
+    <meta property="og:site_name" content="HRmeet">
+    <meta property="og:image" content="/share-candidate.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Работа в России — поиск вакансий по городам и профессиям | HRmeet
+    </title>
+    <meta
+      name="description"
+      content="Ищите работу в России по профессии, городу и формату занятости. Узнайте зарплату на руки, как быстро отвечает компания и что происходит после отклика."
+    />
+    <meta property="og:title" content="Поиск работы в России с HRmeet" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta
+      property="og:description"
+      content="Вакансии с открытой зарплатой, сроками ответа работодателя и понятными статусами откликов."
+    />
+    <!--canonical-->
+    <link rel="icon" href="/hr-icon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Работа в России",
+        "inLanguage": "ru-RU",
+        "about": { "@type": "Thing", "name": "Поиск работы" },
+        "isPartOf": { "@type": "WebSite", "name": "HRmeet", "url": "/" }
+      }
+    </script>
+    <script>
+      try {
+        const t = localStorage.getItem("hrmeet-theme");
+        if (t === "light" || t === "dark")
+          document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./landing.css" />
+    <script type="module" src="./landing.js"></script>
+    <noscript
+      ><style>
+        form,
+        .controls,
+        .quick {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="skipMain" href="#landing-content">К содержанию</a>
+    <header>
+      <a href="/"
+        ><img class="hrMark" src="/hr-icon.svg" width="44" height="44" alt="HRmeet"
+      /></a>
+      <nav aria-label="Разделы страницы">
+        <a href="#jobs">Вакансии</a><a href="#rules">Правила найма</a
+        ><a href="#response">Отклики</a><a href="#faq">Вопросы</a>
+      </nav>
+      <a class="employer" href="/rabotodatelyam/">Работодателям</a
+      ><a class="pill" id="login" href="/#/login">Войти</a>
+    </header>
+    <main id="landing-content" tabindex="-1">
+      <section class="hero">
+        <div>
+          <h1>Работу дают<br /><span>люди.</span></h1>
+          <p>
+            Поиск работы в России. Зарплата известна. Отклик виден. Решение принимает человек.
+          </p>
+          <form action="#jobs" role="search">
+            <svg aria-hidden="true"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <circle cx="10" cy="10" r="7.5" />
+              <path d="M16 16l5 5" />
+            </svg>
+            <input
+              type="search"
+              aria-label="Профессия, компания или город"
+              placeholder="Профессия, компания или город"
+              name="q"
+              maxlength="100"
+            />
+            <button class="pill">Найти</button>
+          </form>
+          <div class="quick">
+            <button>Дизайнер</button><button>Разработчик</button
+            ><button>Бариста</button>
+          </div>
+        </div>
+        <figure>
+          <img
+            src="./interview.webp"
+            width="1254"
+            height="1254"
+            fetchpriority="high"
+            alt="Кандидат обсуждает резюме с рекрутером"
+          />
+        </figure>
+      </section>
+      <section class="rules" id="rules">
+        <h2>Как мы меняем <span class="marker">правила найма</span></h2>
+        <div>
+          <div>
+            <img src="./voice.webp" width="130" height="130" alt="" />
+            <h3>Решает человек</h3>
+            <p>
+              Без автоматических отказов. Работодатель открывает резюме и сам
+              принимает решение. При отказе он указывает причину и пишет
+              комментарий.
+            </p>
+          </div>
+          <div>
+            <img src="./reply.webp" width="130" height="130" alt="" />
+            <h3>Условия отбора</h3>
+            <p>
+              В карточке видно, предусмотрен ли отбор без тестового задания
+              или формат нужно уточнить.
+            </p>
+          </div>
+          <div>
+            <img src="./terms.webp" width="130" height="130" alt="" />
+            <h3>Условия до отклика</h3>
+            <p>
+              В каждой карточке есть вилка дохода на руки и вид оформления.
+              Можно выбрать трудовой договор или ГПХ, в том числе с ИП или
+              самозанятым.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="jobs">
+        <div class="heading">
+          <h2 id="jobs-heading" tabindex="-1">Вакансии</h2>
+          <small>Демо-подборка</small>
+        </div>
+        <div class="controls">
+          <div class="filters">
+            <button aria-pressed="true">Все</button><button>Удалённо</button
+            ><button>Без опыта</button><button>Подработка</button
+            ><button>Гибрид</button><button>Без тестового</button>
+          </div>
+          <select aria-label="Город">
+            <option value="">Все города</option>
+            <option>Москва</option>
+            <option>Санкт-Петербург</option>
+            <option>Екатеринбург</option>
+            <option>Казань</option>
+            <option>Новосибирск</option>
+          </select>
+        </div>
+        <div id="result"><p id="result-status" role="status" aria-atomic="true"></p><button id="clear-search" hidden>Сбросить всё</button></div>
+        <div class="cards" data-nosnippet><!--jobs--></div>
+        <button class="pill" id="more" hidden>Показать ещё</button>
+      </section>
+      <section id="resume" class="feature">
+        <div>
+          <span class="kicker">Резюме</span>
+          <h2>Один опыт.<br />Несколько <span class="marker">резюме</span></h2>
+          <p>
+            Пробуете себя в разных ролях? Создайте отдельное резюме для каждой.
+            Перед откликом выберите подходящую версию и добавьте пару строк о
+            том, чем заинтересовала вакансия.
+          </p>
+          <div class="example">
+            <small>Пример из опыта в кофейне</small>
+            <h3>Для вакансии бариста</h3>
+            <p>
+              Готовила до 80 напитков за смену, настраивала помол и обучила двух
+              новичков.
+            </p>
+            <h3>Для вакансии администратора</h3>
+            <p>
+              Составляла график для шести сотрудников, принимала поставки и
+              закрывала кассу.
+            </p>
+          </div>
+          <a class="pill" href="/#/resume/new">Создать резюме ↗</a>
+        </div>
+        <img
+          src="./candidate.webp"
+          width="660"
+          height="640"
+          alt="Девушка в наушниках составляет резюме за ноутбуком"
+          loading="lazy"
+        />
+      </section>
+      <section class="feature" id="response">
+        <div>
+          <span class="kicker">Отклики</span>
+          <h2>Что с моим<br />откликом?</h2>
+          <p>
+            В «Откликах» видно, когда вы отправили резюме и открыл ли его
+            работодатель. Здесь же появится решение компании.
+          </p>
+          <p>
+            Посмотрите пример. Выберите приглашение или отказ, чтобы увидеть,
+            что делать дальше.
+          </p>
+        </div>
+        <div class="timeline">
+          <small>Пример отклика · Бариста</small>
+          <ol>
+            <li>Резюме отправлено <small>Вчера, 10:15</small></li>
+            <li>Резюме просмотрено <small>Вчера, 13:40</small></li>
+            <li>Ответ работодателя <small>Сегодня, 09:20</small></li>
+          </ol>
+          <div
+            class="outcomes"
+            role="group"
+            aria-label="Пример ответа работодателя"
+            hidden
+          >
+            <button aria-pressed="true" aria-controls="invite">
+              Приглашение
+            </button>
+            <button aria-pressed="false" aria-controls="decline">Отказ</button>
+          </div>
+          <div aria-live="polite">
+            <div id="invite">
+              <blockquote>
+                Анна, нам понравился ваш опыт обучения новичков. Удобно
+                встретиться в кофейне в четверг в 15:00?
+              </blockquote>
+              <p>
+                Ответьте в чате. Подтвердите время или предложите свой вариант.
+              </p>
+            </div>
+            <div id="decline">
+              <blockquote>
+                Анна, спасибо за отклик! Нам нужен человек на утренние смены с
+                7:00. В резюме вы указали, что свободны только после обеда.
+              </blockquote>
+              <p>
+                Причина — график. Если ваша доступность изменилась, обновите
+                резюме перед следующим откликом.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="guide">
+        <div>
+          <h2>Когда ждать<br />ответа?</h2>
+          <img src="./reply.webp" width="220" height="220" alt="" />
+        </div>
+        <div>
+          <small>Пример статистики компании</small>
+          <dl>
+            <dt>2 дня</dt>
+            <dd>
+              <h3>Медиана первого ответа</h3>
+              <p>
+                Половина первых ответов за последние 30 дней пришла в течение
+                двух дней. Это наблюдение, а не срок решения.
+              </p>
+            </dd>
+            <dt>92%</dt>
+            <dd>
+              <h3>Доля откликов с первым ответом</h3>
+              <p>
+                На 92 из 100 откликов пришёл первый ответ. Это личное сообщение,
+                обратная связь, приглашение или отказ. Просмотр резюме не считается.
+              </p>
+            </dd>
+            <dt>95%</dt>
+            <dd>
+              <h3>Индекс вежливости</h3>
+              <p>
+                19 из 20 опрошенных кандидатов назвали общение уважительным.
+                После ответа вы тоже можете оценить общение и поставить компании
+                от одной до пяти звёзд за процесс найма.
+              </p>
+            </dd>
+          </dl>
+        </div>
+      </section>
+      <section class="feature" id="questions">
+        <div>
+          <span class="kicker">Перед собеседованием</span>
+          <h2>О чём спросить <span class="marker">работодателя</span></h2>
+          <p>
+            Выберите тему и скопируйте вопрос для чата. Так проще договориться
+            об условиях до начала работы.
+          </p>
+        </div>
+        <div class="prompts">
+          <details open>
+            <summary>Зарплата и премии</summary>
+            <p>
+              Подскажите, какая часть зарплаты гарантирована на руки? От чего
+              зависит премия и как часто её выплачивают?
+            </p>
+          </details>
+          <details>
+            <summary>Оформление</summary>
+            <p>
+              Какой договор мы заключим? Можно заранее посмотреть проект
+              договора и обсудить сроки выплат?
+            </p>
+          </details>
+          <details>
+            <summary>Тестовое задание</summary>
+            <p>
+              Уточните, пожалуйста, как пройдёт отбор и можно ли вместо
+              задания обсудить пример из моего портфолио?
+            </p>
+          </details>
+          <details>
+            <summary>Сроки решения</summary>
+            <p>
+              Спасибо за встречу! Когда ждать обратную связь и кому можно
+              написать, если решение задержится?
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="safety">
+        <h2>Что делать, если вакансия вызывает сомнения?</h2>
+        <div>
+          <p>
+            Если просят перевести деньги за доступ к работе или назвать код из
+            СМС, прекратите общение. Не отправляйте реквизиты карты и фотографии
+            документов.
+          </p>
+          <p>
+            Откройте вакансию и нажмите «Пожаловаться». Выберите причину,
+            например «Набор уже закрыт» или «Условия не совпадают». Вакансия
+            исчезнет из вашего поиска.
+          </p>
+          <small
+            >Не отправляйте работодателю данные карты и коды из SMS.</small
+          >
+        </div>
+      </section>
+      <section id="faq">
+        <h2>Частые вопросы</h2>
+        <details>
+          <summary>Как найти удалённую работу?</summary>
+          <p>
+            Выберите «Удалённо» в подборке вакансий. Оставьте «Все города»,
+            чтобы увидеть предложения из разных регионов. Уточните у
+            работодателя часовой пояс и требования к месту проживания.
+          </p>
+        </details>
+        <details>
+          <summary>Где искать работу без опыта?</summary>
+          <p>
+            Выберите «Без опыта» или введите «стажёр» в поиске. В резюме опишите
+            учебные проекты, практику и задачи, с которыми справились
+            самостоятельно.
+          </p>
+        </details>
+        <details>
+          <summary>Что означает зарплата на руки?</summary>
+          <p>
+            Это сумма после удержания НДФЛ. Если указана вилка, спросите, какая
+            часть дохода фиксирована и от чего зависит премия.
+          </p>
+        </details>
+        <details>
+          <summary>Как рассчитывается индекс вежливости?</summary>
+          <p>
+            Это доля кандидатов, которые назвали общение с компанией
+            уважительным. Оценить общение можно после ответа работодателя. Срок
+            ответа учитывается отдельно.
+          </p>
+        </details>
+        <details>
+          <summary>Можно ли искать вакансии без тестовых заданий?</summary>
+          <p>
+            Да. Выберите фильтр «Без тестового» в подборке. Если после отклика
+            просят выполнить бесплатную работу, об этом можно сообщить в
+            карточке вакансии.
+          </p>
+        </details>
+        <details>
+          <summary>Можно ли скачать резюме?</summary>
+          <p>
+            Да. Откройте раздел резюме в профиле, выберите нужную версию и
+            скачайте её в PDF. Перед отправкой проверьте контакты и название
+            должности.
+          </p>
+        </details>
+        <details>
+          <summary>Что делать, если я получил отказ?</summary>
+          <p>
+            Откройте комментарий работодателя в «Откликах». Если причина в
+            нехватке информации, добавьте в резюме конкретный пример работы.
+            Если дело в графике, уточните свои часы в следующем отклике.
+          </p>
+        </details>
+        <details>
+          <summary>Когда нужно войти в HRmeet?</summary>
+          <p>
+            Искать вакансии, добавлять их в избранное и составлять резюме можно
+            без регистрации. Для сохранения резюме в профиль, отклика и
+            переписки нужен вход по почте и паролю.
+          </p>
+        </details>
+      </section>
+      <section class="finish">
+        <h2>С чего начнём?</h2>
+        <div>
+          <a class="pill" href="#jobs">Найти работу ↑</a
+          ><a class="pill" href="/#/resume/new">Создать резюме ↗</a>
+        </div>
+        <a href="/rabotodatelyam/">Я работодатель ↗</a>
+      </section>
+    </main>
+    <footer>
+      <a href="/"><img src="/hrmeet.svg" width="112" alt="HRmeet" /></a
+      ><a href="#jobs">Вакансии</a><a href="/#/resume/new">Создать резюме</a
+      ><a href="/rabotodatelyam/">Работодателям</a><a href="#">Наверх ↑</a>
+    </footer>
+  </body>
+</html>

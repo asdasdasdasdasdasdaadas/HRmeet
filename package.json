@@ -1,0 +1,47 @@
+{
+  "name": "hrmeet",
+  "version": "1.0.0",
+  "description": "HRmeet — вакансии, резюме и подбор сотрудников",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run build && node tests/qa.mjs && node tests/interface.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server/main.mjs",
+    "sandbox": "HR_SANDBOX=1 node server/main.mjs",
+    "test:server": "npm run build && node tests/auth.mjs && node tests/standard.mjs && node tests/replies.mjs && node tests/server.mjs && node tests/regressions.mjs",
+    "test:auth-focus": "npm run build && node tests/auth-focus.mjs",
+    "test:admin": "node tests/admin.mjs",
+    "test:workflows": "npm run build && node tests/workflows.mjs",
+    "test:accessibility": "npm run build && node tests/accessibility.mjs",
+    "test:privacy": "node tests/privacy.mjs && node tests/offline-restore.mjs && node tests/privacy-ui.mjs && node tests/privacy-ui-integrated-extended.mjs",
+    "test:trust": "node tests/admin.mjs && node tests/trust-proof.mjs",
+    "init:storage": "node server/init-storage.mjs",
+    "test:deploy": "node tests/production.mjs",
+    "test:recovery": "node tests/recovery.mjs && node tests/recovery-smtp.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@phosphor-icons/react": "^2.1.10",
+    "jspdf": "^4.2.1",
+    "nodemailer": "^10.6.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "axe-core": "^4.11.1",
+    "prettier": "^3.10.2",
+    "playwright-core": "^1.66.0",
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "private": true
+}

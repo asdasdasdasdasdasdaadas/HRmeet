@@ -1,0 +1,54 @@
+/* The modal and desktop rail share the same search filter controls. */
+body :is(.filterScroll, .grid > aside) > .row:has(> .facetTitle) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+}
+body :is(.filterScroll, .grid > aside) > .row > .facetTitle {
+  min-inline-size: 0;
+  inline-size: auto;
+  overflow-wrap: normal;
+}
+body :is(.filterScroll, .grid > aside) > .row:has(> .facetTitle) > button.muted {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  padding-inline: 8px;
+  min-block-size: 32px;
+  border-radius: 8px;
+}
+body :is(.filterScroll, .grid > aside) .salaryInput {
+  /* Its short labels are anonymous flex items, so keep them as whole words. */
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+body :is(.filterScroll, .grid > aside) .salaryInput > input {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  inline-size: auto;
+}
+
+.reputationFilters {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.reputationFilters label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.reputationFilters select {
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 1px solid var(--edge, #dfe1e5);
+  border-radius: 10px;
+  background-color: var(--panel, white);
+  color: var(--text, #17181b);
+  font-size: 16px;
+  font-weight: 400;
+}
+.reputationFilters small {
+  line-height: 1.4;
+  color: var(--gray);
+}

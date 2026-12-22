@@ -1,0 +1,23 @@
+[Unit]
+Description=HRmeet
+After=network.target
+
+[Service]
+Type=simple
+User=hrmeet
+Group=hrmeet
+WorkingDirectory=/opt/hrmeet
+EnvironmentFile=/etc/hrmeet.env
+ExecStart=/usr/bin/node server/main.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/hrmeet
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

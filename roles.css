@@ -1,0 +1,400 @@
+.loginPage {
+  background: var(--softBg, #f6f7f8);
+  grid-template-columns: minmax(0, 1fr);
+}
+.loginPage .dialog {
+  max-height: none;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  box-shadow: 0 10px 40px #18182107;
+}
+.authBrand,
+.authRoles,
+.officeActions,
+.office > small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.authBrand {
+  justify-content: center;
+  margin: 3px 0 24px;
+}
+.authRoles {
+  position: relative;
+  isolation: isolate;
+  padding: 4px;
+  margin: 18px 0 26px;
+  gap: 0;
+  border-radius: 40px;
+  background: var(--control);
+}
+.authRoles::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  background: var(--canvas);
+  border-radius: inherit;
+  box-shadow: 0 1px 5px #0002;
+  z-index: -1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .authRoles::before {
+    transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+.authRoles:has(button:last-child[aria-pressed="true"])::before {
+  transform: translateX(100%);
+}
+.auth .authRoles button {
+  flex: 1;
+  background: transparent;
+  border-radius: 40px;
+  color: var(--gray);
+  gap: 7px;
+  padding: 0 2px;
+  min-height: 46px;
+  font-size: 15px;
+}
+.auth .authRoles button[aria-pressed="true"],
+.auth .authRoles button:hover {
+  color: var(--ink);
+}
+.authRoles button svg {
+  width: 19px;
+  height: 19px;
+}
+.auth .authHint {
+  margin: -10px 0 18px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--gray);
+}
+@media (max-width: 420px) {
+  .auth .authRoles button {
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+@media (max-width: 360px) {
+  .authRoles button svg {
+    display: none;
+  }
+}
+.auth .tel {
+  border-radius: 15px;
+}
+.auth small {
+  line-height: 1.45;
+}
+.authReturn {
+  margin: 20px auto 0;
+}
+.officeActions {
+  margin-left: auto;
+  gap: 20px;
+}
+.office {
+  margin: 40px auto 24px;
+  overflow-wrap: anywhere;
+}
+.office > small,
+.officeBox small {
+  color: var(--gray);
+  font-size: 14px;
+}
+.office h1 {
+  margin: 12px 0;
+  font-size: clamp(28px, 4vw, 42px);
+}
+.officeBox {
+  padding: 26px;
+  background: var(--panel, white);
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  margin-top: 20px;
+}
+.officeBox h2 {
+  margin: 0;
+}
+.officeBox p {
+  color: var(--muted, #646870);
+}
+.officeBox form,
+.officeBox label {
+  display: grid;
+  gap: 10px;
+}
+.officeBox form {
+  max-width: 640px;
+  margin: 18px 0;
+  gap: 18px;
+}
+.officeBox input,
+.officeBox textarea {
+  background: var(--softBg, #f5f6f7);
+  padding: 15px;
+  border-radius: 14px;
+  width: 100%;
+}
+.officeBox textarea {
+  min-height: 110px;
+}
+.officeDraft {
+  width: 100%;
+  margin: 12px 0;
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+  justify-content: start;
+}
+.officeDraft span {
+  flex: 1;
+  min-width: 0;
+}
+.officeDraft small {
+  display: block;
+}
+@media (max-width: 700px) {
+  .officeActions {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .officeActions .soft {
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  .officeBox {
+    padding: 18px;
+  }
+  .officeBox .row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .office {
+    margin-top: 24px;
+  }
+  header .bar:has(.officeActions) {
+    display: flex;
+    gap: 6px;
+  }
+}
+@media (max-width: 420px) {
+  .auth h2 {
+    font-size: 21px;
+  }
+  .bar:has(.officeActions) .wordmark {
+    display: none;
+  }
+}
+.officeBox p {
+  margin: 14px 0 0;
+  line-height: 1.5;
+}
+.officeBox > small {
+  display: block;
+  margin-top: 16px;
+  line-height: 1.45;
+}
+.officeBox form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.officeBox label {
+  min-width: 0;
+}
+.payRange {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.payRange input {
+  min-width: 0;
+}
+.officeBox select,
+.decisionForm select {
+  display: block;
+  width: 100%;
+  font: inherit;
+  background: var(--control);
+  color: var(--ink);
+  border: 0;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 6px 0;
+}
+.officeBox label.pledge {
+  display: flex;
+  align-items: flex-start;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.pledge input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--ink);
+}
+.decisionForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+.decisionForm .actions button {
+  flex: 1;
+}
+.decisionForm label {
+  font-weight: 600;
+  display: block;
+}
+.decisionForm p,
+.reportLink,
+.jobConditions {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--gray);
+}
+.jobConditions {
+  margin: 10px 0 0;
+  font-weight: 550;
+}
+.reportLink {
+  margin-top: 16px;
+  font-weight: 650;
+}
+.reportLink:hover {
+  color: var(--ink);
+}
+.reportReview {
+  background: var(--control);
+  padding: 18px;
+  border-radius: 18px;
+  margin: 16px 0;
+}
+.reportReview .soft {
+  background: var(--canvas);
+}
+.entryHint{background:var(--control);padding:12px 16px;border-radius:16px;text-align:center;font-size:14px;line-height:1.45}
+.authBrand a{display:flex}
+
+.auth .emailAuth label {
+  display: block;
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+}
+.auth .emailAuth label input {
+  display: block;
+  width: 100%;
+  margin: 5px 0 0;
+  font-size: 16px;
+}
+.auth .authAlternative {
+  display: block;
+  margin: 12px auto 0;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.auth .authRoles { margin: 16px 0 18px; }
+.auth .emailAuth { display: grid; gap: 15px; }
+.auth .emailAuth label { margin: 0; font-weight: 600; }
+.auth .emailAuth :is(label input, .authPassword input) {
+  width: 100%;
+  margin: 6px 0 0;
+  height: 48px;
+  font-size: 16px;
+  font-weight: 450;
+  border-radius: 14px;
+}
+.auth .emailAuth .authPassword { position: relative; margin-top: 6px; }
+.auth .emailAuth .authPassword input { margin: 0; padding-right: 50px; }
+.auth .emailAuth .authPassword button {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray);
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  border-radius: 11px;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+.auth .authPassword button:hover { background: var(--control); }
+.auth .emailAuth .lime { margin: 3px 0 0; min-height: 48px; }
+.auth .emailAuth .authError { margin: 0; font-size: 14px; }
+.auth .authSwitch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  color: var(--gray);
+  font-size: 14px;
+}
+.auth .authSwitch button {
+  margin: 0;
+  padding: 6px 5px;
+  width: auto;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  border-radius: 9px;
+}
+.auth .authSwitch button:hover { background: var(--control); }
+.auth .authInfo:empty { display: none; }
+.auth .privacyLinkRow { margin-bottom: 0; text-align: center; }
+@media (max-width: 420px), (max-height: 740px) {
+  .auth .emailAuth { gap: 11px; }
+  .auth .authRoles { margin: 12px 0; }
+  .auth .authInfo { margin-top: 8px; }
+  .auth .privacyLinkRow { margin-top: 8px; }
+}
+
+body .employerAccess .dialog { width: min(472px, 100%); }
+.employerAccess .authBrand { margin: 0 0 16px; }
+.employerAccess .loginHeading { text-align: center; font-size: clamp(21px, 5vw, 28px); }
+.employerAccess .entryHint { margin: 0; padding: 0; background: none; color: var(--gray); }
+.employerAccess .accessModes button { min-height: 40px; }
+.employerAccess .authInfo { display: block; text-align: center; }
+.employerAccess .publicLink { font-weight: 600; }
+.auth .emailAuth .employerNames {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.auth .emailAuth .employerNames input { min-width: 0; }
+@media (max-width: 470px) {
+  .auth .emailAuth .employerNames { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .employerAccess .authBrand { margin-bottom: 12px; }
+}
+@media (max-width: 470px) {
+  body .employerAccess .loginHeading { font-size: clamp(21px, 6.4vw, 25px); }
+  body .employerAccess .authBrand img.hrLogo { height: 24px; width: auto; }
+  .employerAccess .publicLink { padding-top: 12px; }
+}
+.auth .passwordLabel { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.auth .passwordLabel button {
+  min-height: 28px;
+  width: auto;
+  margin: -5px 0;
+  padding: 3px 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--gray);
+  font-weight: 650;
+}
+.auth .passwordLabel button:hover { color: var(--ink); background: var(--control); }
+.auth.recovery { margin-top: 18px; overflow-wrap: anywhere; }
+.auth.recovery h2 { font-size: 21px; margin: 0; }
+.auth.recovery p:not(.authError) { font-size: 15px; line-height: 1.5; margin: 0; color: var(--gray); }
+.auth.recovery p + p { margin-top: 10px; }
+.auth.recovery a.lime { display: flex; margin: 20px 0 0; justify-content: center; align-items: center; }
+.auth.recovery .soft { margin: 0; }

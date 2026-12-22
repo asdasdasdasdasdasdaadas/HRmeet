@@ -1,0 +1,498 @@
+body:has(.hrDesk) {
+  background: var(--wash);
+}
+.hrDesk {
+  margin: 28px 0 90px;
+  overflow-wrap: anywhere;
+  --hr: var(--panel, white);
+  --hrLine: 1px solid var(--border);
+}
+.hrHeading,
+.hrLine,
+.hrTools,
+.hrTabs,
+.hrChips,
+.hrDetails,
+.hrFoot,
+.hrListing,
+.hrOrg,
+.hrChips label,
+.hrTools label,
+.hrCandidate p,
+.hrFoot small,
+.hrIssue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hrHeading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.hrOrg,
+.hrDesk .hrOrg .choiceButton {
+  font-size: 15px;
+  color: var(--gray);
+  padding: 0;
+  min-height: 26px;
+  background: none;
+}
+body .hrDesk h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -0.055em;
+  margin: 8px 0;
+  line-height: 1.15;
+}
+.hrTabs {
+  gap: 26px;
+  border-bottom: var(--hrLine);
+  margin: 18px 0 24px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.hrTabs button {
+  color: var(--gray);
+  padding: 15px 2px;
+  white-space: nowrap;
+  gap: 8px;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+}
+.hrTabs button[aria-pressed="true"] {
+  border-color: #b0d725;
+  color: var(--ink);
+}
+.hrTabs b,
+.hrChips b {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.hrTabs b {
+  padding: 3px 7px;
+  background: var(--control);
+  border-radius: 16px;
+}
+.hrTools label,
+.hrDesk .hrTools .choiceButton {
+  background: var(--hr);
+  border: var(--hrLine);
+  padding: 0 16px;
+  height: 50px;
+  border-radius: 16px;
+  min-width: 0;
+}
+.hrTools label {
+  flex: 1;
+  color: var(--gray);
+}
+.hrTools label:focus-within {
+  border-color: var(--strongLine, #8d959b);
+}
+.hrTools input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  outline: none;
+  border: none;
+  background: none;
+  color: var(--ink);
+}
+.hrTools .choiceButton {
+  max-width: 32%;
+}
+.hrTools .choiceButton span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hrChips,
+.hrFoot,
+.hrDetails,
+.hrListing,
+.hrIssue {
+  flex-wrap: wrap;
+}
+.hrChips {
+  gap: 7px;
+  margin: 18px 0 22px;
+}
+.hrChips button,
+.hrChips label,
+.hrFoot button,
+.hrListing button {
+  font-size: 14px;
+}
+.hrChips button {
+  padding: 10px 14px;
+  background: var(--control);
+  border-radius: 24px;
+  gap: 7px;
+}
+.hrChips button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--inverse, white);
+}
+[data-theme="dark"] .hrChips button[aria-pressed="true"] {
+  background: var(--highlight);
+  color: var(--selectedInk);
+}
+.hrChips label {
+  margin-left: auto;
+  gap: 7px;
+  cursor: pointer;
+}
+.hrChips input {
+  accent-color: #688410;
+  width: 18px;
+  height: 18px;
+}
+.hrGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 28%);
+  gap: 22px;
+  align-items: start;
+}
+.hrRows,
+.hrDesk aside,
+.hrMemo,
+.hrDesk form.hrProfile {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.hrPanel,
+.hrCandidate,
+.hrEmpty,
+.hrListing,
+.hrIssue {
+  padding: 24px;
+  background: var(--hr);
+  border: var(--hrLine);
+  border-radius: 22px;
+}
+.hrPanel h3,
+.hrCandidate h3,
+.hrListing h3,
+.hrEmpty h3 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.hrPanel button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0;
+  font-size: 15px;
+  font-weight: 520;
+  text-align: left;
+  border-bottom: var(--hrLine);
+  border-radius: 0;
+}
+.hrPanel button:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.hrPanel button:hover,
+.hrNote:hover,
+.hrListing button:hover,
+.hrTabs button:hover {
+  opacity: .78;
+}
+.hrPanel p,
+.hrCandidate p,
+.hrDemo,
+.hrListing,
+.hrEmpty,
+.hrMemo label {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.hrPanel p {
+  margin: 12px 0 0;
+}
+.hrAvatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--highlight);
+  color: var(--selectedInk, #3a500b);
+  font-weight: 700;
+}
+.hrWho {
+  flex: 1;
+  color: var(--gray);
+  font-size: 15px;
+}
+.hrStar {
+  margin-left: auto;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  color: var(--gray);
+}
+.hrStar:hover,
+.hrStar[aria-pressed="true"] {
+  background: var(--highlight);
+  color: var(--selectedInk, #344807);
+}
+.hrDetails {
+  margin: 17px 0;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--gray);
+}
+.hrDetails strong {
+  padding: 5px 10px;
+  background: var(--control);
+  color: var(--ink);
+  border-radius: 9px;
+  font-size: 13px;
+}
+.hrDetails strong[data-pending="true"] {
+  background: var(--cool, #e8f2ff);
+  color: var(--info, #1e588f);
+}
+.hrDetails span + span {
+  margin-left: auto;
+}
+.hrFoot {
+  gap: 8px;
+  border-top: var(--hrLine);
+  padding-top: 16px;
+}
+.hrFoot small {
+  margin-left: auto;
+  gap: 4px;
+  font-size: 13px;
+}
+.hrFoot small:not(.danger) {
+  color: var(--gray);
+}
+.hrFoot .soft,
+.hrFoot .lime,
+.hrListing .soft {
+  padding: 11px 16px;
+}
+.hrNote {
+  padding: 9px;
+}
+.hrCandidate details {
+  font-size: 14px;
+  margin: 12px 0;
+}
+.hrCandidate summary {
+  cursor: pointer;
+}
+.hrMemo {
+  margin-top: 16px;
+  justify-items: start;
+}
+.hrMemo label {
+  width: 100%;
+}
+.hrMemo textarea,
+.decisionForm label input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: var(--control);
+  border-radius: 14px;
+  color: var(--ink);
+  margin-top: 7px;
+}
+.hrListing > div:not(.logo) {
+  flex: 1;
+  min-width: min(235px, 100%);
+}
+.hrListing button {
+  color: var(--ink);
+}
+.hrDemo {
+  margin-top: 26px;
+}
+.hrEmpty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 46px 16px;
+  gap: 12px;
+}
+.hrRows > .hrEmpty:not(:only-child) {
+  display: none;
+}
+.hrIssue {
+  margin: 12px 0;
+  color: var(--danger, #a52e28);
+}
+.hrDesk .officeBox {
+  margin: 0;
+  min-width: 0;
+}
+.hrDesk.office .hrGrid {
+  margin-top: 26px;
+}
+.hrDesk .officeBox form {
+  max-width: none;
+  margin: 0;
+}
+.hrDesk .officeBox select,
+.hrDesk .officeBox input {
+  min-width: 0;
+}
+.hrDesk .officeBox textarea {
+  min-height: 144px;
+}
+.hrDesk .officeBox .pledge input {
+  flex: none;
+}
+.hrDesk .officeBox .hrFoot {
+  justify-content: flex-start;
+}
+@media (max-width: 930px) {
+  .hrGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hrDesk aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hrChips label {
+    margin-left: 0;
+  }
+}
+@media (max-width: 700px) {
+  .hrDesk {
+    margin-top: 10px;
+  }
+  .hrHeading .lime {
+    width: 100%;
+  }
+  .hrTabs {
+    margin: 12px 0 16px;
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .hrTabs button {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 0;
+  }
+  .hrTabs b {
+    display: none;
+  }
+  .hrTools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .hrTools label,
+  .hrTools button:last-child:nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .hrDesk .hrTools .choiceButton {
+    max-width: 100%;
+    padding: 0 10px;
+    font-size: 13px;
+    height: 40px;
+  }
+  .hrChips {
+    flex-wrap: nowrap;
+    overflow: auto;
+    scrollbar-width: none;
+    margin: 14px 0;
+    white-space: nowrap;
+  }
+  .hrChips label {
+    padding-right: 10px;
+  }
+  .hrChips button {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  .hrPanel,
+  .hrCandidate,
+  .hrListing {
+    padding: 16px;
+  }
+  .hrAvatar {
+    width: 39px;
+    height: 39px;
+    font-size: 13px;
+  }
+  .hrWho {
+    font-size: 13px;
+  }
+  .hrWho h3,
+  .hrListing h3 {
+    font-size: 18px;
+  }
+  .hrLine {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .hrFoot .soft,
+  .hrFoot .lime,
+  .hrListing .soft {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .hrFoot small {
+    margin: 0;
+  }
+  .hrDesk aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hrDetails {
+    font-size: 12px;
+  }
+  .hrListing .logo {
+    display: none;
+  }
+  .hrListing > div:not(.logo) {
+    flex-basis: 100%;
+  }
+  .hrDesk .payRange {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.hrChips > *,
+.hrTabs button {
+  flex-shrink: 0;
+}
+.hrMeter {
+  height: 6px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--control);
+  margin-top: 8px;
+}
+.hrMeter div {
+  height: 100%;
+  border-radius: 20px;
+  background: var(--selectedInk, #89ad14);
+}
+.hrDesk .hrListing button {
+  flex-shrink: 0;
+}
+
+.vacancyFields {
+  display: grid;
+  gap: inherit;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+.vacancyError {
+  margin: 8px 0;
+}

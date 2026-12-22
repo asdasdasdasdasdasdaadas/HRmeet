@@ -1,0 +1,511 @@
+/* Resume editor */
+body .wizard {
+  max-width: 1060px;
+  margin-top: 22px;
+}
+body .wizard .wizTitle {
+  margin: 14px 0 24px;
+}
+body .wizard .wizTitle h1 {
+  font-size: clamp(26px, 3vw, 38px);
+}
+body .wizard .wizGrid {
+  grid-template-columns: 276px minmax(0, 1fr);
+  gap: 28px;
+}
+body .wizard .wizSteps {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.resumeProgress {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 20px 22px;
+  background: #1a1e20;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+.resumeProgress::before {
+  content: "";
+  position: absolute;
+  inset: -65% -32% 5% 48%;
+  z-index: -1;
+  background: repeating-radial-gradient(
+    ellipse at center,
+    transparent 0 6px,
+    #d6fa4859 7px,
+    transparent 8px
+  );
+  transform: rotate(32deg);
+  mask-image: linear-gradient(to top, transparent, #000 45%);
+}
+.resumeProgress strong {
+  display: block;
+  font-size: 32px;
+  letter-spacing: -0.04em;
+  margin: 4px 0 14px;
+}
+.resumeProgress small {
+  font-size: 16px;
+  color: #c5c9ca;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.resumeProgress div {
+  display: flex;
+  gap: 5px;
+}
+.resumeProgress i {
+  flex: 1;
+  background: #555a5a;
+  border-radius: 6px;
+  height: 5px;
+}
+.resumeProgress i[data-done="true"] {
+  background: #d6fa48;
+}
+body .wizard .wizMeter {
+  display: none;
+}
+.wizard .wizLinks {
+  position: relative;
+  margin: 14px 0 0;
+  gap: 4px;
+}
+body .wizard .wizLinks button {
+  color: var(--ink, #181b1e);
+  background: transparent;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-size: 15px;
+  gap: 12px;
+}
+body .wizard .wizLinks button:hover {
+  background: var(--control);
+}
+body .wizard .wizLinks button span {
+  background: var(--control);
+  color: var(--secondary, #515458);
+  font-size: 13px;
+  width: 28px;
+  height: 28px;
+}
+body .wizard .wizLinks button[data-done="true"] span {
+  background: var(--highlight);
+  color: var(--selectedInk, #425200);
+}
+body .wizard .wizLinks button[aria-current] {
+  background: var(--highlight);
+  font-weight: 650;
+}
+body .wizard .wizLinks button[aria-current] span {
+  background: #202421;
+  color: #ddfa61;
+}
+body .wizard .wizReset {
+  margin: 12px 0 0 8px;
+}
+body .wizard .wizPanel {
+  gap: 20px;
+  padding: 30px 34px;
+  border-radius: 24px;
+  background: var(--canvas);
+  border: 1px solid var(--border);
+}
+.wizard .resumeStep {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary, #55595f);
+  margin-bottom: -12px;
+}
+body .wizard .wizPanel > h2 {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+.wizard .resumeNotice {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 11px 15px;
+  border-radius: 12px;
+  background: var(--control);
+  color: var(--secondary, #52555a);
+}
+.wizard .cvField {
+  font-size: 14px;
+  gap: 9px;
+}
+body .wizard .cvField :is(input, textarea) {
+  border: 1px solid var(--border);
+  background: var(--canvas);
+  border-radius: 12px;
+  min-width: 0;
+}
+body .wizard .cvField :is(input, textarea):enabled:hover {
+  border-color: var(--field-focus);
+}
+body .wizard .cvField [aria-invalid="true"] {
+  border-color: var(--danger, #b43229);
+}
+.wizard .cvSalary input {
+  padding-right: 36px;
+}
+.wizard .cvSalary span {
+  pointer-events: none;
+}
+.wizard .cvPills button {
+  max-width: 100%;
+  min-height: 40px;
+}
+.wizard .cvPills button[aria-pressed="true"] {
+  background: var(--highlight);
+  border-color: #a6c634;
+  color: var(--ink, #191a1b);
+}
+.wizard .formatOptions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.wizard .formatOptions button {
+  min-height: 52px;
+  border-radius: 14px;
+  padding: 9px;
+  font-weight: 550;
+}
+.wizard .formatOptions svg {
+  width: 20px;
+  height: 20px;
+}
+.wizard .wizFoot {
+  margin: 0;
+  gap: 10px;
+}
+.wizard .resumeReview {
+  margin-left: auto;
+  font-size: 14px;
+  min-height: 42px;
+  padding: 0 10px;
+  border-radius: 12px;
+}
+.wizard .resumeReview:hover {
+  background: var(--control);
+}
+.wizard .cvPrivacy {
+  margin: 0;
+}
+.wizard .cvIssue {
+  padding: 12px;
+  background: var(--control);
+  border-radius: 12px;
+}
+.wizard .cvIssue:hover {
+  background: var(--hoverBg, #e9ebed);
+}
+/* Saved resumes and reading view */
+body .library .cvcard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+}
+body .library .cvDetail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: baseline;
+  margin: 16px 0;
+}
+.library .cvDetail strong {
+  font-size: 18px;
+}
+.library .cvDetail span {
+  color: var(--secondary, #55595f);
+}
+.resumeTags {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.resumeTags li {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  background: var(--control);
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.library .resumeTags {
+  margin-bottom: 20px;
+}
+body .library .cvcard .cvNumbers {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 0;
+  flex-wrap: wrap;
+}
+.library .cvNumbers span {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: start;
+  gap: 3px;
+  color: var(--secondary, #54575b);
+  font-size: 13px;
+}
+.library .cvNumbers span b {
+  font-size: 21px;
+}
+body .library .cvbtn {
+  margin: 0;
+  gap: 8px;
+}
+body .library .cvbtn button {
+  flex: auto;
+  height: 44px;
+  padding-inline: 12px;
+}
+body .library .cvbtn button:first-child {
+  background: var(--ink, #1c1e21);
+  color: var(--inverse, #fff);
+}
+body .library .cvbtn button:first-child:hover {
+  opacity: 0.85;
+}
+body .resumeSheet {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+body .resumeSheet .resumeIdentity {
+  padding: 20px;
+  background: var(--control);
+  border-radius: 18px;
+}
+body .resumeSheet .resumeIdentity h2 {
+  font-size: 16px;
+  letter-spacing: 0;
+  font-weight: 550;
+  line-height: 1.4;
+  margin: 0;
+}
+body .resumeSheet .resumeIdentity h3 {
+  font-size: clamp(21px, 2.4vw, 27px);
+  letter-spacing: -0.035em;
+  margin: 5px 0;
+  line-height: 1.2;
+}
+.resumeIdentity strong {
+  font-size: 18px;
+  display: block;
+  margin: 8px 0;
+}
+body .resumeSheet .resumeIdentity p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+.resumeIdentity p:empty {
+  display: none;
+}
+body .resumeSheet > div {
+  margin: 20px 0 0;
+  border: 0;
+}
+body .resumeSheet > div h3 {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+  margin: 0 0 8px;
+}
+body .resumeSheet > div p {
+  margin: 0;
+  font-size: 15px;
+}
+@media (max-width: 980px) {
+  body .wizard .wizGrid {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px;
+  }
+  body .wizard .wizPanel {
+    padding: 22px;
+  }
+  .wizard .formatOptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wizard .formatOptions button {
+    gap: 6px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 760px) {
+  body .wizard {
+    margin-top: 12px;
+  }
+  body .wizard .wizTitle {
+    margin: 10px 0 12px;
+  }
+  body .wizard .wizGrid {
+    gap: 10px;
+  }
+  .resumeProgress,
+  .resumeStep {
+    display: none;
+  }
+  body .wizard .wizMeter {
+    display: flex;
+    padding: 0;
+  }
+  body .wizard .wizReset {
+    margin: 0 0 0 6px;
+  }
+  .wizard .wizLinks {
+    margin: 2px 0 0;
+    overflow: auto;
+    scrollbar-width: none;
+    gap: 4px;
+  }
+  body .wizard .wizLinks button {
+    font-size: 14px;
+    gap: 6px;
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 6px 10px;
+  }
+  body .wizard .wizLinks button span {
+    height: 24px;
+    width: 24px;
+  }
+  body .wizard .wizLinks button:focus-visible:not(#content) {
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  body .wizard .wizPanel {
+    padding: 18px 16px;
+    gap: 18px;
+    border-radius: 18px;
+  }
+  body .wizard .wizPanel > h2 {
+    font-size: 23px;
+  }
+  .wizard .formatOptions {
+    gap: 6px;
+  }
+  .wizard .formatOptions button {
+    font-size: 13px;
+    padding: 9px 2px;
+    border-radius: 12px;
+  }
+  .wizard .wizFoot {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .wizard .wizFoot .lime {
+    margin-left: auto;
+  }
+  .wizard .resumeReview {
+    padding: 0 4px;
+    font-size: 13px;
+  }
+  .wizard .wizFoot:has(.resumeReview) .lime {
+    margin-left: 0;
+  }
+  body .library .cvcard .cvNumbers span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 430px) {
+  .wizard .resumeReview {
+    order: 3;
+    width: 100%;
+  }
+  .wizard .wizFoot:has(.resumeReview) .lime {
+    margin-left: auto;
+  }
+  .wizard .wizHead span {
+    text-align: right;
+  }
+  body .library .cvcard .cvNumbers span {
+    font-size: 11px;
+  }
+}
+.wizard .resumeProgress strong small {
+  display: inline;
+  margin: 0;
+}
+.wizard .wizLinks button span {
+  flex-shrink: 0;
+}
+.wizard .wizLinks button:disabled {
+  cursor: wait;
+}
+.wizard .wizPanel > h2 {
+  scroll-margin-top: 100px;
+}
+.wizard .cvField :is(input, textarea) {
+  scroll-margin-block: 120px;
+}
+@media (min-width: 761px) and (max-height: 740px) {
+  body .wizard .wizSteps {
+    position: static;
+  }
+}
+
+.wizard .resumeSuggest {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+}
+.resumeOptions {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  inset-inline: 0;
+  max-height: min(286px, 38dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 6px;
+  background: var(--raised, var(--canvas));
+  box-shadow: 0 10px 32px #0000001a;
+}
+.resumeOptions [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.resumeOptions svg {
+  flex: none;
+  color: var(--muted, #62666c);
+}
+.resumeOptions [aria-selected="true"],
+.resumeOptions [role="option"]:active {
+  background: var(--highlight);
+}
+.wizard .moreSkills {
+  justify-self: start;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--control);
+  font-size: 14px;
+}
+.wizard .moreSkills:hover {
+  background: var(--hoverBg, #e9ebed);
+}

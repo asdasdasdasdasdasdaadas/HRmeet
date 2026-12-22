@@ -1,0 +1,912 @@
+body:has(.recruitShell) {
+  --rail: 252px;
+  --paper: var(--panel, #fff);
+  --quiet: var(--muted, #6c7079);
+  --hair: 1px solid var(--border);
+  --tint: var(--softBg, #f5f6f7);
+  background: var(--wash);
+}
+body main.wrap:has(.recruitShell) {
+  width: auto;
+  padding: 0;
+  max-width: none;
+}
+.recruitShell.hrDesk {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.recruitMain {
+  margin-left: var(--rail);
+  padding: 42px clamp(26px, 3vw, 64px) 90px;
+  max-width: 1640px;
+}
+.recruitRail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  background: var(--paper);
+  border-right: var(--hair);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  z-index: 5;
+  padding: 32px 18px 22px;
+}
+.recruitRail > .hrLogo {
+  width: 136px;
+  height: auto;
+  margin: 0 12px 32px;
+}
+.recruitRail .hrOrg {
+  border: var(--hair);
+  padding: 12px;
+  border-radius: 14px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.recruitShell .hrOrg .choiceButton {
+  width: 100%;
+  justify-content: start;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 620;
+}
+.hrOrg .choiceButton span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hrOrg .choiceButton svg:last-child {
+  margin-left: auto;
+}
+.railTitle {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--quiet);
+  margin: 34px 14px 14px;
+}
+.recruitRail .hrTabs {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 5px;
+  border: 0;
+  margin: 0;
+  flex: none;
+  overflow: visible;
+}
+.recruitRail .hrTabs button,
+.railBottom > button {
+  padding: 14px;
+  justify-content: start;
+  border-radius: 14px;
+  border: 0;
+  font-size: 15px;
+  gap: 12px;
+  color: var(--secondary, #464a50);
+  font-weight: 570;
+  transition: background 0.16s;
+}
+.recruitRail .hrTabs button:hover,
+.railBottom > button:hover,
+.recruiter button:hover {
+  background: var(--tint);
+  text-decoration: none;
+}
+.recruitRail .hrTabs button[aria-pressed="true"] {
+  background: var(--lime);
+  color: #141519;
+  font-weight: 680;
+}
+.recruitRail .hrTabs b {
+  margin-left: auto;
+  font-size: 13px;
+  background: transparent;
+  padding: 0;
+  font-weight: 600;
+}
+.railBottom {
+  display: grid;
+  margin-top: auto;
+  padding-top: 36px;
+}
+.railBottom .themeChooser {
+  padding: 10px 12px;
+}
+.railBottom .themeChooser button {
+  width: 32px;
+  height: 30px;
+}
+.recruiter,
+.personCell,
+.queueStats button,
+.queueFilters,
+.queueActions,
+.reviewTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.recruiter {
+  margin-top: 16px;
+  border-top: var(--hair);
+  padding: 20px 2px 0;
+  font-size: 14px;
+}
+.recruiter i,
+.personCell i {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--hoverBg, #e9e9fc);
+  width: 38px;
+  height: 38px;
+  flex: none;
+  font-style: normal;
+  font-weight: 680;
+}
+.recruiter button {
+  margin-left: auto;
+  color: var(--gray);
+  padding: 7px;
+  border-radius: 50%;
+}
+.recruiter small,
+.queueRow small,
+.reviewTitle small {
+  display: block;
+  color: var(--quiet);
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.recruitMain .hrHeading {
+  margin-bottom: 28px;
+}
+body .recruitMain .hrHeading h1 {
+  font-size: clamp(34px, 3.2vw, 48px);
+  margin: 0;
+  font-weight: 660;
+  letter-spacing: -0.05em;
+}
+.recruitMain .hrHeading .lime {
+  min-height: 48px;
+  padding-inline: 21px;
+  font-size: 15px;
+}
+.queueStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.queueStats button {
+  border-radius: 21px;
+  background: var(--paper);
+  border: var(--hair);
+  padding: 23px 20px;
+  justify-content: start;
+  text-align: left;
+  gap: 15px;
+  color: var(--quiet);
+  font-size: 14px;
+  font-weight: 550;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.queueStats button:hover {
+  transform: translateY(-2px);
+  border-color: var(--strongLine, #c9cbd0);
+}
+.queueStats strong {
+  display: block;
+  font:
+    620 34px/1 "Onest Variable",
+    sans-serif;
+  letter-spacing: -0.045em;
+  margin-top: 7px;
+  color: var(--ink);
+}
+.queueStats i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 15px;
+  color: #4f48a3;
+  background: #eeebff;
+}
+.queueStats button:first-child i {
+  background: var(--lime);
+  color: #171912;
+}
+.queueStats button:nth-child(3) i {
+  background: #fff1df;
+  color: #ab6007;
+}
+.queueStats button:nth-child(4) i {
+  background: #def7ee;
+  color: #087957;
+}
+.queueStats button[aria-pressed="true"] {
+  background: #191b1d;
+  color: #dcdfdf;
+  border-color: transparent;
+}
+.queueStats button[aria-pressed="true"] strong {
+  color: white;
+}
+[data-theme="dark"] .queueStats button[aria-pressed="true"] {
+  background: #252b1b;
+  border-color: #94af49;
+}
+[data-theme="dark"] .queueStats i {
+  background: #ffffff0e;
+  color: #b8abff;
+}
+[data-theme="dark"] .queueStats button:nth-child(3) i {
+  background: #ffbc481a;
+  color: #ffca74;
+}
+[data-theme="dark"] .queueStats button:nth-child(4) i {
+  background: #4af6ba14;
+  color: #73ddbc;
+}
+.queue,
+.recruitMain .hrRows:has(.hrListing) {
+  border: var(--hair);
+  background: var(--paper);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.queue .hrTools {
+  padding: 20px;
+  gap: 10px;
+}
+.queue .hrTools label,
+.queue .hrTools .choiceButton,
+.queue .matchToggle {
+  height: 44px;
+  padding: 0 14px;
+  gap: 9px;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 550;
+  border: var(--hair);
+}
+.queue .hrTools label {
+  background: var(--tint);
+  border-color: transparent;
+}
+.queue .hrTools input {
+  font-size: 14px;
+}
+.queue .hrTools label:focus-within {
+  border-color: var(--strongLine, #989aa1);
+}
+.queue .matchToggle {
+  width: 44px;
+  flex: none;
+  padding: 0;
+}
+.queue .hrTools button:hover,
+.queueActions button:hover {
+  background: var(--tint);
+}
+.queue .matchToggle[aria-pressed="true"],
+.queueActions button[aria-pressed="true"],
+.queueActions button[data-saved="true"] {
+  background: var(--highlight);
+  color: var(--selectedInk, #364812);
+}
+.queueFilters {
+  padding: 0 22px 15px;
+  font-size: 13px;
+  color: var(--gray);
+}
+.queueFilters button {
+  font-size: 13px;
+  gap: 4px;
+}
+.queueHead,
+.queueRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1.2fr) minmax(
+      118px,
+      0.74fr
+    ) minmax(105px, 0.65fr) 106px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px;
+}
+.queueHead {
+  background: var(--tint);
+  font-size: 13px;
+  color: var(--quiet);
+  font-weight: 600;
+  min-height: 44px;
+}
+.queueItem + .queueItem {
+  border-top: var(--hair);
+}
+.queueRow {
+  min-height: 84px;
+  padding-block: 16px;
+  cursor: pointer;
+  transition: background 0.14s;
+}
+.queueRow:hover {
+  background: var(--tint);
+}
+.queueRow .personCell {
+  justify-content: start;
+  padding: 0;
+  text-align: left;
+  min-width: 0;
+  white-space: normal;
+}
+.personCell img,
+.personCell i,
+.reviewTitle img {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.queueRow strong {
+  font-size: 15px;
+  font-weight: 660;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+.roleCell strong {
+  font-weight: 570;
+  font-size: 14px;
+}
+.stageCell span {
+  font-size: 12px;
+  font-weight: 640;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 24px;
+  padding: 7px 11px;
+  background: var(--control);
+  color: var(--gray);
+}
+.stageCell span:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  flex: none;
+}
+.stageCell [data-state="new"] {
+  background: var(--cool, #e8f2ff);
+  color: var(--info, #2465b9);
+}
+.stageCell [data-state="progress"] {
+  background: light-dark(#fff3db, #392e1b);
+  color: light-dark(#885407, #f5bf6b);
+}
+.stageCell [data-state="invite"] {
+  background: light-dark(#e1f8ed, #19372e);
+  color: var(--success, #10734c);
+}
+.dateCell {
+  font-size: 13px;
+  color: var(--quiet);
+}
+.queueActions {
+  gap: 1px;
+  justify-content: end;
+}
+.queueActions button {
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border-radius: 12px;
+  color: var(--quiet);
+}
+.queueActions button:hover {
+  background: var(--control);
+  color: var(--ink);
+}
+.queueItem .hrMemo {
+  padding: 0 24px 20px;
+  margin-top: 0;
+}
+.queueList .hrEmpty {
+  border: 0;
+}
+.hrRows:has(.hrListing) {
+  gap: 0;
+}
+.recruitMain .hrListing {
+  border: 0;
+  border-radius: 0;
+  padding: 22px 24px;
+}
+.hrListing + .hrListing {
+  border-top: var(--hair);
+}
+.hrListing h3 {
+  font-size: 18px;
+}
+.hrListing .logo {
+  width: 46px;
+  height: 46px;
+  font-size: 24px;
+}
+.hrListing .logo.O {
+  font-size: 13px;
+}
+.recruitMain .hrChips {
+  margin-bottom: 20px;
+}
+.recruitMain .hrDemo {
+  font-size: 12px;
+  margin: 20px 4px;
+  color: var(--quiet);
+}
+.insights .hrPanel > div {
+  margin-top: 26px;
+}
+.reviewTitle {
+  margin: 14px 0;
+  background: var(--control);
+  padding: 16px;
+  border-radius: 16px;
+}
+.reviewLetter {
+  white-space: pre-line;
+  line-height: 1.55;
+  padding: 16px;
+  background: var(--control);
+  border-radius: 16px;
+}
+@media (min-width: 901px) {
+  body:has(.recruitShell) header {
+    display: none;
+  }
+}
+@media (max-width: 1250px) {
+  body:has(.recruitShell) {
+    --rail: 220px;
+  }
+  .recruitRail {
+    padding-inline: 12px;
+  }
+  .queueStats {
+    gap: 10px;
+  }
+  .queueStats button {
+    padding: 18px 14px;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .queueStats i {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+  .queueHead,
+  .queueRow {
+    padding-inline: 16px;
+    gap: 9px;
+    grid-template-columns: 1.1fr 1fr 116px 94px 94px;
+  }
+  .queueActions button {
+    width: 31px;
+  }
+  .queue .hrTools {
+    flex-wrap: wrap;
+  }
+  .queue .hrTools .choiceButton {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 1100px) {
+  .queue .hrTools label {
+    flex-basis: 100%;
+  }
+  .queue .hrTools .choiceButton {
+    flex: 1;
+    max-width: none;
+  }
+  .queueRow,
+  .queueHead {
+    grid-template-columns: 1fr 1fr 120px 94px;
+  }
+  .queueHead > div:nth-child(4) {
+    display: none;
+  }
+  .dateCell {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .queueActions {
+    grid-column: 4;
+    grid-row: 1/3;
+  }
+  .stageCell,
+  .queueRow .personCell {
+    grid-row: 1/3;
+  }
+  .stageCell {
+    grid-column: 3;
+  }
+  .queueStats button {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 900px) {
+  .recruitRail {
+    position: static;
+    background: none;
+    padding: 0;
+    width: 100%;
+    border: 0;
+    overflow: visible;
+  }
+  .recruitRail > .hrLogo,
+  .railTitle,
+  .railBottom {
+    display: none;
+  }
+  .recruitShell {
+    padding: 16px 4% 0;
+  }
+  .recruitMain {
+    margin: 0;
+    padding: 18px 0 160px;
+  }
+  .recruitRail .hrOrg {
+    border: 0;
+    padding: 0;
+  }
+  .recruitRail .hrTabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    z-index: 10;
+    background: var(--paper);
+    padding: 7px 3px calc(7px + env(safe-area-inset-bottom));
+    border-top: var(--hair);
+  }
+  .recruitRail .hrTabs button {
+    flex-direction: column;
+    font-size: clamp(9px, 2.7vw, 12px);
+    padding: 8px 4px;
+    gap: 4px;
+    flex: 1;
+    align-items: center;
+  }
+  .recruitRail .hrTabs b {
+    display: none;
+  }
+  body:has(.recruitShell) .chatFab {
+    margin-bottom: 65px;
+  }
+  .recruitMain .hrHeading {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 700px) {
+  .recruitMain .hrHeading .lime {
+    width: auto;
+    font-size: 13px;
+    min-height: 40px;
+    padding-inline: 13px;
+  }
+  body .recruitMain .hrHeading h1 {
+    font-size: clamp(24px, 6.7vw, 32px);
+  }
+  .queueStats {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+  .queueStats button {
+    flex-direction: row;
+    align-items: center;
+    padding: 13px;
+    gap: 9px;
+    border-radius: 16px;
+    font-size: 12px;
+  }
+  .queueStats strong {
+    font-size: 24px;
+    margin-top: 3px;
+  }
+  .queueStats i {
+    width: 30px;
+    height: 30px;
+    border-radius: 11px;
+  }
+  .queueStats i svg {
+    width: 18px;
+  }
+  .queue .hrTools {
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 40px;
+    gap: 7px;
+  }
+  .queue .hrTools label {
+    grid-column: 1/-1;
+  }
+  .queue .hrTools .choiceButton:nth-child(2) {
+    grid-column: 1/3;
+  }
+  .queue .hrTools .choiceButton:nth-child(4) {
+    grid-column: 2/4;
+  }
+  .queue .hrTools .matchToggle {
+    grid-column: 3;
+    grid-row: 2;
+    width: 40px;
+  }
+  .queue .hrTools button.choiceButton,
+  .queue .hrTools .matchToggle {
+    height: 39px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .queue .hrTools button.choiceButton:last-child {
+    grid-column: 1/-1;
+  }
+  .queueHead {
+    display: none;
+  }
+  .queueRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 5px;
+    padding: 16px 13px;
+  }
+  .queueRow .personCell {
+    grid-column: 1/-1;
+    grid-row: 1;
+    gap: 10px;
+  }
+  .personCell img,
+  .personCell i {
+    width: 38px;
+    height: 38px;
+  }
+  .queueRow strong {
+    font-size: 14px;
+  }
+  .queueRow small {
+    font-size: 12px;
+  }
+  .roleCell {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .roleCell small {
+    display: inline;
+  }
+  .roleCell small:before {
+    content: " · ";
+  }
+  .queueRow .stageCell {
+    grid-row: 3;
+    grid-column: 1;
+  }
+  .dateCell {
+    grid-row: 3;
+    grid-column: 2;
+    font-size: 12px;
+    text-align: right;
+  }
+  .queueActions {
+    grid-column: 2;
+    grid-row: 1;
+    z-index: 1;
+  }
+  .queueRow .personCell {
+    padding-right: 89px;
+  }
+  .queueItem {
+    border-top: var(--hair);
+  }
+  .queue .hrTools label {
+    min-width: 0;
+  }
+  .queue .hrTools .choiceButton span {
+    min-width: 0;
+  }
+  .queueRow .personCell > div {
+    min-width: 0;
+  }
+}
+@media (max-width: 365px) {
+  .recruitMain .hrHeading .lime {
+    width: 100%;
+  }
+  .queueStats button {
+    padding: 11px 8px;
+    gap: 5px;
+  }
+  .queueStats i {
+    width: 26px;
+  }
+  .queueStats button {
+    font-size: 11px;
+  }
+}
+.queueItem {
+  padding: 0;
+  border-bottom: 0;
+}
+.queueRow .queueActions button:disabled {
+  opacity: 0.35;
+}
+body:has(.recruitShell) .chatFab {
+  margin-bottom: 0;
+}
+.recruitMain .hrDesk.office {
+  margin: 0 auto;
+}
+.recruitMain .office h1 {
+  margin-top: 20px;
+}
+.recruitMain .officeBox :is(form, .vacancyFields) > h2:not(:first-child) {
+  border-top: var(--hair);
+  padding-top: 26px;
+  margin-top: 8px;
+}
+.recruitMain .officeBox :is(form, .vacancyFields) > h2 {
+  font-size: 23px;
+}
+.recruitMain .officeBox :is(form, .vacancyFields) > label,
+.recruitMain .payRange label {
+  font-size: 14px;
+  font-weight: 620;
+}
+.recruitMain .officeBox :is(textarea, input, select) {
+  font-size: 15px;
+  font-weight: 480;
+}
+.recruitMain .office .hrPanel button {
+  gap: 12px;
+}
+.recruitMain .officeBox .hrFoot {
+  position: sticky;
+  bottom: 0;
+  padding: 16px 0;
+  background: var(--paper);
+}
+.recruitMain .hrRows.brandShelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 16px;
+  background: none;
+  border: none;
+}
+.brandShelf .hrProfile {
+  grid-column: 1/-1;
+}
+.recruitMain .brandShelf .hrListing {
+  display: grid;
+  gap: 18px;
+  border: var(--hair);
+  border-radius: 20px;
+}
+.brandShelf .hrListing > div:not(.logo) {
+  min-width: 0;
+}
+.brandShelf .hrListing .soft {
+  justify-content: space-between;
+}
+.postTools,
+.postTools label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.postTools {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.postTools .hrChips {
+  margin: 0;
+  max-width: 100%;
+}
+.postTools label {
+  padding: 12px 14px;
+  border: var(--hair);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--quiet);
+  flex: 1;
+  max-width: 455px;
+  flex-wrap: nowrap;
+}
+.postTools input {
+  width: 100%;
+  min-width: 150px;
+  padding: 0;
+  border: none;
+  color: var(--ink);
+  font-size: 15px;
+}
+.listingState[data-live="true"] {
+  color: var(--success, #08764d);
+}
+@media (max-width: 900px) {
+  .recruitMain .officeBox .hrFoot {
+    bottom: 74px;
+  }
+  body:has(.recruitShell) .chatDock:not(.lifted) {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 700px) {
+  .recruitMain .brandShelf .hrListing .logo {
+    display: grid;
+  }
+  .queue .hrTools {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px;
+  }
+  .queue .hrTools label {
+    grid-column: 1/3;
+    grid-row: 1;
+  }
+  .queue .hrTools .matchToggle {
+    grid-row: 1;
+  }
+  .queue .hrTools button.choiceButton:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .queue .hrTools button.choiceButton:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .queue .hrTools button.choiceButton:nth-child(4) {
+    grid-column: 3;
+    grid-row: 2;
+    justify-content: center;
+  }
+  .queue .hrTools button.choiceButton:nth-child(4) :is(span, svg:last-child) {
+    display: none;
+  }
+  .queue
+    .hrTools:has(button:nth-child(2):last-child)
+    :is(label, button.choiceButton) {
+    grid-column: 1/-1;
+  }
+  .queue .hrTools input {
+    font-size: 13px;
+  }
+}
+@media(min-width:901px){
+  body:has(.recruitShell) .chatDock{right:12px;bottom:16px}
+  body:has(.recruitShell) .chatFab{width:50px;height:50px}
+  .recruitMain{padding-right:clamp(68px,5vw,95px)}
+}
+@media(max-width:900px){
+  body:has(.recruitShell) .chatDock:not(.lifted){bottom:calc(16px + env(safe-area-inset-bottom));right:9px;z-index:11}
+  body:has(.recruitShell) .chatFab{width:42px;height:42px}
+  body:has(.recruitShell) .chatFab svg{width:22px}
+  .recruitRail .hrTabs{padding-right:56px;gap:0}
+  .recruitRail .hrTabs button{padding-inline:1px;font-size:clamp(9px,2.6vw,12px);min-width:0}
+}
+@media(max-width:365px){
+  .recruitRail .hrTabs button{font-size:8.5px}
+  .recruitRail .hrTabs{padding-right:46px}
+  body:has(.recruitShell) .chatDock:not(.lifted){right:5px}
+  body:has(.recruitShell) .chatFab{width:36px;height:36px}
+}

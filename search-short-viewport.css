@@ -1,0 +1,12 @@
+/*
+ * At native browser zoom the CSS viewport can be only 229px tall.
+ * Compact only the catalogue heading's empty vertical spacing so the text
+ * field is reachable before its existing input-focus navigation rule runs.
+ */
+@media (max-width: 700px) and (max-height: 300px) {
+  body .heading:has(+ form.search) {
+    block-size: auto;
+    min-block-size: 0;
+    padding-block: 4px 8px;
+  }
+}

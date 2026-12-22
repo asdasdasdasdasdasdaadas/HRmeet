@@ -1,0 +1,1115 @@
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--strongLine, #252631);
+  outline-offset: 2px;
+}
+.companyLink {
+  color: inherit;
+  text-decoration: none;
+}
+.companyLink:hover .verifiedName,
+.companyLink:hover .shelfCompany,
+.companyLink:hover:not(:has(div)) {
+  opacity: .78;
+}
+.heroWrap {
+  position: relative;
+  z-index: 2;
+}
+.heroWrap .hero {
+  overflow: visible;
+  background: linear-gradient(112deg, var(--tinted, #ddfe61), var(--tinted, #dbfd68) 54%, var(--tinted, #edffa0));
+  padding: 30px 3.5%;
+}
+.heroWrap .hero img {
+  height: 98%;
+  width: auto;
+  right: 6%;
+  max-width: 39%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+.heroWrap .hero form {
+  position: relative;
+  width: 57%;
+  margin-top: 19px;
+}
+.hero .suggestions {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 0;
+  right: 0;
+  background: var(--panel, #fff);
+  padding: 12px;
+  box-shadow: 0 12px 40px #1112;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  animation: unfold 0.2s ease-out;
+  max-height: min(350px, 49dvh);
+  overflow: auto;
+}
+.hero .suggestions small {
+  padding: 9px;
+}
+.hero .suggestions button {
+  color: var(--text, #1b1b1d);
+  background: transparent;
+  height: auto;
+  min-height: 42px;
+  width: 100%;
+  justify-content: start;
+  padding: 9px 10px;
+  gap: 12px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  border-radius: 12px;
+}
+.hero .suggestions .row button {
+  width: auto;
+  color: var(--muted, #6b6d74);
+  font-size: 13px;
+  font-weight: 450;
+}
+.hero .suggestions .row button:hover,
+.hero .suggestions [role="listbox"]:not(:has([aria-selected="true"])) button:hover,
+.hero .suggestions button[aria-selected="true"] {
+  background: var(--softBg, #f3f4f6);
+}
+.hero .suggestions button svg {
+  display: block;
+  color: var(--muted, #65656a);
+  width: 17px;
+}
+.hero .suggestions button svg:last-child {
+  margin-left: auto;
+}
+.verifiedName {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.shelfCompany small {
+  font-weight: 420;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  margin-top: 1px;
+}
+.jobShelf .shelfCompany .logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 14px;
+}
+.jobShelf article {
+  border-color: var(--edge, #e7e8eb);
+  box-shadow: 0 3px 6px #10101603;
+}
+.jobShelf article:hover {
+  border-color: var(--line, #cccfd4);
+  box-shadow: 0 7px 22px #20242b09;
+}
+.jobShelf h3 {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  margin: 19px 0 6px;
+  font-weight: 630;
+}
+.jobShelf .tools {
+  gap: 1px;
+  margin-right: -7px;
+}
+.tools button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.tools button:hover {
+  background: var(--softBg, #f4f4f5);
+}
+.jobShelf .pay {
+  font-size: 18px;
+  font-weight: 550;
+}
+.jobShelf .tags span {
+  font-size: 12px;
+  background: var(--softBg, #f5f6f7);
+  border-radius: 9px;
+  padding: 6px 8px;
+  gap: 4px;
+  color: var(--secondary, #555861);
+}
+.jobShelf .tags svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+.stats .speed {
+  display: block;
+  font-size: 13px;
+  letter-spacing: -0.015em;
+}
+.speed small {
+  color: var(--muted, #74767c);
+  font-size: 12px;
+  font-weight: 430;
+  margin-top: 2px;
+}
+.jobShelf .stats button {
+  gap: 6px;
+  align-items: flex-start;
+  color: var(--success, #14764b);
+}
+.jobShelf .stats svg {
+  margin-top: 1px;
+}
+.jobShelf .bottom .lime {
+  height: 42px;
+  padding: 0 19px;
+}
+.shortcuts button {
+  gap: 7px;
+}
+.picks .shortcuts button {
+  background: var(--panel, white);
+  border: 1px solid var(--edge, #e6e7ea);
+}
+.picks .shortcuts button[aria-pressed="true"] {
+  background: var(--text, #19191b);
+  color: var(--inverse, white);
+  border-color: var(--strongLine, #19191b);
+}
+.picks .shortcuts button:hover:not([aria-pressed="true"]) {
+  background: var(--softBg, #f0f0f1);
+}
+.employers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.employers .companyLink {
+  background: var(--panel, white);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 20px;
+  font-size: 16px;
+  font-weight: 550;
+  border-radius: 19px;
+  border: 1px solid var(--border);
+}
+.employers .companyLink:hover {
+  border-color: var(--line, #b9bbc0);
+}
+.employers .logo {
+  width: 43px;
+  height: 43px;
+  font-size: 29px;
+  border-radius: 13px;
+}
+.employers .O {
+  font-size: 13px;
+}
+.employers small {
+  margin-top: 2px;
+  font-weight: 430;
+}
+.employers .companyLink > svg {
+  margin-left: auto;
+  color: var(--muted, #666);
+  width: 18px;
+}
+.savedCompanies {
+  margin: 12px 0 30px;
+}
+.cover,
+.firmTitle,
+.firmSide p,
+.localSearch,
+.replyActions,
+.inboxTools,
+.timeline summary,
+.eta,
+.composer,
+.support summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cover {
+  border-radius: 25px;
+  padding: 34px;
+  justify-content: space-between;
+}
+.firmTitle {
+  gap: 20px;
+}
+.firmTitle .logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 25px;
+  font-size: 54px;
+}
+.firmTitle .O {
+  font-size: 23px;
+}
+.firmTitle .А {
+  background: var(--panel, white);
+}
+.firmTitle p {
+  margin: 2px 0 0;
+}
+.follow {
+  background: var(--text, #171719);
+  color: var(--inverse, white);
+  padding: 13px 20px;
+  border-radius: 30px;
+}
+.follow:hover {
+  color: var(--inverse, white);
+  background: var(--secondary, #323236);
+}
+.follow svg,
+.firmSide svg,
+.replyActions svg,
+.inboxTools svg,
+.timeline svg,
+.eta svg,
+.support button svg {
+  width: 18px;
+  height: 18px;
+}
+.companyBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 315px;
+  gap: 20px;
+  margin-top: 20px;
+  align-items: start;
+}
+.firmSide,
+.aboutFirm,
+.blankState,
+.support details {
+  background: var(--panel, white);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 22px;
+}
+.firmSide {
+  position: sticky;
+  top: 94px;
+}
+.firmSide h3:not(:first-child) {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 20px;
+}
+.aboutFirm p,
+.support p,
+.blankState p {
+  line-height: 1.6;
+  color: var(--secondary, #53565c);
+  margin: 12px 0 17px;
+}
+.companyBody .soft[aria-pressed="true"] {
+  background: var(--lime);
+}
+.blankState {
+  text-align: center;
+  padding: 44px 21px;
+}
+.blankState > svg,
+.empty > svg {
+  width: 35px;
+  height: 35px;
+  color: var(--muted, #686972);
+  margin-bottom: 12px;
+}
+.blankState button {
+  margin: auto;
+}
+.support {
+  max-width: 780px;
+  margin: 36px auto;
+}
+.localSearch {
+  padding: 13px 18px;
+  background: var(--panel, white);
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.localSearch svg {
+  width: 19px;
+  height: 19px;
+  color: var(--muted, #656771);
+}
+.localSearch input {
+  width: 100%;
+  outline: 0;
+}
+.localSearch:focus-within {
+  border-color: var(--strongLine, #48484b);
+}
+.support .localSearch {
+  margin: 22px 0;
+}
+.support details {
+  padding: 19px 22px;
+  margin: 10px 0;
+}
+.support summary {
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 550;
+}
+.support details[open] summary svg,
+.timeline[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.inboxPage {
+  max-width: 1060px;
+  margin: auto;
+}
+.inboxPage .shortcuts {
+  flex-wrap: wrap;
+  padding-top: 5px;
+}
+.inboxPage .shortcuts button {
+  font-size: 13px;
+  padding: 10px 13px;
+}
+.inboxPage .shortcuts b {
+  font-weight: 550;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+.inboxTools {
+  margin: 19px 4px;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.inboxTools .check,
+.stageRow .check {
+  margin: 0;
+}
+.inboxTools select {
+  margin-left: auto;
+  font-size: 14px;
+}
+.inboxTools button,
+.replyActions button,
+.timeline button,
+.timeline summary {
+  font-size: 14px;
+}
+.inboxPage .application {
+  padding: 22px 26px;
+}
+.stageRow {
+  margin-bottom: 17px;
+}
+.stage {
+  padding: 6px 11px;
+  background: var(--softBg, #eff0f2);
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 510;
+}
+.stage.wait {
+  background: var(--cool, #efebff);
+  color: var(--info, #6540a6);
+}
+.stage.invite {
+  background: var(--tinted, #e5f7df);
+  color: var(--success, #1a732d);
+}
+.stage.no {
+  background: var(--warm, #ffe9dd);
+  color: var(--danger, #9e4512);
+}
+.application .head h3 {
+  font-size: 21px;
+}
+.application .logo {
+  width: 48px;
+  height: 48px;
+  font-size: 33px;
+  border-radius: 14px;
+}
+.application .O {
+  font-size: 14px;
+}
+.application .companyNote {
+  background: var(--softBg, #f7f8f9);
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin: 18px 0;
+  font-size: 15px;
+}
+.eta {
+  font-size: 14px;
+  color: var(--muted, #60626d);
+}
+.timeline summary {
+  width: fit-content;
+  color: var(--secondary, #4e5057);
+  gap: 8px;
+  font-weight: 500;
+}
+.timeline p {
+  font-size: 14px;
+  border-left: 2px solid #d5fa43;
+  padding-left: 13px;
+  margin: 7px 0;
+}
+.replyActions {
+  margin-top: 17px;
+  border-top: 1px solid var(--edge, #eee);
+  padding-top: 16px;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.replyActions .soft,
+.replyActions .lime {
+  height: 39px;
+  padding: 0 16px;
+}
+.replyActions button:last-child {
+  margin-left: auto;
+  padding: 8px;
+}
+.withdraw {
+  color: var(--muted, #74767d);
+  margin-left: 10px;
+}
+.chatHistory {
+  max-height: 42dvh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 14px 0;
+  gap: 10px;
+}
+.chatHistory > div,
+.chatHistory p {
+  border-radius: 16px;
+  background: var(--softBg, #f3f4f6);
+  padding: 12px;
+  max-width: 90%;
+  margin: 0;
+  white-space: pre-wrap;
+}
+.chatHistory .mine {
+  align-self: flex-end;
+  background: var(--tinted, #f2ffc4);
+}
+.chatHistory small {
+  font-size: 11px;
+  margin-top: 5px;
+}
+.dialog .composer input {
+  margin: 0;
+}
+.composer button {
+  width: 46px;
+  flex: none;
+  padding: 0;
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .bar nav button {
+    padding: 0 9px;
+  }
+  .bar nav {
+    margin-left: 10px;
+  }
+  .bar .brand img.wordmark {
+    height: 20px;
+  }
+}
+@media (max-width: 900px) {
+  .companyBody {
+    grid-template-columns: 1fr;
+  }
+  .firmSide {
+    position: static;
+  }
+  .inboxPage h1 {
+    font-size: 30px;
+  }
+  .employers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  header .bar nav .helpNav {
+    display: none;
+  }
+  .heroWrap .hero {
+    padding: 20px 15px 15px;
+  }
+  .heroWrap .hero img {
+    height: 57%;
+    width: auto;
+    bottom: 57px;
+    right: 4%;
+  }
+  .heroWrap .hero h1 {
+    font-size: 28px;
+    max-width: 53%;
+  }
+  .heroWrap .hero form {
+    width: 100%;
+    margin-top: 10px;
+  }
+  .heroWrap .hero .suggestions {
+    padding: 6px;
+  }
+  .hero .suggestions button {
+    font-size: 14px;
+  }
+  .jobShelf h3 {
+    font-size: 20px;
+    margin-top: 13px;
+  }
+  .jobShelf .bottom .lime {
+    padding: 0 16px;
+  }
+  .jobShelf .tags span {
+    padding: 5px 7px;
+  }
+  .picks .shortcuts {
+    padding-bottom: 10px;
+  }
+  .companies h2 {
+    font-size: 20px;
+  }
+  .employers {
+    gap: 8px;
+  }
+  .employers .companyLink {
+    padding: 12px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .employers .logo {
+    width: 34px;
+    height: 34px;
+    font-size: 22px;
+    border-radius: 10px;
+  }
+  .employers .O {
+    font-size: 10px;
+  }
+  .employers small {
+    font-size: 11px;
+  }
+  .employers .companyLink > svg {
+    display: none;
+  }
+  .cover {
+    padding: 22px;
+    flex-direction: column;
+    align-items: start;
+    gap: 18px;
+  }
+  .firmTitle .logo {
+    height: 56px;
+    width: 56px;
+    font-size: 35px;
+    border-radius: 16px;
+  }
+  .firmTitle .O {
+    font-size: 17px;
+  }
+  .firmTitle h1,
+  .inboxPage h1,
+  .support h1 {
+    font-size: 26px;
+  }
+  .companyBody .sectionTitle h2 {
+    font-size: 19px;
+  }
+  .aboutFirm,
+  .firmSide {
+    padding: 17px;
+  }
+  .inboxPage .sectionTitle {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .inboxPage .shortcuts {
+    flex-wrap: nowrap;
+  }
+  .inboxTools {
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .inboxPage .application {
+    padding: 16px;
+  }
+  .application .head h3 {
+    font-size: 18px;
+  }
+  .application .logo {
+    height: 41px;
+    width: 41px;
+    font-size: 28px;
+  }
+  .application .O {
+    font-size: 12px;
+  }
+  .replyActions button,
+  .inboxTools button,
+  .inboxTools select,
+  .stage,
+  .stageRow small,
+  .inboxTools .check {
+    font-size: 12px;
+  }
+  .replyActions .lime,
+  .replyActions .soft {
+    padding: 0 12px;
+  }
+  .withdraw {
+    margin: 0;
+  }
+  .replyActions button:last-child {
+    margin-left: 0;
+  }
+  .application .companyNote {
+    font-size: 14px;
+    padding: 11px 13px;
+  }
+}
+@media (max-width: 380px) {
+  .employers {
+    grid-template-columns: 1fr;
+  }
+  .jobShelf .tags svg {
+    display: none;
+  }
+  .jobShelf .bottom .lime {
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  .stats .speed,
+  .speed small {
+    font-size: 11px;
+  }
+  .heroWrap .hero h1 {
+    font-size: 24px;
+  }
+  .heroWrap .hero input {
+    font-size: 12px;
+  }
+}
+.logo.coffee {
+  background: #663d2e;
+  color: #fff8e4;
+}
+.logo.coffee svg {
+  width: 61%;
+  height: 61%;
+}
+.application:focus {
+  outline: 2px solid #b2d42c;
+  scroll-margin-block: 100px;
+}
+.chatDock {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 4;
+  --room: 110px;
+}
+.chatFab {
+  position: relative;
+  background: #19191c;
+  color: white;
+  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+  box-shadow: 0 5px 16px #15162526;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+.chatFab:hover {
+  color: var(--lime);
+  transform: translateY(-2px);
+}
+.chatBadge {
+  display: grid;
+  place-items: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  background: var(--lime);
+  border-radius: 20px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  color: #19191c;
+}
+.chatFab .chatBadge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  box-shadow: 0 0 0 2px white;
+}
+.chatPanel {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  background: var(--panel, #fff);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow:
+    0 12px 52px #14152024,
+    0 2px 6px #14152008;
+  width: min(398px, calc(100vw - 32px));
+  height: min(550px, calc(100dvh - var(--room)));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: dockIn 0.18s ease-out;
+  transform-origin: bottom right;
+}
+@keyframes dockIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+.chatTop,
+.threadSearch,
+.chatPanel .composer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.chatTop {
+  padding: 15px 14px;
+}
+.chatTop strong {
+  font-size: 24px;
+  letter-spacing: -0.8px;
+  margin-left: 6px;
+}
+.chatTop button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex: none;
+}
+.chatTop button:last-child {
+  margin-left: auto;
+  background: var(--softBg, #f5f5f6);
+}
+.chatTop button:hover {
+  background: var(--hoverBg, #eeeef0);
+  color: var(--text, black);
+}
+.chatPanel .logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  font-size: 23px;
+  flex: none;
+}
+.chatPanel .logo.O {
+  font-size: 11px;
+}
+.threadSearch,
+.chatPanel .composer input {
+  border-radius: 24px;
+  background: var(--softBg, #f5f5f7);
+  height: 44px;
+  padding: 0 14px;
+}
+.threadSearch {
+  margin: 0 16px 10px;
+  color: var(--gray);
+}
+.threadSearch input {
+  width: 100%;
+  outline: none;
+  color: var(--text, #18181a);
+}
+.threadSearch:focus-within {
+  box-shadow: 0 0 0 1px #999;
+}
+.threadList,
+.chatPanel .chatHistory {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.threadList > button {
+  padding: 15px 18px;
+  gap: 12px;
+  width: 100%;
+  align-items: flex-start;
+}
+.threadList > button:hover {
+  background: var(--softBg, #f7f8f9);
+  color: inherit;
+}
+.threadInfo {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.threadInfo > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.threadInfo b {
+  font-size: 16px;
+}
+.threadInfo small,
+.chatPanel time,
+.chatPanel small {
+  font-size: 13px;
+  color: var(--muted, #73747c);
+  font-weight: 400;
+}
+.threadMeta {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+.chatPanel time {
+  font-size: 12px;
+}
+.chatPanel .chatHistory {
+  background: var(--softBg, #f7f7f9);
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  font-size: 15px;
+}
+.chatHistory > small,
+.chatHistory > p {
+  align-self: center;
+  text-align: center;
+}
+.chatPanel .chatHistory > div {
+  flex: none;
+  background: var(--panel, white);
+  overflow-wrap: anywhere;
+  border-radius: 17px 17px 17px 4px;
+  line-height: 1.4;
+}
+.chatPanel .chatHistory .mine {
+  background: var(--tinted, #ecffa6);
+  border-radius: 17px 17px 4px 17px;
+}
+.chatHistory time {
+  float: right;
+  margin: 5px 0 0 10px;
+}
+.chatPanel .composer {
+  padding: 12px;
+}
+.chatPanel .composer input {
+  flex: 1;
+  font-size: 16px;
+}
+.chatPanel .composer button {
+  height: 44px;
+  width: 44px;
+}
+.chatEmpty,
+.chatClosed {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 24px;
+  color: var(--gray);
+}
+.chatEmpty {
+  margin-top: 12%;
+}
+.chatEmpty b {
+  color: var(--text, #19191c);
+}
+@media (max-width: 700px) {
+  .chatDock {
+    right: 16px;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    --room: calc(166px + env(safe-area-inset-bottom));
+  }
+  .chatFab {
+    height: 50px;
+    width: 50px;
+  }
+  .threadSearch input {
+    font-size: 16px;
+  }
+}
+@media (max-height: 540px) {
+  .chatDock:has(.chatPanel) {
+    bottom: 8px;
+    --room: 16px;
+  }
+  .chatPanel {
+    bottom: 0;
+  }
+  .chatDock:has(.chatPanel) .chatFab {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chatPanel {
+    animation: none;
+  }
+}
+.chatPanel {
+  padding: 0;
+}
+.chatDock.lifted {
+  bottom: calc(var(--lift) + 8px);
+}
+.chatDock.lifted .chatPanel {
+  bottom: 0;
+  height: min(550px, calc(var(--available) - 16px));
+}
+.chatDock.lifted .chatFab {
+  visibility: hidden;
+}
+.chatPanel .composer input:focus {
+  outline: 1px solid var(--strongLine, #95959a);
+}
+.chatTop {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  gap: 6px;
+}
+.chatTop:active {
+  cursor: grabbing;
+}
+.chatTop:focus-visible {
+  outline-offset: -4px;
+}
+.chatTop .windowControls {
+  display: flex;
+  margin-left: auto;
+}
+.chatTop .windowControls button:not(:hover) {
+  background: transparent;
+}
+.chatTop > button:last-child {
+  margin-left: 0;
+}
+.chatTop button {
+  cursor: pointer;
+}
+.chatEdge {
+  position: absolute;
+  touch-action: none;
+  user-select: none;
+  z-index: 1;
+}
+.edge-n,
+.edge-s {
+  height: 7px;
+  left: 20px;
+  right: 20px;
+}
+.edge-w,
+.edge-e {
+  width: 6px;
+  top: 20px;
+  bottom: 20px;
+}
+.edge-n,
+.edge-ne,
+.edge-nw {
+  top: 0;
+}
+.edge-s,
+.edge-se,
+.edge-sw {
+  bottom: 0;
+}
+.edge-e,
+.edge-se,
+.edge-ne {
+  right: 0;
+}
+.edge-w,
+.edge-sw,
+.edge-nw {
+  left: 0;
+}
+.edge-se,
+.edge-ne,
+.edge-nw,
+.edge-sw {
+  width: 21px;
+  height: 21px;
+}
+.edge-se:before,
+.edge-nw:before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: linear-gradient(
+    135deg,
+    transparent 38%,
+    var(--hoverBg, #c2c3ca) 40% 47%,
+    transparent 49% 60%,
+    var(--hoverBg, #c2c3ca) 62% 69%,
+    transparent 71%
+  );
+}
+.chatPanel[style] {
+  animation: none;
+}
+.chatDock.lifted .chatPanel[style] {
+  position: absolute !important;
+  inset: auto 0 0 auto !important;
+  width: min(398px, calc(100vw - 32px)) !important;
+  height: min(550px, calc(var(--available) - 16px)) !important;
+}
+.lifted .chatEdge,
+.lifted .windowControls {
+  display: none;
+}
+@media (pointer: coarse) {
+  .chatEdge {
+    min-width: 12px;
+    min-height: 12px;
+  }
+  .edge-se,
+  .edge-ne,
+  .edge-nw,
+  .edge-sw {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+body details:not(.support > details) > summary {
+  border-radius: 8px;
+}
+body .timeline summary,
+body .chatGuide summary {
+  padding-inline: 8px;
+}
+body .timeline summary {
+  min-height: 32px;
+}
+body details:not(.support > details) > summary:hover {
+  background-color: var(--hoverBg, #f3f5f6);
+}

@@ -1,0 +1,399 @@
+.viewStats {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  background: var(--tint);
+  padding: 18px;
+  border-radius: 16px;
+}
+.viewStats strong {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.viewStats small {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--secondary);
+  margin: 0;
+}
+.viewStats > small {
+  grid-column: 1/-1;
+}
+.insights .viewSummary .viewStats {
+  margin: 18px 0 8px;
+}
+.jobTools,
+.jobTools label,
+.jobTools .choiceButton,
+.jobTabs,
+.jobTabs button,
+.positionStatus span,
+.jobPopover button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.jobTools {
+  margin-bottom: 20px;
+  gap: 14px;
+}
+.jobTools label,
+.jobTools .choiceButton {
+  padding: 0 18px;
+  min-height: 50px;
+  border-radius: 16px;
+  background: var(--paper);
+  border: var(--hair);
+  font-size: 15px;
+}
+.jobTools label {
+  flex: 1;
+  min-width: 0;
+  color: var(--quiet);
+}
+.jobTools label:focus-within {
+  border-color: var(--quiet);
+}
+.jobTools input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--ink);
+}
+.jobBoard {
+  border: var(--hair);
+  background: var(--paper);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.recruitMain .jobBoard .hrRows {
+  border: none;
+  border-radius: 0;
+  gap: 0;
+}
+.jobTabs {
+  gap: 26px;
+  padding: 0 26px;
+  overflow: auto;
+  scrollbar-width: none;
+  border-bottom: var(--hair);
+}
+.jobTabs button {
+  flex: none;
+  padding: 19px 0 17px;
+  border-bottom: 3px solid transparent;
+  color: var(--quiet);
+  font-size: 16px;
+  gap: 7px;
+}
+.jobTabs b {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 16px;
+  background: var(--control);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 7px;
+}
+.jobTabs button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.jobTabs button[aria-pressed="true"] b,
+.replyCount button.newReplies {
+  background: var(--lime);
+  color: #191b16;
+}
+.jobColumns,
+.recruitMain .jobBoard .jobListing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 118px 112px 105px 38px;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 26px;
+}
+.jobColumns {
+  background: var(--tint);
+  padding-block: 13px;
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--quiet);
+}
+.jobColumns small {
+  display: inline;
+  font-size: 12px;
+}
+.jobColumns span:nth-child(n + 3) {
+  text-align: center;
+}
+.recruitMain .jobBoard .jobListing > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.recruitMain .jobListing:hover {
+  background: color-mix(in srgb, var(--tint) 48%, var(--paper));
+}
+.positionInfo h3 {
+  font-size: 19px;
+  margin-bottom: 3px;
+}
+.positionInfo b {
+  display: block;
+  color: var(--ink);
+  font-weight: 550;
+  margin-top: 3px;
+}
+.positionStatus span {
+  width: fit-content;
+  padding: 5px 10px;
+  background: var(--control);
+  border-radius: 20px;
+  font-size: 13px;
+  gap: 7px;
+  font-weight: 570;
+}
+.positionStatus span[data-live="true"] {
+  color: var(--success, #08764d);
+  background: color-mix(in srgb, #25be7a 11%, transparent);
+}
+.positionStatus span:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.positionStatus small {
+  font-size: 13px;
+  margin: 6px 0 0 9px;
+  color: var(--quiet);
+}
+.jobListing .viewToggle span,
+.replyCount button span,
+.jobListing .viewToggle svg:first-child {
+  display: none;
+}
+.jobListing .viewToggle,
+.replyCount button:first-child {
+  padding: 7px 10px;
+  justify-self: center;
+  gap: 5px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.jobListing .viewToggle svg,
+.replyCount svg {
+  color: var(--quiet);
+}
+.viewToggle[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.replyCount {
+  display: grid;
+  justify-items: center;
+}
+.replyCount button.newReplies {
+  font-size: 12px;
+  font-weight: 650;
+  border-radius: 22px;
+  padding: 3px 9px;
+}
+.jobBoard .jobMore {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--tint);
+}
+.jobBoard .jobListing button:hover {
+  background: var(--control);
+  text-decoration: none;
+  color: var(--ink);
+}
+.jobPopover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 7px;
+  border-radius: 18px;
+  background: var(--paper);
+  border: var(--hair);
+  box-shadow: 0 10px 38px #0002;
+  color: var(--ink);
+  width: 228px;
+}
+.jobPopover button,
+.jobPopover button.soft {
+  justify-content: flex-start;
+  background: none;
+  padding: 12px;
+  font-size: 15px;
+  width: 100%;
+  border-radius: 12px;
+}
+.jobPopover button:hover {
+  background: var(--control);
+}
+.jobPopover svg {
+  width: 20px;
+  height: 20px;
+}
+.jobPopover button:disabled {
+  opacity: 0.5;
+}
+.jobPopover button:last-child {
+  color: var(--danger, #bb3838);
+}
+@media (max-width: 1120px) {
+  .jobColumns,
+  .recruitMain .jobBoard .jobListing {
+    grid-template-columns: minmax(0, 1fr) 98px 96px 85px 36px;
+    padding-inline: 16px;
+    gap: 8px;
+  }
+  .jobColumns small {
+    display: block;
+  }
+}
+@media (max-width: 800px) {
+  .jobTools {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .jobTools label {
+    flex-basis: 100%;
+  }
+  .jobTools .choiceButton {
+    background: none;
+    border: none;
+    padding: 0 5px;
+    font-size: 14px;
+    min-height: 34px;
+  }
+  .jobColumns {
+    display: none;
+  }
+  .jobTabs {
+    padding: 0 15px;
+    gap: 17px;
+  }
+  .jobTabs button {
+    font-size: 14px;
+    padding-block: 14px;
+  }
+  .recruitMain .jobBoard .jobListing {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "status menu" "title title" "views views" "details details";
+    padding: 16px;
+    gap: 8px;
+  }
+  .positionStatus {
+    grid-area: status;
+    display: flex;
+    align-items: center;
+  }
+  .positionStatus small {
+    margin: 0 0 0 9px;
+  }
+  .positionInfo {
+    grid-area: title;
+  }
+  .jobMore {
+    grid-area: menu;
+  }
+  .jobListing .viewToggle {
+    grid-area: views;
+    justify-self: start;
+  }
+  .jobListing .viewToggle span,
+  .replyCount button span {
+    display: inline;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--secondary);
+  }
+  .jobListing .viewToggle,
+  .replyCount button:first-child {
+    padding: 6px 0;
+    font-size: 15px;
+    gap: 3px;
+  }
+  .replyCount {
+    grid-area: views;
+    justify-self: end;
+  }
+  .jobListing .viewStats {
+    grid-area: details;
+    padding: 12px;
+  }
+  .viewStats small {
+    font-size: 12px;
+  }
+  .jobListing .viewToggle span {
+    max-width: 83px;
+    line-height: 1.25;
+    text-align: left;
+  }
+}
+.recruitMain .jobBoard .hrRows:has(.hrListing) {
+  border: 0;
+  border-radius: 0;
+}
+.jobColumns small {
+  display: block;
+  white-space: nowrap;
+}
+.jobBoard .jobListing .viewToggle:focus-visible,
+.jobMore:focus-visible {
+  outline: 2px solid var(--ink);
+}
+.jobPopover button:has(.resumeIcon) {
+  color: var(--success, #08764d);
+}
+@media (max-width: 800px) {
+  .jobListing .viewToggle span {
+    max-width: none;
+  }
+  .jobListing .viewToggle,
+  .jobListing .replyCount button:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    font-size: 19px;
+  }
+  .jobListing .viewToggle svg,
+  .jobListing .replyCount svg {
+    display: none;
+  }
+  .jobListing .replyCount {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .jobListing .viewToggle,
+  .jobListing .replyCount {
+    margin-top: 4px;
+  }
+  .jobListing .replyCount .newReplies {
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .jobListing .viewToggle span {
+    max-width: 90px;
+  }
+  .jobListing .replyCount {
+    gap: 4px;
+  }
+}

@@ -1,0 +1,19 @@
+/* The catalogue rail and search dialog share the same native inputs. */
+body :is(.grid > aside, .filterScroll) .check input[type="checkbox"]:checked::after {
+  content: none;
+}
+body :is(.grid > aside, .filterScroll) .check input[type="checkbox"]:checked {
+  /* Use geometry instead of a glyph baseline inside the 24px box. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.3 8.6 6.4 11.6 12.7 4.4' fill='none' stroke='%2316191a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+}
+@media (forced-colors: active) {
+  body :is(.grid > aside, .filterScroll) .check input[type="checkbox"] {
+    appearance: auto;
+  }
+  body :is(.grid > aside, .filterScroll) .check input[type="checkbox"]:checked {
+    background-image: none;
+  }
+}

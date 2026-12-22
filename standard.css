@@ -1,0 +1,151 @@
+.fairBox,
+.fairConsent,
+.fairQueue {
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  text-align: left;
+}
+.fairBox {
+  border: 1px solid #93979e45;
+  border-radius: 20px;
+  margin: 18px 0;
+  padding: 20px;
+}
+.fairBox h2,
+.fairBox h3 {
+  margin: 12px 0 8px;
+  letter-spacing: -0.04em;
+}
+.fairBox p {
+  white-space: pre-line;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+.fairBox :is(summary, details),
+.fairQueue summary {
+  cursor: pointer;
+  line-height: 1.5;
+  font-size: 15px;
+  font-weight: 600;
+}
+.fairBox details {
+  border-top: 1px solid #93979e40;
+  padding: 14px 0;
+}
+.fairBox summary::marker,
+.fairQueue summary::marker {
+  color: #858a86;
+}
+.fairGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.fairGrid > div {
+  background: #93979e15;
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  align-content: space-between;
+}
+.fairGrid b {
+  font-size: 19px;
+  letter-spacing: -0.04em;
+}
+.fairGrid small,
+.fairConsent small {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.78;
+}
+.fairProgress {
+  padding: 12px 15px;
+  border-radius: 14px;
+  margin: 12px 0;
+  background: #93979e0b;
+}
+.fairProgress[open] > summary {
+  margin-bottom: 14px;
+}
+.fairBox form.fairCommand,
+.fairQueue form.fairCommand,
+.fairConsent {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin: 14px 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.fairCommand button.soft,
+.fairBox button.soft {
+  align-self: flex-start;
+  border-radius: 22px;
+  min-height: 40px;
+  padding: 9px 16px;
+  white-space: normal;
+  height: auto;
+}
+.fairCommand :is(select, input:not([type="checkbox"]), textarea) {
+  display: block;
+  font: inherit;
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  min-height: 44px;
+  border: 1px solid #93979e66;
+  padding: 10px;
+  border-radius: 12px;
+  margin: 5px 0;
+}
+.fairCommand option {
+  background: Canvas;
+  color: CanvasText;
+}
+.fairCommand output {
+  overflow-wrap: anywhere;
+  padding: 10px;
+  background: #a4bc6222;
+  border-radius: 12px;
+}
+.fairConsent label,
+.fairCommand label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.fairConsent input[type="checkbox"],
+.fairCommand input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: #91ad16;
+}
+.fairQueue,
+.fairQueue summary {
+  font-size: 12px;
+  font-weight: 500;
+  margin: 5px 0;
+}
+@media (max-width: 640px) {
+  .fairBox {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .fairGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fairProgress {
+    padding: 10px;
+  }
+  .fairGrid b {
+    font-size: 16px;
+  }
+}

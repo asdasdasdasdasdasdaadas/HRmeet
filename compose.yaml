@@ -1,0 +1,29 @@
+services:
+  hrmeet:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:?Set SITE_URL in .env}
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3000"
+      HR_SANDBOX: "0"
+      HR_DEMO_ADS: "0"
+      HR_PHONE_LOGIN: "0"
+      DB_FILE: /var/lib/hrmeet/data/hrmeet.sqlite
+      HR_ERASURE_JOURNAL_DIR: /var/lib/hrmeet/erasures/journal
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - data:/var/lib/hrmeet/data
+      - erasures:/var/lib/hrmeet/erasures
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  data:
+  erasures:

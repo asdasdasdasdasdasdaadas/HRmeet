@@ -1,0 +1,432 @@
+.wizard {
+  max-width: 1020px;
+  margin: 26px auto 60px;
+}
+.wizHead,
+.wizTitle,
+.wizFoot,
+.wizHead span,
+.wizMeter,
+.wizReset,
+.wizLinks button span,
+.cvVisible,
+.cvIssue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wizHead,
+.wizTitle,
+.wizFoot,
+.cvIssue {
+  justify-content: space-between;
+}
+.wizHead,
+.wizHead button,
+.wizFoot small,
+.wizReset,
+.wizPanel > p,
+.cvVisible small {
+  color: var(--muted, #696c75);
+  font-size: 14px;
+  font-weight: 450;
+}
+.wizTitle {
+  margin: 18px 0 26px;
+}
+.wizTitle h1,
+.wizPanel h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+}
+.wizGrid {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.wizSteps,
+.wizPanel {
+  background: var(--panel, white);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 18px;
+}
+.wizSteps {
+  position: sticky;
+  top: 92px;
+}
+.wizMeter {
+  padding: 7px 10px 20px;
+  white-space: nowrap;
+  gap: 16px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.wizMeter progress {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 7px;
+  accent-color: var(--lime);
+}
+.wizMeter progress::-webkit-progress-bar {
+  background: var(--softBg, #eeeff1);
+  border-radius: 20px;
+}
+.wizMeter progress::-webkit-progress-value {
+  background: #c1e834;
+  border-radius: 20px;
+}
+.wizLinks {
+  display: grid;
+  gap: 4px;
+}
+.wizLinks button {
+  justify-content: start;
+  padding: 9px 10px;
+  gap: 12px;
+  border-radius: 14px;
+  font-weight: 550;
+  font-size: 15px;
+}
+.wizLinks button span {
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  background: var(--softBg, #f2f3f5);
+  border-radius: 50%;
+  font-size: 14px;
+}
+.wizLinks button:hover {
+  background: var(--softBg, #f6f7f8);
+}
+.wizLinks button[aria-current] {
+  background: var(--text, #19191c);
+  color: var(--inverse, white);
+}
+.wizLinks button[aria-current] span {
+  background: var(--lime);
+  color: var(--text, #171717);
+}
+.wizReset {
+  margin: 16px 10px 4px;
+  font-size: 13px;
+}
+.wizPanel {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 23px;
+  min-width: 0;
+}
+.wizPanel h2 {
+  font-size: 28px;
+}
+.wizPanel > p {
+  margin: -15px 0 2px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+.cvField,
+.cvPlace {
+  display: grid;
+  gap: 10px;
+  font-weight: 600;
+  min-width: 0;
+}
+.cvPair,
+.cvPlace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.cvPlace,
+.cvVisible {
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 18px;
+}
+.cvPlace > :is(.row, .check, :nth-last-child(2)) {
+  grid-column: 1/-1;
+}
+.cvField input,
+.cvField textarea {
+  width: 100%;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--softBg, #f6f6f8);
+  padding: 0 15px;
+  font-size: 16px;
+  font-weight: 400;
+  border: 1px solid transparent;
+}
+.cvField textarea {
+  height: 110px;
+  padding: 14px;
+  resize: vertical;
+  min-height: 84px;
+}
+.cvField input:focus,
+.cvField textarea:focus {
+  outline: none;
+  border-color: var(--strongLine, #26262a);
+  background: var(--panel, white);
+}
+.cvField input:disabled {
+  opacity: 0.5;
+}
+.cvSalary {
+  position: relative;
+}
+.cvSalary span {
+  position: absolute;
+  right: 15px;
+  top: 14px;
+}
+.cvPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cvPills button {
+  border: 1px solid var(--edge, #e1e2e6);
+  border-radius: 30px;
+  font-weight: 500;
+  min-height: 40px;
+  padding: 8px 15px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.cvPills button:hover {
+  background: var(--softBg, #f6f6f7);
+  color: var(--text, #19191c);
+}
+.cvPills button[aria-pressed="true"] {
+  background: var(--tinted, #efffb4);
+  border-color: #c4e74d;
+}
+.wizPanel > button.soft {
+  align-self: start;
+}
+.wizFoot {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 6px;
+}
+.wizFoot .lime {
+  min-width: 140px;
+}
+.wizPanel [role="alert"],
+.cvIssue {
+  font-size: 14px;
+  color: var(--danger, #ac351e);
+}
+.cvVisible {
+  align-items: flex-start;
+  cursor: pointer;
+  background: var(--softBg, #fafafa);
+  gap: 12px;
+}
+.cvVisible small {
+  display: block;
+  margin-top: 4px;
+}
+.cvVisible input {
+  width: 19px;
+  height: 19px;
+  accent-color: #19191c;
+  flex: none;
+  margin: 0;
+}
+.wizPanel .preview {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 950px) {
+  .wizGrid {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .wizSteps {
+    padding: 12px;
+  }
+  .wizPanel {
+    padding: 22px;
+  }
+  .wizLinks button {
+    font-size: 14px;
+    gap: 8px;
+    padding: 8px;
+  }
+  .cvPair {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .wizard {
+    margin: 16px auto 85px;
+  }
+  .wizHead span {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .wizTitle {
+    margin: 14px 0;
+  }
+  .wizTitle .soft {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    width: 42px;
+    height: 42px;
+    flex: none;
+  }
+  .wizTitle h1 {
+    font-size: 25px;
+  }
+  .wizGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .wizPanel,
+  .wizSteps {
+    width: 100%;
+    border-radius: 20px;
+    position: static;
+    padding: 16px;
+  }
+  .wizSteps {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .wizMeter {
+    padding: 0 0 10px;
+    font-size: 13px;
+  }
+  .wizReset {
+    font-size: 0;
+    margin: 0 0 10px 16px;
+  }
+  .wizLinks {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+  }
+  .wizLinks button,
+  .wizLinks button[aria-current] {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+  }
+  .wizLinks button span {
+    background: var(--panel, white);
+    width: 34px;
+    height: 34px;
+  }
+  .wizLinks button[aria-current] span {
+    background: var(--text, #18181b);
+    color: var(--lime);
+  }
+  .wizPanel h2 {
+    font-size: 23px;
+  }
+  .wizPanel {
+    gap: 20px;
+  }
+  .wizPanel > p {
+    font-size: 14px;
+    margin-top: -12px;
+  }
+  .cvPlace {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .cvPills button {
+    padding: 8px 12px;
+  }
+  .wizFoot button,
+  .wizFoot .lime {
+    font-size: 14px;
+    min-width: 0;
+    padding: 0 14px;
+  }
+  .wizFoot small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .wizReset {
+    grid-row: 1;
+    grid-column: 2;
+    min-width: 32px;
+    min-height: 32px;
+    margin: 0 0 6px 6px;
+    gap: 0;
+  }
+  .wizMeter {
+    padding-bottom: 6px;
+  }
+  .wizSteps {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .wizFoot .lime {
+    white-space: nowrap;
+  }
+  .wizPanel .preview h2 {
+    font-size: 22px;
+  }
+  .wizPanel .preview h3 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 370px) {
+  .wizFoot button svg {
+    display: none;
+  }
+  .wizFoot button,
+  .wizFoot .lime {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+
+.workflowError {
+  border-radius: 12px;
+  padding: 11px 13px;
+  background: color-mix(in srgb, var(--danger, #ac3029) 9%, var(--canvas));
+  color: var(--danger, #ac3029);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.cvPrivacy {
+  margin: 0 0 16px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--control);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cvPrivacy p {
+  margin: 5px 0 0;
+}
+.wizReset {
+  min-height: 32px;
+  padding-inline: 8px;
+  border-radius: 16px;
+}
+.wizReset:enabled:hover {
+  background: var(--hoverBg, #f3f5f6);
+}

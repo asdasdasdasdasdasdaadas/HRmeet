@@ -1,0 +1,233 @@
+.bottom:has(.replyBadge),
+.discoveryFoot:has(.replyBadge) {
+  container: reply / inline-size;
+}
+body .bottom .stats button.replyBadge,
+body .discoveryFoot button.replyBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  text-align: left;
+  color: var(--ink);
+  border-radius: 14px;
+  letter-spacing: -0.015em;
+}
+.replyBadge i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--control);
+  color: var(--secondary, #525761);
+}
+.replyBadge i[data-fast="true"] {
+  background: var(--highlight);
+  color: var(--ink);
+}
+body .bottom .stats .replyBadge i svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+body .replyBadge span {
+  display: grid;
+  gap: 3px;
+  line-height: 1.28;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.replyBadge strong {
+  font-size: 14px;
+  font-weight: 680;
+}
+body .replyBadge small {
+  margin: 0;
+  color: var(--gray);
+  font-size: 12px;
+  font-weight: 520;
+}
+body .replyBadge > svg {
+  color: var(--gray);
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s;
+}
+.replyBadge:hover > svg {
+  transform: translateX(3px);
+}
+.replyBadge:hover i {
+  background: var(--highlight);
+}
+body .bottom .stats {
+  gap: 10px;
+}
+@container reply (max-width:500px) {
+  body .bottom .stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .publishedAge {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .stats:has(.publishedAge) .replyBadge i {
+    display: none;
+  }
+  .bottom .stats > span {
+    display: none;
+  }
+  body .bottom .stats button.replyBadge,
+  body .discoveryFoot button.replyBadge {
+    gap: 6px;
+  }
+  body .replyBadge > svg {
+    display: none;
+  }
+  .replyBadge strong {
+    font-size: 13px;
+  }
+}
+@container reply (max-width:360px) {
+  .replyBadge i {
+    width: 29px;
+    height: 29px;
+  }
+}
+@container reply (max-width:300px) {
+  body .replyBadge i {
+    display: none;
+  }
+}
+@container reply (max-width:269px) {
+  .replyBadge strong {
+    font-size: 12px;
+  }
+  body .replyBadge small {
+    font-size: 11px;
+  }
+  body .bottom button.lime,
+  body .discoveryFoot button.lime {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+}
+body button.replySummary {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--ink);
+  border-radius: 12px;
+}
+.replyHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font:
+    660 19px/1.3 "Onest Variable",
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.replySummary .replyHeading svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gray);
+}
+.replySummary:hover .replyHeading svg {
+  color: var(--ink);
+}
+.replyMetrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 15px 0 10px;
+  padding: 15px 0;
+  background: var(--surface);
+  border-radius: 16px;
+  transition: background 0.2s;
+}
+.replyMetrics > div {
+  display: grid;
+  gap: 3px;
+  text-align: center;
+  padding: 0 4px;
+}
+.replyMetrics > div + div {
+  border-left: 1px solid var(--line, #d9dce1);
+}
+.replyMetrics strong {
+  font:
+    650 23px/1.16 "Onest Variable",
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.replyMetrics span,
+.replySummary small,
+.replyDetails small {
+  font-size: 13px;
+  font-weight: 520;
+  color: var(--gray);
+  margin: 0;
+}
+.replySummary small {
+  display: block;
+}
+.replyEmployer,
+.replyEstimate {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.replyEmployer {
+  margin: 22px 0 18px;
+  font-size: 17px;
+}
+.replyEmployer .logo {
+  width: 44px;
+  height: 44px;
+  font-size: 25px;
+  border-radius: 14px;
+}
+.replyEmployer .logo.O {
+  font-size: 12px;
+}
+.replyEmployer small {
+  display: block;
+  margin-top: 3px;
+}
+.dialog:has(.replyDetails) {
+  width: min(460px, 100%);
+}
+.replyDetails .replyMetrics {
+  padding-block: 20px;
+  margin-bottom: 18px;
+}
+.replyDetails .replyMetrics strong {
+  font-size: 28px;
+}
+.replyDetails .replyMetrics span {
+  font-size: 14px;
+}
+.replyEstimate {
+  background: var(--highlight);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.replyEstimate svg {
+  flex: none;
+}
+.dialog .replyDetails p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 14px 0;
+  color: var(--secondary, #4f535b);
+}
+.replyDetails p b {
+  color: var(--ink);
+}

@@ -1,0 +1,83 @@
+/*
+ * One focus indicator per field. Plain fields draw it on themselves;
+ * compound fields put it on the visible shell, not the inner input.
+ * A clear, filter, region or submit button keeps its own keyboard focus.
+ */
+:root { --field-focus: #77797c; }
+:root[data-theme="dark"] { --field-focus: #a4a6a8; }
+@media (forced-colors: active) {
+  :root { --field-focus: Highlight !important; }
+}
+
+/* Real, independently actionable fields; not checkboxes, radios or date shells. */
+body :is(
+  input:not([type]),
+  input:is([type="text"], [type="search"], [type="email"], [type="url"], [type="number"], [type="password"], [type="tel"]),
+  textarea, select
+):where(:not(.auth .tel > input, .auth input[name="pin"])):focus:not(#content) {
+  outline: 2px solid var(--field-focus) !important;
+  outline-offset: -2px;
+  box-shadow: none !important;
+}
+
+/* Disable the older whole-form glow on compound rows with several actions. */
+:root body .heroWrap .hero form:focus-within {
+  border-color: transparent;
+  box-shadow: 0 6px 18px #3647000b;
+}
+:root[data-theme="dark"] body .heroWrap .hero form:focus-within {
+  border-color: #ffffff24;
+  box-shadow: 0 8px 26px #0003;
+}
+body .heroWrap .hero .heroQuery {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+  padding-inline: 5px 10px;
+  border-radius: 14px;
+  cursor: text;
+}
+body .heroWrap .hero .heroQuery input {
+  min-width: 0;
+  align-self: stretch;
+  border-radius: inherit;
+}
+body .heroWrap .hero .heroQuery > input[type="search"]:focus:not(#content) {
+  outline: none !important;
+}
+@media (max-width: 600px) {
+  body .heroWrap .hero .heroQuery {
+    border-radius: 12px;
+    gap: 6px;
+    padding-inline: 3px 8px;
+  }
+}
+
+@supports selector(label:has(> input:focus)) {
+  :root body .regionQuery:focus-within {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  /* These explicit selectors address only components with a known control/shell pairing. */
+  body :is(.regionQuery, .salaryInput, .localSearch, .threadSearch, .salaryLine > label,
+    .hrTools > label, .filterTop > label, .jobTools > label
+  ):has(> input:focus),
+  body :is(.select:has(> select:focus), .period:has(> input:focus)) {
+    outline: 2px solid var(--field-focus) !important;
+    outline-offset: -2px;
+    box-shadow: none !important;
+  }
+
+  body :is(.regionQuery, .salaryInput, .localSearch, .threadSearch, .salaryLine > label,
+    .hrTools > label, .filterTop > label, .jobTools > label, .period
+  ) > input:focus:not(#content),
+  body .select > select:focus:not(#content) {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+

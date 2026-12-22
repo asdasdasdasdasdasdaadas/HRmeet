@@ -1,0 +1,240 @@
+.repBrand,
+.repInline,
+.repInline span,
+.repSummary span,
+.repSummary small,
+.repFact,
+.repStars,
+.repChoices {
+  display: flex;
+  align-items: center;
+}
+.repBrand {
+  gap: 14px;
+  min-width: 0;
+  align-items: flex-start;
+}
+body button.repInline {
+  width: auto;
+  height: auto;
+  min-height: 26px;
+  border-radius: 9px;
+  gap: 12px;
+  padding: 3px 6px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.repInline span {
+  gap: 4px;
+  white-space: nowrap;
+}
+.repInline b {
+  font-weight: 680;
+}
+.repInline:hover,
+.repSummary:hover {
+  background: var(--surface);
+}
+.ratingStar,
+.repStars button svg[weight="fill"] {
+  color: #e89b11;
+}
+.ratingHand {
+  color: var(--success, #19764c);
+}
+[data-theme="dark"] .ratingStar {
+  color: #ffbf48;
+}
+body .repInline svg.ratingStar {
+  width: 16px;
+  height: 16px;
+}
+body .repInline svg.ratingHand {
+  width: 18px;
+  height: 18px;
+}
+.head .company {
+  flex-wrap: wrap;
+}
+.head .company .repInline {
+  margin-left: 3px;
+}
+body button.repSummary {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-radius: 0;
+  text-align: left;
+  color: var(--ink);
+  border-top: 1px solid var(--border);
+  background: none;
+}
+.firmSide button.repSummary {
+  border-top: none;
+  padding: 0 0 18px;
+  margin: 0 0 18px;
+  border-bottom: 1px solid var(--border);
+}
+.repSummary span {
+  gap: 7px;
+  line-height: 1.4;
+  font-weight: 550;
+  font-size: 14px;
+}
+.repSummary span svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.repSummary b {
+  font-size: 16px;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.repSummary small {
+  justify-content: space-between;
+  font-size: 12px;
+  margin: 0;
+  color: var(--gray);
+  font-weight: 500;
+}
+.repSummary:hover small {
+  color: var(--ink);
+}
+.repSummary small svg {
+  width: 14px;
+  height: 14px;
+}
+.dialog:has(.reputationDetails) {
+  width: min(480px, 100%);
+}
+.reputationDetails .replyEmployer {
+  margin-bottom: 20px;
+}
+.repFact {
+  gap: 9px;
+}
+.repFact b {
+  margin-left: auto;
+  font:
+    650 22px/1.2 "Onest Variable",
+    sans-serif;
+  white-space: nowrap;
+}
+.repFact em {
+  font-size: 15px;
+  color: var(--gray);
+  font-style: normal;
+}
+.dialog .reputationDetails p {
+  margin: 6px 0 18px;
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.reputationDetails small {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.4;
+}
+.repForm {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+.dialog .repForm h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.repStars {
+  margin: 6px 0 14px;
+  gap: 4px;
+}
+.repStars button {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--gray);
+}
+.repStars button:hover {
+  background: var(--control);
+}
+.repStars button.active {
+  color: #e89b11;
+}
+.repChoices {
+  gap: 8px;
+  margin: 10px 0;
+}
+.repChoices button {
+  background: var(--control);
+  border-radius: 24px;
+  padding: 9px 22px;
+}
+.repChoices button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--canvas);
+}
+.repForm .lime {
+  width: 100%;
+  margin-top: 14px;
+}
+.discoveryBrand {
+  flex-wrap: wrap;
+}
+@media (max-width: 670px) {
+  .repBrand {
+    flex-direction: column;
+    gap: 0;
+  }
+  .repBrand button.repInline {
+    margin: -3px 0 0 46px;
+    padding: 2px 0;
+    min-height: 23px;
+  }
+  .homeGrid .repBrand .shelfCompany small {
+    display: none;
+  }
+  .homeGrid .repBrand .shelfCompany {
+    align-items: flex-start;
+    height: 23px;
+  }
+  .homeGrid .repBrand .shelfCompany .logo {
+    margin-right: 0;
+  }
+  .head .company button.repInline {
+    margin: 0;
+    padding: 0;
+    min-height: 22px;
+  }
+  article .row.top > .head .company {
+    gap: 4px;
+  }
+  .company .repInline {
+    flex-basis: 100%;
+    justify-content: start;
+  }
+}
+@media (max-width: 410px) {
+  body button.repInline {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .repFact {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .repFact b {
+    font-size: 19px;
+  }
+  .repSummary span {
+    font-size: 13px;
+  }
+  .discoveryBrand button.repInline {
+    padding: 0;
+  }
+}
