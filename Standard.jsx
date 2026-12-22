@@ -1,3 +1,4 @@
+import {validInn} from "./inn";
 import { ChevronDown } from "./Icons";
 import { taskTerms } from "./data";
 import React, { useState } from "react";
@@ -221,51 +222,49 @@ export function Team() {
     </div>
   );
 }
-export function Verification() {
-  const w = remote.catalog.work;
-  if (!w) return null;
-  return (
-    <div className="fairBox">
-      <h3>Проверка компании · {w.verification?.status || "Не пройдена"}</h3>
-      {w.sandbox && (
-        <p>
-          В тестовом режиме можно публиковать до проверки. Используйте
-          вымышленные данные.
-        </p>
-      )}
-      {(!w.verification || w.verification.status === "Отклонена") &&
-        team(
-          "verify",
-          "Отправить на проверку",
-          {},
-          <>
-            <label>
-              ИНН
-              <input
-                name="inn"
-                inputMode="numeric"
-                pattern="[0-9]{10}([0-9]{2})?"
-                required
-              />
-            </label>
-            <label>
-              Основание полномочий представителя
-              <input
-                name="ref"
-                required
-                placeholder="Номер доверенности или запись ЕГРЮЛ"
-              />
-            </label>
-          </>,
-        )}
-    </div>
-  );
+export function Verification({company,hasPage}) {
+ const w=remote.catalog?.work;
+ const proof=w?.verification;
+ const [inn,setInn]=useState(proof?.inn||"");
+ const [role,setRole]=useState("");
+ const [busy,setBusy]=useState(false);
+ const [message,setMessage]=useState("");
+ const [sent,setSent]=useState(false);
+ if(!w)return null;
+ const status=sent && (!proof||proof.status==="Отклонена")?"На проверке":proof?.status;
+ const approved=status==="Подтверждена", pending=status==="На проверке";
+ const valid=validInn(inn);
+ const ip=inn.length===12;
+ return <section className="proofPanel">
+ <div className="proofTitle"><h2>Проверка компании</h2><span>{status||"Не начата"}</span></div>
+ <p><strong>{company}</strong>{(approved||pending)&&" · ИНН "+(proof?.inn||inn)}</p>
+ {approved?<p>Полномочия подтверждены. Можно публиковать вакансии.</p>:pending?<p>Модератор сверит ИНН и полномочия. Статус обновится здесь. Пока можно готовить вакансии и сохранять черновики.</p>:<>
+ {status==="Отклонена"&&<p className="proofReason">{w.proofFeedback||"Проверьте реквизиты и основание полномочий и отправьте заявку повторно."}</p>}
+ <p>Модератор сверит данные с реестром. {hasPage?"":"При отправке создадим публичную страницу с названием компании. "}Основание полномочий увидит только команда проверки.</p>
+ <form onSubmit={async e=>{
+ e.preventDefault(); if(busy)return;
+ const ref=e.currentTarget.elements.reference.value.trim();
+ if(!valid)return setMessage("Проверьте цифры ИНН.");
+ if(!role||!ref)return setMessage("Укажите полномочия и основание.");
+ setBusy(true);setMessage("");
+ try{await flush();await api("team",{action:"verify",inn,ref:role+" · "+ref});setSent(true);window.dispatchEvent(new Event("hrsync"))}
+ catch(error){setMessage(error.message)}finally{setBusy(false)}
+ }}>
+ <label>ИНН<input required name="inn" inputMode="numeric" value={inn} placeholder="10 или 12 цифр" onChange={e=>{setInn(e.target.value.replace(/\D/g,"").slice(0,12));setRole("");setMessage("")}}/>
+ <small>{valid?(ip?"ИП · 12 цифр":"Организация · 10 цифр"):inn.length>=10?"Проверьте ИНН или дополните до 12 цифр":"Для организации — 10 цифр, для ИП — 12"}</small></label>
+ <label>Ваши полномочия<select required value={role} onChange={e=>setRole(e.target.value)}><option value="">Выберите роль</option><option>{ip?"Индивидуальный предприниматель":"Руководитель"}</option><option>Представитель</option></select></label>
+ <label className="proofWide">{role==="Представитель"?"Номер и дата доверенности":ip?"ОГРНИП":"ОГРН или запись в ЕГРЮЛ"}<input key={role} name="reference" required maxLength={250} placeholder={role==="Представитель"?"Номер документа и дата выдачи":"Укажите данные из реестра"}/></label>
+ {message&&<p className="proofWide" role="alert">{message}</p>}
+ <button className="lime proofWide" disabled={busy}>{busy?"Отправляем…":"Отправить на проверку"}</button>
+ </form></>}
+ {w.sandbox&&<small>Тестовый режим · публикация доступна без проверки</small>}
+ </section>
 }
 export function PassportForm({ draft }) {
   const p = draft.passport || draft;
   return (
     <>
-      <h2>Паспорт вакансии</h2>
+      <h2>Условия и этапы подбора</h2>
       <small>
         Нижняя граница зарплаты — гарантированный оклад. Разница между границами
         — максимальная переменная часть.

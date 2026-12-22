@@ -13,7 +13,7 @@ RUN mkdir -p var /var/lib/hrmeet/data /var/lib/hrmeet/erasures && chown node:nod
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/node_modules ./node_modules
 COPY server ./server
-COPY data.js fairness.js vacancyIdentity.js legal.mjs package.json ./
+COPY inn.js data.js fairness.js vacancyIdentity.js legal.mjs package.json ./
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD ["node","-e","fetch('http://127.0.0.1:3000/api/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]

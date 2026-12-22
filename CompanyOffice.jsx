@@ -1,3 +1,5 @@
+import {JobDesign, DesignEditor} from "./JobDesign";
+import {remote} from "./remote";
 import { PrivacyLink } from "./Privacy";
 import { Assistant } from "./Standard";
 import { Verification, Queue, PassportForm, Team } from "./Standard";
@@ -477,6 +479,10 @@ export default function CompanyOffice({
       action,
     );
   }
+  const work=remote.catalog?.work;
+  const proof=work?.verification?.status;
+  const ready=proof==="Подтверждена";
+  const pendingCheck=proof==="На проверке";
   const editor = editing && (
     <Editor
       key={editing.id || editing.title || "new"}
@@ -561,7 +567,9 @@ export default function CompanyOffice({
           ) : (
             <>
               <Building2 size={18} />
-              {scope}
+              <span className="deskOrgLabel">{scope}
+                {work&&<small>{ready?"✓ Проверена":pendingCheck?"На проверке":proof==="Отклонена"?"Нужны уточнения":"Не проверена"}</small>}
+              </span>
             </>
           )}
         </div>
@@ -613,7 +621,9 @@ export default function CompanyOffice({
           <>
             {" "}
             <div className="hrHeading">
-              <h1 tabIndex={-1}>{heading}</h1>
+              <div><h1 tabIndex={-1}>{heading}</h1>
+                {tab===0 && current.length>0 && <p className="deskContext">Открытых вакансий · {live.length}　 Ждут решения · {pending.length}</p>}
+              </div>
               <button className="lime" onClick={() => start()}>
                 <Plus size={19} />
                 Создать вакансию
@@ -621,12 +631,25 @@ export default function CompanyOffice({
             </div>
             {window.HR_SERVER && tab === 3 && (
               <>
-                <p className="privacyLinkRow"><PrivacyLink newTab /></p>
-                <Verification />
-                <Team />
+                <Verification key={proof} company={scope} hasPage={!!companies.length}/>
+                <details className="deskTeam"><summary>Команда и права доступа</summary><Team /></details>
               </>
             )}
-            {tab === 0 && (
+            {work && [0,1].includes(tab) && !ready && (
+              <div className="deskCheck">
+                <i><Building2 size={24}/></i>
+                <div><strong>{pendingCheck?"Проверяем компанию":proof==="Отклонена"?"Уточните данные компании":"Подтвердите компанию"}</strong>
+                <p>{pendingCheck?"Заявка отправлена. Подготовьте вакансию в черновиках.":work.sandbox?"В тестовом режиме проверку можно пройти на вымышленных данных.":"Укажите ИНН и полномочия, чтобы открыть публикацию вакансий."}</p></div>
+                <button className="soft" onClick={()=>reset(3)}>{pendingCheck?"Статус заявки":"Перейти к проверке"} <ArrowRight size={17}/></button>
+              </div>)}
+            {tab===0 && !current.length && (
+              <section className="deskStart">
+                <div><small>{scope}</small><h2>{live.length?"Ждём первые отклики":draftList.length?"Продолжите с черновика":"Начните подбор"}</h2>
+                <p>{live.length?"Здесь появятся резюме, переписка и этапы отбора.":"Добавьте условия, фотографию и преимущества работы в вашей команде."}</p></div>
+                <div>{[["Вакансии",live.length],["Черновики",draftList.length],["Отклики",current.length]].map(([label,n])=><button key={label} disabled={label==="Отклики"} onClick={()=>{reset(1);if(label==="Черновики")setFilter("Черновики")}}><strong>{n}</strong>{label}</button>)}</div>
+                {draftList.length>0&&<button className="soft" onClick={()=>start(draftList[0])}>Продолжить редактирование</button>}
+              </section>)}
+            {tab === 0 && current.length>0 && (
               <div className="queueStats">
                 {metrics.map(([label, , Icon, v]) => (
                   <button
@@ -720,7 +743,7 @@ export default function CompanyOffice({
                   )}
                 </div>
               ))}
-            {(tab === 0 || tab === 2) && (
+            {((tab === 0 && current.length>0) || tab === 2) && (
               <div className="queue">
                 <FilterBar
                   result={result}
@@ -1077,6 +1100,7 @@ export default function CompanyOffice({
                       ({ x, series, all: responses = 0, fresh = 0 }) => (
                         <section key={x.id} className="hrListing jobListing">
                           <div className="positionInfo">
+                            {x.branding && <small className="designBadge"><i style={{backgroundColor:x.branding.color}}/>Фирменная вакансия</small>}
                             <h3>{x.title}</h3>
                             <div>
                               {scope === all && x.company + " · "}
@@ -1207,7 +1231,7 @@ export default function CompanyOffice({
                       saveCompany(info, name.trim());
                     }}
                   >
-                    <h2>{profile.name}</h2>
+                    <h2>Страница компании</h2><p>Можно создать отдельно до отправки заявки.</p>
                     <label>
                       Название компании
                       <input
@@ -1235,6 +1259,7 @@ export default function CompanyOffice({
                     <button className="lime">Создать страницу компании</button>
                   </form>
                 )}
+                <p className="privacyLinkRow"><PrivacyLink newTab /></p>
                 {companies
                   .filter((n) => scope === all || scope === n)
                   .map((n) => (
@@ -1280,6 +1305,13 @@ function Editor({
   const [error, warn] = useState(""),
     [preview, display] = useState(null),
     [working, setWorking] = useState("");
+  const [branding,setBranding]=useState(draft.branding||null);
+  const designCache = React.useRef(draft.branding);
+  const formRef=React.useRef(null);
+  const [uploading,setUploading]=useState(false);
+  const [jobTitle,setJobTitle]=useState(draft.title||"");
+  const work=remote.catalog?.work;
+  const locked=work&&!work.sandbox&&work.verification?.status!=="Подтверждена";
   const draftId = React.useRef(draft.id || crypto.randomUUID());
   const errorId = React.useId();
   const [salaryIssue, setSalaryIssue] = useState(false);
@@ -1297,11 +1329,12 @@ function Editor({
   const inFlight = React.useRef(false);
   async function submit(e) {
     e.preventDefault();
-    if (inFlight.current) return;
+    if (inFlight.current || uploading) return;
     const mode = e.nativeEvent.submitter?.value || "preview";
     const form = e.currentTarget;
     const p = {
       id: draftId.current,
+      branding,
       revision: draft.revision,
       company: demo && scope === all ? "" : scope,
       ...Object.fromEntries(new FormData(form)),
@@ -1371,9 +1404,17 @@ function Editor({
         Назад в кабинет
       </button>
       <h1 tabIndex={-1}>{draft.position ? "Изменить вакансию" : "Новая вакансия"}</h1>
+      <div className="editorJump" role="group" aria-label="Разделы вакансии">
+        {["Основное","Оформление","Описание","Зарплата",...(window.HR_SERVER?["Условия"]:[])].map((label,i)=>
+          <button type="button" key={label} onClick={()=>{
+            const heading=formRef.current.querySelectorAll(".vacancyFields > h2")[i];
+            if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:"start"})}
+          }}>{label}</button>)}
+      </div>
       <div className="hrGrid">
         <div className="officeBox">
           <form
+            ref={formRef}
             noValidate
             aria-busy={!!working}
             onSubmit={submit}
@@ -1408,7 +1449,7 @@ function Editor({
               <label>
                 Должность
                 <input
-                  name="title"
+                  name="title" onChange={e=>setJobTitle(e.target.value)}
                   defaultValue={draft.title}
                   required
                   maxLength={100}
@@ -1447,6 +1488,14 @@ function Editor({
                 />
                 Подработка
               </label>
+              <h2>Оформление вакансии</h2>
+              <DesignEditor value={branding} company={scope} title={jobTitle} loading={uploading} setLoading={setUploading}
+                change={next=>{
+                  dirty.current=true;
+                  if(branding&&!next)designCache.current=branding;
+                  setBranding(!branding&&next&&designCache.current?designCache.current:next);
+                  display(null)
+                }}/>
               <h2>Описание и требования</h2>
               <Assistant mode="Вакансия" />
               <label>
@@ -1502,6 +1551,7 @@ function Editor({
                 <p>
                   {preview.contract} · {preview.test}
                 </p>
+                <JobDesign value={preview.branding} company={preview.company} title={preview.title}/>
                 <p>{preview.details}</p>
                 <p>{preview.skills}</p>
                 <p>Срок первого ответа: {preview.days} дн.</p>
@@ -1518,11 +1568,12 @@ function Editor({
             )}
             <div role="alert" aria-atomic="true" id={errorId}
               className="workflowError vacancyError">{salaryIssue ? "" : error}</div>
+            {locked&&<p>Публикация откроется после проверки компании. Сохраните черновик и перейдите в раздел «Компания».</p>}
             <div className="hrFoot">
               <button
                 className="lime"
                 value={preview ? "publish" : "preview"}
-                disabled={!!working}
+                disabled={!!working||uploading||!!(preview&&locked)}
               >
                 {working === "publish"
                   ? "Сохраняем вакансию…"
@@ -1537,7 +1588,7 @@ function Editor({
                   className="soft"
                   formNoValidate
                   value="draft"
-                  disabled={!!working}
+                  disabled={!!working||uploading}
                 >
                   {working === "draft"
                     ? "Сохраняем черновик…"
@@ -1545,7 +1596,7 @@ function Editor({
                 </button>
               )}
               <button
-                type="button"
+                className="editorCancel" type="button"
                 disabled={!!working}
                 onClick={() => leave(cancel)}
               >
@@ -1571,7 +1622,8 @@ function Editor({
             </div>
           )}
           <div className="hrPanel">
-            <h3>Перед публикацией</h3>
+            <h3>{locked?"Проверка компании":"Перед публикацией"}</h3>
+            {locked&&<p>Сохраните черновик. Для публикации нужна подтверждённая компания.</p>}
             <p>
               Укажите зарплату на руки, вид договора и срок первого ответа.
             </p>

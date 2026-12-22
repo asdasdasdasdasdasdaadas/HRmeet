@@ -315,6 +315,8 @@ export function panel({
             409,
             "ИНН уже подтверждён для другой компании",
           );
+        if (a === "deny" && b.feedback)
+          run("INSERT OR REPLACE INTO proof_feedback VALUES(?,?)",r.id,str(b.feedback,400));
         run("UPDATE proofs SET status=? WHERE owner=?", labels[a], r.id);
       }
       if (tab === "cases") {

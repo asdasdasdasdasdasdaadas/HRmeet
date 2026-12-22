@@ -45,6 +45,7 @@ function reset(message = "", focus = false) {
   query = "";
   $("dialog").close();
   $("#decision").reset();
+  $("#proofReply").hidden = true;
   $("#filter").reset();
   $("#signin").reset();
   $("#list").replaceChildren();
@@ -142,6 +143,7 @@ $("#exit").onclick = async () => {
 function choose(r, a) {
   current = { id: r.id, rev: r.rev, tab, action: a };
   $("#decision").reset();
+  $("#proofReply").hidden = !(tab === "proofs" && a === "deny");
   $("dialog h2").textContent = actions[a];
   $("dialog p").textContent = r.title;
   $("dialog small").textContent =
@@ -164,7 +166,7 @@ $("#decision").onsubmit = async (e) => {
   const btn = $("dialog .primary");
   btn.disabled = true;
   try {
-    await request("decide", { ...current, note: $("textarea").value.trim() });
+    await request("decide", { ...current, note: $("#decision textarea").value.trim(), feedback: $("#proofReply textarea").value.trim() });
     $("dialog").close();
     await load("Решение сохранено", true);
   } catch (e) {

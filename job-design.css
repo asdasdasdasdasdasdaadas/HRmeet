@@ -1,0 +1,427 @@
+.jobDesign {
+  container-type: inline-size;
+  display: grid;
+  gap: 12px;
+  margin: 0 0 20px;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.brandBanner,
+.designSection {
+  border-radius: 22px;
+  overflow: hidden;
+}
+.brandBanner {
+  background: var(--brandTone);
+  color: var(--brandInk);
+  display: flex;
+  gap: 16px;
+  padding: 12px;
+}
+.brandBanner > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(10px, 3cqw, 28px);
+  gap: 44px;
+}
+.brandBanner > div > div {
+  font-size: clamp(24px, 5.5cqw, 45px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+.jobDesign .brandBanner strong {
+  font-size: 16px;
+  color: inherit;
+}
+.jobDesign .brandBanner img {
+  width: 46%;
+  border-radius: 14px;
+  object-fit: cover;
+  min-height: 190px;
+  max-height: 400px;
+  align-self: center;
+}
+.designSection {
+  padding: clamp(18px, 4cqw, 32px);
+  background: color-mix(in srgb, var(--brandTone) 15%, var(--panel, #fff));
+  color: var(--ink);
+  line-height: 1.55;
+}
+.jobDesign .designSection h3 {
+  font-size: clamp(19px, 4cqw, 28px);
+  letter-spacing: -0.03em;
+  margin: 0 0 14px;
+  color: inherit;
+}
+.designText {
+  white-space: pre-wrap;
+}
+.jobDesign ul {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.designList {
+  list-style: disc;
+  padding-left: 20px;
+}
+.designCards {
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  list-style: none;
+  padding: 0;
+}
+.designCards li {
+  border-radius: 14px;
+  background: var(--panel, #fff);
+  padding: 18px;
+  font-weight: 650;
+}
+.designCards li:before {
+  display: block;
+  content: "";
+  height: 6px;
+  width: 32px;
+  border-radius: 8px;
+  background: var(--brandTone);
+  margin-bottom: 18px;
+}
+@container (max-width:460px) {
+  .brandBanner {
+    flex-direction: column;
+    gap: 0;
+  }
+  .jobDesign .brandBanner img {
+    width: 100%;
+    min-height: 0;
+  }
+  .brandBanner > div {
+    gap: 24px;
+  }
+}
+.designEditor,
+.designEditor fieldset,
+.blockEdit,
+.proofPanel form {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.designModes,
+.brandSwatches,
+.blockEdit > div,
+.proofTitle,
+.deskCheck,
+.deskStart > div + div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.designModes {
+  background: var(--control);
+  padding: 4px;
+  border-radius: 15px;
+  gap: 4px;
+}
+.designModes button {
+  flex: 1;
+  padding: 11px 4px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.designModes button[aria-pressed="true"] {
+  background: var(--paper);
+  box-shadow: 0 1px 5px #0001;
+}
+.designEditor small,
+.proofPanel small,
+.deskCheck p,
+.proofPanel p,
+.deskStart p {
+  color: var(--quiet);
+  line-height: 1.5;
+  margin: 0;
+  font-size: 14px;
+}
+.blockEdit {
+  background: var(--control);
+  border-radius: 18px;
+  padding: 16px;
+}
+.blockEdit strong {
+  margin-right: auto;
+}
+.blockEdit button {
+  padding: 7px;
+}
+.designEditor .brandSwatches :is(button, input[type="color"]) {
+  min-height: 34px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  border: 1px solid #8884;
+}
+.designEditor .brandSwatches button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.designEditor input[type="file"] {
+  max-width: 100%;
+  height: auto;
+  font-size: 13px;
+}
+.deskStart,
+.deskCheck,
+.proofPanel,
+.deskTeam {
+  border: var(--hair);
+  background: var(--paper);
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: 22px;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.deskCheck {
+  gap: 17px;
+  padding: 20px 24px;
+}
+.deskCheck > div {
+  flex: 1;
+  min-width: min(220px, 100%);
+}
+.deskCheck i {
+  display: grid;
+  place-items: center;
+  background: #d5fa43;
+  color: #161811;
+  border-radius: 14px;
+  width: 46px;
+  height: 46px;
+}
+.deskCheck strong {
+  font-size: 18px;
+}
+.deskCheck p,
+.deskStart p {
+  margin-top: 5px;
+}
+.deskStart {
+  display: grid;
+  gap: 26px;
+  background: linear-gradient(
+    120deg,
+    var(--paper) 45%,
+    color-mix(in srgb, #d5fa43 16%, var(--paper))
+  );
+}
+.deskStart h2 {
+  font-size: clamp(25px, 3vw, 40px);
+  letter-spacing: -0.04em;
+  margin: 10px 0 0;
+}
+.deskStart > div + div button {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  text-align: left;
+  justify-content: start;
+  border: var(--hair);
+  background: var(--paper);
+  padding: 18px;
+  border-radius: 16px;
+  min-width: 0;
+  font-size: 14px;
+}
+.deskStart > div + div button:hover:not(:disabled) {
+  background: var(--control);
+}
+.deskStart button strong {
+  font-size: 30px;
+}
+.deskStart > button {
+  justify-self: start;
+}
+.proofPanel {
+  display: grid;
+  gap: 16px;
+}
+.proofTitle {
+  justify-content: space-between;
+}
+.proofTitle h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.proofTitle span {
+  padding: 7px 14px;
+  border-radius: 40px;
+  background: var(--control);
+  font-weight: 650;
+  font-size: 14px;
+}
+.proofPanel form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+.proofPanel form label,
+.designEditor label {
+  display: grid;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 8px;
+}
+.proofPanel form :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border: var(--hair);
+  background: var(--paper);
+  border-radius: 13px;
+  padding: 12px;
+  color: var(--ink);
+  font-size: 16px;
+  margin: 0;
+}
+.proofWide {
+  grid-column: 1/-1;
+}
+.proofPanel button {
+  justify-self: start;
+}
+.proofReason,
+.proofPanel [role="alert"] {
+  background: var(--control);
+  padding: 14px;
+  border-radius: 12px;
+}
+.deskTeam summary {
+  font-size: 18px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.deskTeam .fairBox {
+  margin: 18px 0 0;
+}
+@media (max-width: 700px) {
+  .proofPanel form {
+    grid-template-columns: 1fr;
+  }
+  .deskStart > div + div button {
+    padding: 12px 6px;
+    font-size: 12px;
+  }
+  .deskStart > div + div {
+    gap: 5px;
+  }
+  .deskCheck {
+    padding: 18px;
+  }
+  .deskCheck i {
+    display: none;
+  }
+  .deskCheck button,
+  .proofPanel button {
+    width: 100%;
+  }
+}
+.deskOrgLabel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.deskOrgLabel small,
+.deskContext {
+  display: block;
+  color: var(--quiet);
+  font-weight: 500;
+  margin: 4px 0 0;
+}
+.deskOrgLabel small {
+  font-size: 12px;
+}
+.deskContext {
+  font-size: 14px;
+}
+.brandBanner.wideCover {
+  flex-direction: column;
+}
+.jobDesign .wideCover img {
+  width: 100%;
+  max-height: none;
+  min-height: 0;
+}
+.brandBanner.wideCover > div {
+  gap: 18px;
+}
+.editorJump {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.editorJump button,
+.designBadge {
+  background: var(--paper);
+  border: var(--hair);
+  border-radius: 18px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+.editorJump button:hover {
+  background: var(--control);
+}
+.designBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  padding: 5px 9px;
+  margin-bottom: 7px;
+}
+.designBadge i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.vacancyFields > h2 {
+  scroll-margin-top: 90px;
+}
+@media (max-width: 700px) {
+  .recruitMain .officeBox .hrFoot {
+    padding: 9px 0;
+    gap: 6px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .recruitMain .officeBox .hrFoot .editorCancel {
+    display: none;
+  }
+  .recruitMain .officeBox .hrFoot button {
+    padding: 6px;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .editorJump button {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 700px) {
+  body:has(.editorJump) .notice:not(.noticeInline) {
+    bottom: calc(166px + env(safe-area-inset-bottom));
+  }
+}

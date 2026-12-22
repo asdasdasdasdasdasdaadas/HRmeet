@@ -1,3 +1,4 @@
+import {JobDesign} from "./JobDesign";
 import { ResetPassword } from "./Recovery";
 import { clearChatDrafts } from "./chatDrafts.js";
 import { duplicatesOpenVacancy, normalizedSchedule } from "./vacancyIdentity.js";
@@ -2467,6 +2468,7 @@ function App() {
                   </div>
                 </div>
                 <div className="vacancyBody">
+                  <JobDesign value={vacancy.branding} company={vacancy.company} title={vacancy.title}/>
                   <div className="jobText">
                     <h2>Чем предстоит заниматься</h2>
                     <p>{vacancy.task}</p>

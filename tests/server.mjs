@@ -71,6 +71,7 @@ try {
   const j = (await state(e)).listings.at(-1);
   console.log("job", j.title, j.id);
   await e.locator(".hrTabs button").nth(3).click();
+  await e.locator(".deskTeam > summary").click();
   await e.getByText("Команда подбора", { exact: true }).waitFor();
   await e.setViewportSize({ width: 375, height: 820 });
   await e.waitForTimeout(300);

@@ -1,3 +1,4 @@
+import { saveBranding } from "./branding.mjs";
 import { createRecovery } from "./recovery.mjs";
 import { feedAdStore } from "./feed-ad.mjs";
 import { createPresence } from "./presence.mjs";
@@ -80,6 +81,7 @@ CREATE TABLE IF NOT EXISTS codes(id TEXT PRIMARY KEY,identity TEXT,digest TEXT,e
 CREATE TABLE IF NOT EXISTS limits(k TEXT PRIMARY KEY,n INTEGER,expires INTEGER);
 CREATE TABLE IF NOT EXISTS companies(owner TEXT PRIMARY KEY REFERENCES accounts,name TEXT,slug TEXT UNIQUE,page TEXT,featured TEXT);
 CREATE TABLE IF NOT EXISTS vacancies(id INTEGER PRIMARY KEY,owner TEXT REFERENCES accounts,position TEXT,data TEXT,closed INTEGER DEFAULT 0,UNIQUE(owner,position));
+CREATE TABLE IF NOT EXISTS job_covers(job INTEGER PRIMARY KEY REFERENCES vacancies(id) ON DELETE CASCADE,image BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS applications(id TEXT PRIMARY KEY,job INTEGER REFERENCES vacancies,candidate TEXT REFERENCES accounts,data TEXT,UNIQUE(job,candidate));
 CREATE INDEX IF NOT EXISTS inbox ON applications(candidate);
 CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY,actor TEXT,entity TEXT,action TEXT,at INTEGER);
@@ -459,6 +461,11 @@ function publish(u, b) {
     pos,
     json(j),
   );
+  if (x.branding !== undefined || old && parse(old.data).branding) {
+    const input = x.branding === undefined ? parse(old.data).branding : x.branding;
+    j.branding = saveBranding(input,id,j.revision,{run,get,str,check});
+    run("UPDATE vacancies SET data=? WHERE id=?",json(j),id);
+  }
   rules.log(id, old ? "Условия изменены" : "Опубликована", j);
   // Publishing and removing the saved draft are a single transaction.
   const profile = parse(u.data);
@@ -688,6 +695,8 @@ function mutate(path, u, b) {
       break;
     }
     case "team":
+      if (b.action === "verify" && u.employer && !get("SELECT 1 FROM companies WHERE owner=?",u.id))
+        company(u,parse(u.data).profile.organization);
       result = rules.team(u, b);
       break;
     case "company":
@@ -990,6 +999,15 @@ const http = createServer(async (req, res) => {
       check(false, 404, "Страница не найдена");
     if (isAdmin && !sandbox && !env.ADMIN_KEY) check(false,404,"Страница не найдена");
     if (isAdmin) return await adminPanel(req, res, url);
+    const cover = /^\/vacancy-cover\/(\d+)\/(\d+)$/.exec(url);
+    if (cover) {
+      const row = get("SELECT image FROM job_covers JOIN vacancies ON job=id WHERE job=? AND json_extract(data,'$.revision')=? AND coalesce(json_extract(data,'$.blocked'),0)=0",+cover[1],+cover[2]);
+      check(row && ["GET","HEAD"].includes(req.method),404);
+      res.setHeader("Content-Type","image/jpeg");
+      res.setHeader("Content-Security-Policy","default-src 'none'; sandbox");
+      res.setHeader("Cache-Control","private, max-age=300");
+      return res.end(row.image);
+    }
     if (url.startsWith("/api/"))
       return res.end(json(await api(req, res, url.slice(5))));
     if (/^\/(rabota|rabotodatelyam)$/.test(url)) {

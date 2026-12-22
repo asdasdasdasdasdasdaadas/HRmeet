@@ -55,7 +55,7 @@ try {
       overtime: "Нет", stages: 2, places: 1, reason: "Новый отдел" },
   };
   await post("/api/jobs", { uid, job }, cookie, 409);
-  await post("/api/company", { uid, name: organization }, cookie);
+  await post("/api/team", {uid,action:"verify",inn:"0000000000",ref:"Тест"},cookie,400);
   await post("/api/team", { uid, action: "verify", inn: "9999999998", ref: "Вымышленная компания; учебная заявка" }, cookie);
   await post("/api/jobs", { uid, job }, cookie, 409);
   db = new DatabaseSync(file);
@@ -67,7 +67,14 @@ try {
   const staffLogin = await post("/admin/login", { login, password, code: totp(secret, Math.floor(Date.now()/30000)) });
   const staffCookie = staffLogin.headers.get("set-cookie").split(";")[0];
   const { csrf } = await staffLogin.json();
-  const { rows } = await (await post("/admin/list", { csrf, tab: "proofs" }, staffCookie)).json();
+  const queue = async () => (await post("/admin/list", { csrf, tab: "proofs" }, staffCookie)).json();
+  const first = (await queue()).rows[0];
+  await post("/admin/decide",{csrf,tab:"proofs",id:uid,rev:first.rev,action:"deny",note:"Внутреннее пояснение",feedback:"Уточните документ"},staffCookie);
+  const after = await (await fetch(local + "/api/state", {headers:{Cookie:cookie}})).json();
+  assert.equal(after.catalog.work.proofFeedback,"Уточните документ");
+  assert(!JSON.stringify(after).includes("Внутреннее пояснение"));
+  await post("/api/team",{uid,action:"verify",inn:"9999999998",ref:"Исправленная заявка"},cookie);
+  const {rows}=await queue();
   assert.equal(rows[0].id, uid);
   await post("/admin/decide", { csrf, tab: "proofs", id: uid, rev: rows[0].rev,
     action: "approve", note: "Учебная заявка проверена" }, staffCookie);

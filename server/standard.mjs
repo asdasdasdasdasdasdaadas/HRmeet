@@ -5,16 +5,8 @@ import { randomUUID, randomBytes, createHash } from "node:crypto";
 const day = 86400000;
 const digest = (s) => createHash("sha256").update(s).digest("hex");
 const roles = ["Рекрутер", "Руководитель", "Эксперт"];
-export function validInn(n) {
-  if (!/^\d{10}(\d{2})?$/.test(n) || /^0+$/.test(n)) return false;
-  const test = (w) =>
-    (w.reduce((t, v, i) => t + v * Number(n[i]), 0) % 11) % 10 ===
-    Number(n[w.length]);
-  return n.length === 10
-    ? test([2, 4, 10, 3, 5, 9, 4, 6, 8])
-    : test([7, 2, 4, 10, 3, 5, 9, 4, 6, 8]) &&
-        test([3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8]);
-}
+import { validInn } from "../inn.js";
+export {validInn};
 export function queueStats(rows, j, now = Date.now()) {
   const pending = rows.filter((a) => !a.status);
   const late = pending.filter(
@@ -85,6 +77,7 @@ export function standard({
   sandbox,
 }) {
   db.exec(`CREATE TABLE IF NOT EXISTS proofs(owner TEXT PRIMARY KEY,inn TEXT,ref TEXT,status TEXT);
+CREATE TABLE IF NOT EXISTS proof_feedback(owner TEXT PRIMARY KEY, message TEXT);
 CREATE UNIQUE INDEX IF NOT EXISTS unique_inn ON proofs(inn) WHERE status='Подтверждена';
 CREATE TABLE IF NOT EXISTS invites(code TEXT PRIMARY KEY,owner TEXT,role TEXT,expires INTEGER);
 CREATE TABLE IF NOT EXISTS members(owner TEXT,uid TEXT,role TEXT,PRIMARY KEY(owner,uid));
@@ -298,6 +291,7 @@ CREATE TABLE IF NOT EXISTS history(job INTEGER,at INTEGER,kind TEXT,data TEXT);`
       team,
       shared,
       verification: proof(u.id),
+      proofFeedback: get("SELECT message FROM proof_feedback WHERE owner=?",u.id)?.message,
       publishScore: !!get("SELECT public FROM agents WHERE uid=?", u.id)
         ?.public,
       metrics: metrics(u.id),
@@ -356,6 +350,7 @@ CREATE TABLE IF NOT EXISTS history(job INTEGER,at INTEGER,kind TEXT,data TEXT);`
           get("SELECT name FROM companies WHERE owner=?", u.id),
           "Сначала сохраните страницу компании",
         );
+        run("DELETE FROM proof_feedback WHERE owner=?",u.id);
         const inn = str(b.inn, 12);
         check(validInn(inn), 400, "Проверьте ИНН");
         conflict(

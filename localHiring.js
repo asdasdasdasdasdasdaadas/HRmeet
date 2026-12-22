@@ -48,6 +48,7 @@ export function publishJob(firms, owner, company, p, info) {
     contract: p.contract,
     test: selectionTerms(p.test),
     task: p.details,
+    branding: p.branding ?? null,
     skills: p.skills,
     part: p.part === "on",
     days: +p.days,
