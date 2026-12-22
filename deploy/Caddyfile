@@ -1,13 +1,11 @@
 {$SITE_URL} {
 	encode zstd gzip
-	@admin path /admin /admin/*
-	respond @admin 404
-	reverse_proxy {$HRMEET_UPSTREAM:127.0.0.1:3000}
+	@blocked {
+		path /admin /admin/*
+		not remote_ip {$ADMIN_IPS:192.0.2.1}
+	}
+	respond @blocked 404
+	reverse_proxy {$HRMEET_UPSTREAM:127.0.0.1:3000} {
+		header_up X-HRmeet-Peer {http.request.remote.host}
+	}
 }
-
-# Опционально — задайте ADMIN_URL и ADMIN_KEY и ограничьте доступ с вашей VPN.
-# ops.example.org {
-#     @outside not remote_ip 10.10.0.0/24
-#     respond @outside 403
-#     reverse_proxy {$HRMEET_UPSTREAM:127.0.0.1:3000}
-# }

@@ -956,6 +956,7 @@ const adminPanel = panel({
     version = token();
   },
 });
+const adminPeers = new Set((env.ADMIN_IPS || "").split(/\s+/).filter(Boolean));
 const adminHost = env.ADMIN_URL && new URL(env.ADMIN_URL);
 if (
   adminHost &&
@@ -984,6 +985,9 @@ const http = createServer(async (req, res) => {
         404,
         "Страница не найдена",
       );
+    if (isAdmin && env.HR_ADMIN_GATE === "1" &&
+        !adminPeers.has(req.headers["x-hrmeet-peer"]))
+      check(false, 404, "Страница не найдена");
     if (isAdmin && !sandbox && !env.ADMIN_KEY) check(false,404,"Страница не найдена");
     if (isAdmin) return await adminPanel(req, res, url);
     if (url.startsWith("/api/"))

@@ -11,6 +11,7 @@ services:
       PORT: "3000"
       HR_SANDBOX: "0"
       HR_DEMO_ADS: "0"
+      HR_ADMIN_GATE: "1"
       HR_PHONE_LOGIN: "0"
       DB_FILE: /var/lib/hrmeet/data/hrmeet.sqlite
       HR_ERASURE_JOURNAL_DIR: /var/lib/hrmeet/erasures/journal
@@ -30,6 +31,7 @@ services:
         condition: service_healthy
     environment:
       SITE_URL: ${SITE_URL:?Set SITE_URL in .env}
+      ADMIN_IPS: ${ADMIN_IPS:-192.0.2.1}
       HRMEET_UPSTREAM: hrmeet:3000
     ports:
       - "80:80/tcp"
