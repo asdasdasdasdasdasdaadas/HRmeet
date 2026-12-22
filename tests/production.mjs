@@ -16,8 +16,8 @@ const env = {
   DB_FILE: join(folder, "data", "hrmeet.sqlite"),
   HR_ERASURE_JOURNAL_DIR: join(folder, "private", "journal"),
 };
-const init = () =>
-  spawnSync(process.execPath, ["server/init-storage.mjs"], { env });
+const init = (...args) =>
+  spawnSync(process.execPath, ["server/init-storage.mjs", ...args], { env });
 let child, base;
 async function start() {
   child = spawn(process.execPath, ["server/main.mjs"], {
@@ -38,7 +38,9 @@ async function stop() {
   assert.equal(code, 0);
 }
 try {
-  assert.equal(init().status, 0);
+  assert.notEqual(init("--existing").status, 0);
+  assert.equal(init("--ensure").status, 0);
+  assert.notEqual(init("--ensure").status, 0);
   await start();
   for (const path of ["/", "/rabota/", "/rabotodatelyam/", "/reset/"]) {
     const response = await fetch(base + path);
@@ -87,6 +89,8 @@ try {
   assert.match(reg.headers.get("set-cookie"), /; Secure/);
   await stop();
   assert.notEqual(init().status, 0);
+  assert.equal(init("--existing").status, 0);
+  assert.equal(init("--ensure").status, 0);
   await start();
   assert.equal((await post("login")).status, 200);
   console.log(
