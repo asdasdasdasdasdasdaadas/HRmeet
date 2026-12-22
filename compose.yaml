@@ -14,8 +14,6 @@ services:
       HR_PHONE_LOGIN: "0"
       DB_FILE: /var/lib/hrmeet/data/hrmeet.sqlite
       HR_ERASURE_JOURNAL_DIR: /var/lib/hrmeet/erasures/journal
-    ports:
-      - "127.0.0.1:3000:3000"
     volumes:
       - data:/var/lib/hrmeet/data
       - erasures:/var/lib/hrmeet/erasures
@@ -24,6 +22,25 @@ services:
     stop_grace_period: 30s
     security_opt:
       - no-new-privileges:true
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      hrmeet:
+        condition: service_healthy
+    environment:
+      SITE_URL: ${SITE_URL:?Set SITE_URL in .env}
+      HRMEET_UPSTREAM: hrmeet:3000
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
 volumes:
+  caddy_data:
+  caddy_config:
   data:
   erasures:

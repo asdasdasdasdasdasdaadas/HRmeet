@@ -1,13 +1,13 @@
-jobs.example.org {
-    encode zstd gzip
-    @admin path /admin /admin/*
-    respond @admin 404
-    reverse_proxy 127.0.0.1:3000
+{$SITE_URL} {
+	encode zstd gzip
+	@admin path /admin /admin/*
+	respond @admin 404
+	reverse_proxy {$HRMEET_UPSTREAM:127.0.0.1:3000}
 }
 
 # Опционально — задайте ADMIN_URL и ADMIN_KEY и ограничьте доступ с вашей VPN.
 # ops.example.org {
 #     @outside not remote_ip 10.10.0.0/24
 #     respond @outside 403
-#     reverse_proxy 127.0.0.1:3000
+#     reverse_proxy {$HRMEET_UPSTREAM:127.0.0.1:3000}
 # }
