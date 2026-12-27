@@ -119,10 +119,12 @@ export function useObstructionGuard(headerRef) {
         const r = el.getBoundingClientRect();
         // Keep keyboard focus clear of the actual sticky header and phone menu.
         const header = headerRef.current?.getBoundingClientRect().bottom || 0;
-        const bars = [...document.querySelectorAll("header .bar nav,.hrTabs,.notice,.networkLost")];
+        const bars = [...document.querySelectorAll("header .bar nav,.hrTabs,.notice,.networkLost,.hrFoot")];
         let top = Math.max(0, header), bottom = window.innerHeight;
         for (const bar of bars) {
-          if (!shown(bar) || getComputedStyle(bar).position !== "fixed") continue;
+          if (!shown(bar) || bar.contains(el)) continue;
+          const position = getComputedStyle(bar).position;
+          if (position !== "fixed" && !(position === "sticky" && bar.matches(".hrFoot"))) continue;
           const b = bar.getBoundingClientRect();
           if (b.left >= r.right || b.right <= r.left) continue;
           if (b.top < innerHeight / 3) top = Math.max(top, b.bottom);
@@ -197,7 +199,7 @@ export function SearchEmpty({
         {!hasJobs
           ? "Подготовьте резюме заранее, чтобы откликнуться, когда появится подходящая работа."
           : filtered
-            ? "Можно убрать фильтры и сохранить запрос."
+            ? "Попробуйте убрать часть фильтров или изменить город."
             : term
               ? "Попробуйте более короткое название должности или выберите другой город."
               : "Выберите другой город, чтобы расширить поиск."}
@@ -213,8 +215,9 @@ export function SearchEmpty({
               <button className="lime" onClick={clear}>
                 Сбросить фильтры
               </button>
-            ) : term ? (
-              <button className="lime" onClick={clearText}>
+            ) : null}
+            {term ? (
+              <button className={filtered ? "soft" : "lime"} onClick={clearText}>
                 Очистить запрос
               </button>
             ) : null}

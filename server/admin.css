@@ -8,8 +8,7 @@
   --bad: #b43229;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-theme="dark"] {
     color-scheme: dark;
     --bg: #0e1011;
     --card: #191c1e;
@@ -17,7 +16,6 @@
     --ink: #f6f7f8;
     --sub: #b1b8bf;
     --bad: #ff958e;
-  }
 }
 * {
   box-sizing: border-box;
@@ -333,10 +331,8 @@ nav span {
 :root {
   --key-ring: #324bd5;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-theme="dark"] {
     --key-ring: #e2fb79;
-  }
 }
 :focus-visible {
   outline: 2px solid var(--key-ring);
@@ -375,10 +371,8 @@ body :is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus {
   outline-offset: -2px;
   box-shadow: none;
 }
-@media (prefers-color-scheme: dark) {
-  body :is(input, textarea, select):focus {
+:root[data-theme="dark"] body :is(input, textarea, select):focus {
     outline-color: #a4a6a8;
-  }
 }
 @media (forced-colors: active) {
   body :is(input, textarea, select):focus {
@@ -834,7 +828,7 @@ td {
 }
 #onlineNow.unavailable {--dot:var(--sub)}
 #onlineNow.unavailable i::after {animation:none}
-@media (prefers-color-scheme:dark) { #onlineNow {--dot:#45dc87} }
+:root[data-theme="dark"] #onlineNow {--dot:#45dc87}
 @media (prefers-reduced-motion:reduce) { #onlineNow i::after {display:none} }
 
 article a:hover { color:var(--sub); }
@@ -848,3 +842,77 @@ article a:hover { color:var(--sub); }
 .adForm .primary {width:100%}
 .adForm .primary:disabled {pointer-events:none}
 @media(max-width:960px){.adLayout{grid-template-columns:minmax(0,1fr)}.adPreview {position:static;width:min(100%,306px)}}
+header [popovertarget] {
+  display: grid;
+  place-items: center;
+  padding: 9px;
+}
+#adminSettings {
+  inset: 76px max(4%, (100vw - 1280px)/2) auto auto;
+  margin: 0;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 8px 32px #0002;
+}
+#adminTheme {
+  display: block;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  font: inherit;
+  background: var(--bg);
+  color: inherit;
+  border: 1px solid var(--line);
+  width: min(240px, 76vw);
+}
+#jobEditor {
+  width:min(660px,94vw);
+  max-height:90dvh;
+  padding:0;
+  overscroll-behavior:contain;
+}
+body:has(#jobEditor[open]) {overflow:hidden}
+#jobForm {padding:clamp(16px,4vw,28px);padding-bottom:0}
+#jobForm .row {justify-content:space-between}
+#jobForm h2 {margin:0;line-height:1.15;letter-spacing:-.04em}
+#jobForm h3 {margin:22px 0 0;font-size:18px;letter-spacing:-.03em}
+#jobFields,#jobForm fieldset,.jobPair {display:grid;gap:14px;min-width:0;margin:0;padding:0;border:0}
+.jobPair {grid-template-columns:repeat(2,minmax(0,1fr))}
+#jobForm label {display:grid;gap:7px;min-width:0;margin:0;font-size:14px;font-weight:600}
+#jobForm :is(input,textarea,select) {
+  width:100%;min-width:0;margin:0;padding:12px;
+  background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;
+  font:inherit;font-weight:400;font-size:16px;
+}
+#jobForm small {line-height:1.45}
+#jobForm .jobButtons {position:sticky;bottom:0;display:flex;gap:10px;padding:15px 0;background:var(--card);margin-top:16px;border-top:1px solid var(--line)}
+#jobSubmit {flex:1}
+#jobPreview {margin-top:20px;padding:20px;background:var(--bg);border-radius:18px}
+#jobPreview h2 {margin:10px 0}
+#jobPreview strong {font-size:20px}
+#jobPreview p {white-space:pre-wrap;line-height:1.5;color:var(--ink)}
+#jobForm :is(input,textarea,select) {scroll-margin-bottom:90px}
+@media(max-width:520px) {
+  #jobForm .jobPair {grid-template-columns:1fr}
+  #jobForm h2 {font-size:21px}
+  #jobForm button {padding:12px}
+  #jobEditor {width:96vw;max-height:95dvh}
+}
+
+.traffic { margin-top:16px; color:var(--sub); font-size:13px }
+.traffic h2,.traffic strong { color:var(--ink) }
+.traffic strong { font-size:21px }
+.traffic .chartHead + .chartHead { margin:18px 0 10px }
+.visitTabs { display:flex; flex-wrap:wrap; background:var(--line); border-radius:14px; padding:4px }
+.visitTabs button { background:transparent; font-size:13px; padding:8px 10px; border-radius:11px }
+.visitTabs [aria-pressed=true] { background:var(--card); box-shadow:0 1px 5px #0001 }
+.visitGraph { display:flex; height:116px; margin-bottom:7px }
+.visitGraph button { display:flex; align-items:end; flex:1 1 0; min-width:0; padding:0 1px; background:transparent; border-radius:5px }
+.visitGraph svg { background:#6f58df; border-radius:5px 5px 1px 1px }
+.visitGraph .zero svg { background:var(--sub) }
+.visitGraph .unknown svg,.visitGraph .selected { background:var(--line) }
+.traffic small { display:block; margin-top:15px; font-size:12px }
+@media(max-width:520px){ .visitTabs button { padding:8px 6px; font-size:12px } }

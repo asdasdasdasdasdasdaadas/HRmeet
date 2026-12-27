@@ -23,6 +23,7 @@ export function duration(days) {
 const percent = (rate) => (Number.isFinite(rate) ? rate + "%" : "Нет данных");
 
 export function ReplyBadge({ job, open }) {
+  if (job.applyTo) return <small>Отклик напрямую</small>;
   const { days, rate, company } = job;
   const actual = Number.isFinite(job.medianMinutes);
   const headline = actual

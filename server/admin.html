@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/admin/hr-icon.svg" />
+    <script src="/admin/theme-init.js"></script>
     <title>HRmeet · Администрирование</title>
     <link rel="stylesheet" href="/admin/admin.css" />
     <link rel="stylesheet" href="/admin/feed-ad.css" />
@@ -15,8 +16,21 @@
       <a href="/" title="К сервису"
         ><img width="44" height="44" src="/admin/hr-icon.svg" alt="HRmeet" /></a
       ><span>Администрирование</span><strong id="person"></strong
-      ><button hidden id="exit">Выйти</button>
+      ><button popovertarget="adminSettings" aria-label="Настройки" title="Настройки">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/>
+        </svg>
+      </button><button hidden id="exit">Выйти</button>
     </header>
+    <div id="adminSettings" popover>
+      <label>Тема сайта
+        <select id="adminTheme">
+          <option value="light">Светлая</option>
+          <option value="dark">Тёмная</option>
+          <option value="system">Как в системе</option>
+        </select>
+      </label>
+    </div>
     <main id="auth" hidden tabindex="-1" aria-labelledby="signin-title">
       <form id="signin">
         <svg aria-hidden="true"
@@ -81,6 +95,7 @@
               <button data-days="14">14 дней</button>
               <button data-days="30">30 дней</button>
             </div>
+            <button class="primary" id="createJob" hidden>+ Добавить вакансию</button>
             <button id="refresh">Обновить</button>
           </div>
         </div>
@@ -145,6 +160,58 @@
           <button type="button" id="cancel">Отмена</button
           ><button class="primary">Подтвердить</button>
         </div>
+      </form>
+    </dialog>
+    <dialog id="jobEditor" aria-labelledby="jobTitle">
+      <form id="jobForm">
+        <div class="row"><h2 id="jobTitle">Новая вакансия</h2><button type="button" id="jobCancel">Отмена</button></div>
+        <div id="jobFields">
+          <h3>Работодатель и отклики</h3>
+          <label>Куда направлять отклики
+            <select name="owner"><option value="">Напрямую работодателю</option></select>
+          </label>
+          <fieldset id="directFields">
+            <label>Название компании<input name="company" required maxlength="90" placeholder="Например, Маяк"></label>
+            <label>Почта или ссылка для отклика<input name="contact" required maxlength="2048" placeholder="jobs@company.ru или https://…"></label>
+            <small>Контакт будет виден всем. Используйте адрес, который работодатель разрешил опубликовать.</small>
+          </fieldset>
+          <h3>О вакансии</h3>
+          <label>Должность<input name="title" required maxlength="100" placeholder="Например, менеджер по продажам"></label>
+          <div class="jobPair">
+            <label>Город<input name="city" required maxlength="120" value="Москва"></label>
+            <label>Формат работы<select name="format"></select></label>
+            <label>Опыт<select name="exp"></select></label>
+            <label>Занятость<select name="part"><option value="">Полная</option><option value="yes">Частичная</option></select></label>
+            <label>Договор<select name="contract"></select></label>
+            <label>Тестовое задание<select name="test"></select></label>
+          </div>
+          <label>Адрес офиса<input name="address" maxlength="200" placeholder="Улица, дом"></label>
+          <label>Точка на карте<input name="point" maxlength="80" placeholder="55.7558, 37.6178"></label>
+          <small>Вставьте широту и долготу из карты. Для удалённой работы адрес и точка не публикуются.</small>
+          <label>График<input name="schedule" required maxlength="240" placeholder="Пн–пт, с 10 до 19"></label>
+          <h3>В месяц на руки, ₽</h3>
+          <div class="jobPair">
+            <label>Оклад<input type="number" name="min" required min="1" max="1000000000" placeholder="80000"></label>
+            <label>С премией до<input type="number" name="max" min="1" max="1000000000" placeholder="Если есть премия"></label>
+          </div>
+          <label>Задачи и условия<textarea name="task" rows="5" required maxlength="12000"></textarea></label>
+          <label>Требования<textarea name="skills" rows="3" required maxlength="4000"></textarea></label>
+          <fieldset id="internalFields" disabled hidden>
+            <h3>Подбор в HRmeet</h3>
+            <div class="jobPair">
+              <label>Срок ответа, дней<input type="number" name="days" required min="1" max="30" value="3"></label>
+              <label>Этапов<input type="number" name="stages" required min="1" max="12" value="2"></label>
+              <label>Мест<input type="number" name="places" required min="1" max="10000" value="1"></label>
+              <label>Испытание, месяцев<input type="number" name="trial" required min="0" max="6" value="0"></label>
+              <label>Оклад на испытании, ₽<input type="number" name="trialPay" min="1" max="1000000000"></label>
+            </div>
+            <label>Переработки<input name="overtime" required maxlength="240"></label>
+            <label>Причина найма<input name="reason" required maxlength="200"></label>
+          </fieldset>
+        </div>
+        <div id="jobPreview" tabindex="-1" hidden></div>
+        <p role="alert"></p>
+        <div class="jobButtons"><button id="jobBack" type="button" hidden>Исправить</button><button class="primary" id="jobSubmit">Предпросмотр</button></div>
       </form>
     </dialog>
   </body>

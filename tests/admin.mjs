@@ -85,6 +85,8 @@ INSERT INTO cases VALUES('z','t','Спор','Тест',10,NULL);`);
   assert.equal((await call("presence",{csrf},cookie)).status,403);
   assert.equal((await call("ads",{csrf},cookie)).status,403);
   assert.equal((await call("save-ad",{csrf},cookie)).status,403);
+  for (const action of ["job-form","save-job","job-status"])
+    assert.equal((await call(action,{csrf},cookie)).status,403);
   const list = async (tab) =>
     (
       await (
@@ -161,6 +163,11 @@ INSERT INTO cases VALUES('z','t','Спор','Тест',10,NULL);`);
   p.on("pageerror", console.error);
   await p.goto(origin + "/admin/");
   await p.waitForSelector("#signin");
+  assert.equal(await p.locator("html").getAttribute("data-theme"), "light");
+  await p.getByRole("button",{name:"Настройки"}).click();
+  await p.selectOption("#adminTheme", "dark");
+  assert.equal(await p.locator("html").getAttribute("data-theme"), "dark");
+  await p.keyboard.press("Escape");
   const admin = await create("owner", "admin");
   for (const [k, v] of Object.entries(admin))
     await p.fill("[name=" + k + "]", v);
@@ -181,6 +188,12 @@ INSERT INTO cases VALUES('z','t','Спор','Тест',10,NULL);`);
   assert((await pulse).ok());
   await p.click("#refresh");
   await p.waitForFunction(()=>document.querySelector("#onlineNow b").textContent==="2");
+  await p.waitForFunction(()=>document.querySelector(".traffic strong")?.textContent==="2 · 7 дней");
+  for(const [key,n] of Object.entries({day:24,week:7,month:30,year:12})){
+    await p.click(".visitTabs [data-period="+key+"]");
+    assert.equal(await p.locator(".visitGraph button").count(),n);
+    assert.match(await p.locator(".traffic strong").innerText(),/^2 ·/);
+  }
   await guest.close();
   await Promise.all(browserPages.map(page=>page.close()));
   for(const days of [14,30,7]){
@@ -221,6 +234,8 @@ INSERT INTO cases VALUES('z','t','Спор','Тест',10,NULL);`);
   await p.getByText("Сохранено · Баннер показывается").waitFor();
   assert.equal((await state()).catalog.feedAd.title,"Демо");
   await adForm.locator("[name=active]").uncheck();
+  await p.getByText("Есть несохранённые изменения").waitFor();
+  assert.equal(await adForm.locator("button").textContent(),"Сохранить");
   await adForm.locator("button").click();
   await p.getByText("Сохранено · Показ выключен").waitFor();
   assert.equal((await state()).catalog.feedAd,undefined);

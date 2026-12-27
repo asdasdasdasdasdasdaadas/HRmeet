@@ -6,7 +6,7 @@ const queues = {
   proofs: `SELECT p.owner id,c.name title,'Проверка компании' kind,p.inn||char(10)||p.ref detail FROM proofs p JOIN companies c ON c.owner=p.owner WHERE p.status='На проверке'`,
   cases: `SELECT c.id,c.kind,v.id job,json_extract(v.data,'$.title') title,c.opened at,c.detail||char(10)||coalesce(json_extract(a.data,'$.reason'),'')||' '||coalesce(json_extract(a.data,'$.explanation'),'')||coalesce(char(10)||'Оценка '||s.stars||'/5','') detail FROM cases c JOIN applications a ON a.id=c.thread JOIN vacancies v ON v.id=a.job LEFT JOIN votes s ON s.thread=c.thread WHERE c.resolution IS NULL`,
   reports: `SELECT r.rowid id,r.job,json_extract(v.data,'$.title') title,'Жалоба' kind,r.issue detail,json_extract(v.data,'$.revision') revision,json_extract(v.data,'$.blocked') blocked FROM reports r JOIN vacancies v ON v.id=r.job`,
-  jobs: `SELECT id,id job,json_extract(data,'$.revision') revision,json_extract(data,'$.title') title,json_extract(data,'$.company') kind,json_extract(data,'$.city') detail,json_extract(data,'$.blocked') blocked,closed FROM vacancies`,
+  jobs: `SELECT id,id job,EXISTS(SELECT 1 FROM admin_jobs WHERE job=vacancies.id) manual,json_extract(data,'$.revision') revision,json_extract(data,'$.title') title,json_extract(data,'$.company') kind,json_extract(data,'$.city') detail,json_extract(data,'$.blocked') blocked,closed FROM vacancies`,
   audit: `SELECT id,login title,action kind,target||' '||note detail,at FROM audit`,
 };
 const labels = {
@@ -19,8 +19,10 @@ const labels = {
   release: "Блокировка снята",
 };
 export function panel({
+  manual,
   feedAd,
   onlineCount,
+  traffic,
   db,
   get,
   run,
@@ -78,6 +80,10 @@ export function panel({
       return res.end();
     }
     const file = url.slice(7) || "admin.html";
+    if (file === "theme-init.js") {
+      res.setHeader("Content-Type", "text/javascript; charset=utf-8");
+      return res.end(await readFile("dist/theme-init.js"));
+    }
     if (file === "hr-icon.svg") {
       res.setHeader("Content-Type", "image/svg+xml");
       return res.end(await readFile("dist/hr-icon.svg"));
@@ -134,7 +140,7 @@ export function panel({
     let n = 0;
     for await (const x of req) {
       n += x.length;
-      check(n <= 8192, 413);
+      check(n <= (file==="save-job" ? 98304 : 8192), 413);
       chunks.push(x);
     }
     let b;
@@ -250,6 +256,17 @@ export function panel({
           get("SELECT count(*) n FROM (" + queues[t] + ")").n,
         ]),
       );
+    if (["job-form","save-job","job-status"].includes(file)) {
+      check(admin,403,"Нет прав");
+      if(file==="job-form")return send(manual.options(b));
+      const result=transaction(()=>{
+        const entry=file==="save-job"?manual.save(b):manual.status(b);
+        log(u.login,entry.action,"№"+(1001+entry.id),entry.title);
+        return entry;
+      });
+      changed();
+      return send(result);
+    }
     if (file === "ads" || file === "save-ad") {
       check(admin,403,"Нет прав");
       if(file==="save-ad"){
@@ -264,7 +281,7 @@ export function panel({
     if (file === "overview") {
       check(admin, 403, "Нет прав");
       check([7, 14, 30].includes(b.days));
-      return send({ online: onlineCount(), counts: counts(), ...overview(get, all, b.days) });
+      return send({ online: onlineCount(), traffic: traffic.report(), counts: counts(), ...overview(get, all, b.days) });
     }
     check(tabs.includes(tab), 403, "Нет прав");
     const sql = " FROM (" + queues[tab] + ")";

@@ -56,6 +56,7 @@ try {
     });
     try {
       await context.route("**/*", route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+      await context.addInitScript(mode => localStorage.setItem("hrmeet-theme",mode),theme);
       const page = await context.newPage();
       page.setDefaultTimeout(6000);
       const post = async (endpoint, data) => {
@@ -67,7 +68,9 @@ try {
       assert((await post("verify", { id: code.id, pin: code.code, name: "Проверка Интерфейса", organization: employer ? "Демо компания" : undefined })).ok);
       if (employer) {
         await page.goto(base + "#/employer");
-        await style(page, page.getByRole("searchbox", { name: "Поиск кандидатов" }), "label", theme);
+        await page.locator(".deskStart").waitFor();
+        await page.locator(".deskCheck button").click();
+        await style(page, page.locator(".proofPanel input[name=inn]"), null, theme);
         await page.getByRole("navigation", { name: "Кабинет работодателя" }).getByRole("button", { name: "Вакансии", exact: true }).click();
         await style(page, page.locator(".jobTools input"), "label", theme);
         await page.locator(".hrHeading").getByRole("button", { name: "Создать вакансию", exact: true }).click();

@@ -175,10 +175,38 @@
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
-.designEditor input[type="file"] {
-  max-width: 100%;
-  height: auto;
-  font-size: 13px;
+.designEditor input[type="file"][hidden] {
+  display: none;
+}
+.coverPicker,
+.restoreDesign {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.coverPicker button,
+.restoreDesign button {
+  min-height: 44px;
+  gap: 8px;
+}
+.restoreDesign {
+  justify-content: space-between;
+  background: var(--control);
+  padding: 5px 14px;
+  border-radius: 14px;
+}
+@media (max-width: 700px) {
+  .coverPicker button {
+    width: 100%;
+  }
+  .coverPicker {
+    justify-content: center;
+  }
+  .blockEdit button {
+    min-width: 40px;
+    min-height: 40px;
+  }
 }
 .deskStart,
 .deskCheck,
@@ -424,4 +452,24 @@
   body:has(.editorJump) .notice:not(.noticeInline) {
     bottom: calc(166px + env(safe-area-inset-bottom));
   }
+}
+.proofPanel[data-state="Подтверждена"] .proofTitle span {
+  color: var(--success, #11633e);
+  background: color-mix(in srgb, currentColor 10%, var(--paper));
+}
+.proofPanel[data-state="На проверке"] .proofTitle span {
+  background: var(--highlight);
+}
+.proofPanel .proofReason,
+.proofPanel [role="alert"] {
+  color: var(--danger, #ab2828);
+  background: color-mix(in srgb, currentColor 8%, var(--paper));
+}
+.proofPanel form [aria-invalid="true"] {
+  border-color: var(--danger, #ab2828);
+}
+.vacancyFields input[name="trialPay"]:disabled {
+  background: var(--control);
+  color: var(--quiet);
+  cursor: not-allowed;
 }

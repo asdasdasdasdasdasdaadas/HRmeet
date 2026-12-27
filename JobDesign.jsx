@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { FilePlus2, Undo2 } from "./Icons";
 import "./job-design.css";
 
 const palette = [
@@ -96,7 +97,22 @@ export function DesignEditor({
   setLoading,
 }) {
   const [error, err] = useState("");
-  const set = (patch) => change({ ...value, ...patch });
+  const [removed, remember] = useState(null);
+  const fileRef = React.useRef(null);
+  function removeBlock(index) {
+    remember({ index, block: value.blocks[index] });
+    set({ blocks: value.blocks.filter((_, k) => k !== index) });
+  }
+  function restoreBlock() {
+    const blocks = value.blocks.slice();
+    blocks.splice(removed.index, 0, removed.block);
+    set({ blocks });
+    remember(null);
+  }
+  const set = (patch) => {
+    if (patch.blocks?.length === 6) remember(null);
+    change({ ...value, ...patch });
+  };
   function update(i, patch) {
     set({
       blocks: value.blocks.map((b, k) => (i === k ? { ...b, ...patch } : b)),
@@ -161,9 +177,19 @@ export function DesignEditor({
                 onChange={(e) => set({ color: e.target.value })}
               />
             </div>
-            <label>
-              Фото или баннер · до 8 МБ
+            <div className="coverPicker">
+              <button
+                type="button"
+                className="soft"
+                onClick={() => fileRef.current.click()}
+              >
+                <FilePlus2 size={20} />
+                {value.image ? "Заменить обложку" : "Добавить обложку"}
+              </button>
+              <small>JPG, PNG или WebP до 8 МБ</small>
               <input
+                hidden
+                ref={fileRef}
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 onChange={async (e) => {
@@ -181,8 +207,8 @@ export function DesignEditor({
                   }
                 }}
               />
-            </label>
-            {loading && <small>Подготавливаем фото…</small>}
+            </div>
+            {loading && <small role="status">Подготавливаем фото…</small>}
             {error && <small role="alert">{error}</small>}
             {value.image && (
               <div className="designModes">
@@ -203,7 +229,13 @@ export function DesignEditor({
               </div>
             )}
             {value.image && (
-              <button type="button" onClick={() => set({ image: "" })}>
+              <button
+                type="button"
+                onClick={() => {
+                  err("");
+                  set({ image: "", wide: false });
+                }}
+              >
                 Убрать фото
               </button>
             )}
@@ -227,12 +259,7 @@ export function DesignEditor({
                   >
                     ↓
                   </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      set({ blocks: value.blocks.filter((_, k) => k !== i) })
-                    }
-                  >
+                  <button type="button" onClick={() => removeBlock(i)}>
                     Удалить
                   </button>
                 </div>
@@ -265,6 +292,15 @@ export function DesignEditor({
                 />
               </div>
             ))}
+            {removed && value.blocks.length < 6 && (
+              <div className="restoreDesign" role="status">
+                <span>Блок {removed.index + 1} удалён</span>
+                <button type="button" onClick={restoreBlock}>
+                  <Undo2 size={17} />
+                  Вернуть
+                </button>
+              </div>
+            )}
             {value.blocks.length < 6 && (
               <button
                 className="soft"

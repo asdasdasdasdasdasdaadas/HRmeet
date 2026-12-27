@@ -38,6 +38,7 @@ const login = "demo",
 db.prepare(
   "INSERT INTO staff(login,role,salt,pw,secret) VALUES(?,?,?,?,?)",
 ).run(...(await enroll(login, "admin", password, key, secret)));
+if (process.env.HR_EMPTY_DEMO !== "1") {
 const names = [
   "Пиксельный сад",
   "Тёплая линия",
@@ -107,6 +108,7 @@ for (let i = 0; i < 60; i++) {
   }
 }
 db.exec("COMMIT");
+}
 db.close();
 // Create a normal session only for the throwaway staff fixture above.
 const entry = createServer(async (req, res) => {

@@ -30,14 +30,15 @@
     "@fontsource-variable/onest": "^5.3.2",
     "@phosphor-icons/react": "^2.1.10",
     "jspdf": "^4.2.1",
+    "leaflet": "^1.9.4",
     "nodemailer": "^10.6.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "axe-core": "^4.11.1",
-    "prettier": "^3.10.2",
     "playwright-core": "^1.66.0",
+    "prettier": "^3.10.2",
     "vite": "^8.4.2"
   },
   "engines": {

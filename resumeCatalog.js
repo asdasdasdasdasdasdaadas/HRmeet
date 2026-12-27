@@ -291,3 +291,9 @@ export function createCatalog(jobs) {
         ),
   };
 }
+
+// Public examples come only from the editorial list, never from user profiles.
+export const resumeExamples = groups.map(([titles, , skills]) => ({
+  title: titleLabel(titles.split("|")[0]),
+  skills: skills.split(", ").slice(0, 7),
+}));

@@ -11,5 +11,5 @@ export function card(j) {
  <div class="jobTerms">${esc(j.contract)}<br>${esc(taskTerms(j))}</div>
  <details><summary>Подробнее</summary>
  <p>${esc(task)}</p><strong>Навыки</strong><p>${esc(skills)}</p>
- <a href="/#/vacancy/${1001 + j.id}">К вакансии в HRmeet ↗</a></details></article>`;
+ <a href="/vacancy/${1001 + j.id}/">К вакансии в HRmeet ↗</a></details></article>`;
 }

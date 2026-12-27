@@ -1,0 +1,168 @@
+.viewTools,
+.viewTools > div,
+.mapTools,
+.blockedRow,
+.commute {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.viewTools,
+.mapTools,
+.blockedRow {
+  justify-content: space-between;
+}
+.viewTools {
+  margin: 0 0 18px;
+}
+.viewTools > div {
+  background: var(--control);
+  padding: 4px;
+  border-radius: 24px;
+  gap: 2px;
+}
+.viewTools button,
+.blockCompany,
+.mapTools button {
+  padding: 9px 14px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 6px;
+}
+.viewTools button:hover,
+.blockCompany:hover,
+.mapTools button:hover {
+  background: var(--control);
+}
+.viewTools button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--canvas);
+}
+.blockedRow {
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.commute {
+  margin: 12px 0;
+  font-size: 14px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.commute strong {
+  color: var(--ink);
+}
+.workMap {
+  min-width: 0;
+  isolation: isolate;
+}
+.workMap p,
+.workMap small {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.mapSurface {
+  z-index: 0;
+  height: clamp(320px, 53vh, 580px);
+  border-radius: 20px;
+  background: var(--control);
+  border: 1px solid var(--border);
+  margin: 14px 0;
+}
+.mapSurface .leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+}
+.mapSurface .workPin,
+.mapSurface .workOrigin {
+  display: grid;
+  place-items: center;
+  font:
+    700 16px Onest,
+    sans-serif;
+  background: #d5fa43;
+  color: #131515;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 2px 10px #0004;
+}
+.mapSurface .workPin.approx {
+  background: #484b50;
+  color: white;
+}
+.mapSurface .workPin.chosen,
+.mapSurface .workOrigin {
+  background: #6453ea;
+  color: white;
+}
+.mapSurface .leaflet-control-attribution,
+.mapSurface .leaflet-control-attribution a {
+  color: #242829;
+  background: white;
+  font-size: 11px;
+}
+.mapSurface .leaflet-control-zoom a {
+  color: #141615;
+}
+.mapTools {
+  margin: 15px 0;
+}
+body button.mapJob {
+  display: grid;
+  width: 100%;
+  justify-content: stretch;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  margin: 10px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.mapJob strong {
+  font-size: 18px;
+}
+.mapJob > span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.mapJob .commute {
+  margin: 0;
+}
+body button.mapJob:hover {
+  background: var(--control);
+  color: var(--ink);
+}
+.officeLocation {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.officeLocation:not([hidden]) {
+  display: grid;
+  gap: 14px;
+}
+.officeLocation .soft {
+  justify-self: start;
+}
+.officeLocation .mapSurface {
+  height: 300px;
+}
+@media (max-width: 520px) {
+  .viewTools button {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .viewTools {
+    gap: 4px;
+  }
+  .mapSurface {
+    height: 355px;
+  }
+}

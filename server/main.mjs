@@ -1,6 +1,10 @@
+import { seo } from "./seo.mjs";
+import {workplace} from "../workplace.js";
+import {adminJobs} from "./admin-jobs.mjs";
 import { saveBranding } from "./branding.mjs";
 import { createRecovery } from "./recovery.mjs";
 import { feedAdStore } from "./feed-ad.mjs";
+import { createTraffic } from "./traffic.mjs";
 import { createPresence } from "./presence.mjs";
 import { passwordAuth } from "./password.mjs";
 import { duplicatesOpenVacancy } from "../vacancyIdentity.js";
@@ -299,7 +303,7 @@ function state(u) {
     return rules.decorate(
       {
         ...parse(j.data),
-        owner: j.owner,
+        owner: j.owner ?? "external-"+hash(parse(j.data).company).slice(0,20),
         id: j.id,
       },
       u?.id,
@@ -422,6 +426,7 @@ function publish(u, b) {
     company: str(x.company, 90),
     title: str(x.title, 180),
     city: str(x.city, 120),
+    ...workplace(x,check,str),
     format: allowed(x.format, formats),
     exp: allowed(x.exp, experiences),
     min: num(Math.round(x.min * 1000)) / 1000,
@@ -488,6 +493,7 @@ function application(u, b) {
       d = parse(u.data),
       src = d.cvs.find((x) => x.key === b.cv);
     check(src, 400, "Сначала сохраните резюме");
+    conflict(!j.applyTo,"Отклик доступен напрямую у работодателя");
     const q = rules.stats(v.id, j);
     conflict(!q.pause, q.pause);
     conflict(
@@ -801,6 +807,7 @@ function readiness(res) {
 }
 const recover = createRecovery({env,sandbox,db,check,str,hash,token,limit,transaction,get,run});
 const presence = createPresence();
+const traffic = createTraffic(db);
 setInterval(presence.count, 60000).unref();
 async function api(req, res, path) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -840,7 +847,8 @@ async function api(req, res, path) {
     if (path === "presence") {
       const current = cookie(req, "hm_present");
       const id = /^[a-f0-9]{64}$/.test(current) ? current : token();
-      setCookie(res, "hm_present", id, 90);
+      if (id !== current) traffic.visit();
+      setCookie(res, "hm_present", id, 1800);
       presence.touch(id);
       return {};
     }
@@ -946,8 +954,10 @@ const mime = {
 };
 db.function("ru_lower", (x) => String(x).toLowerCase());
 const adminPanel = panel({
+  manual: adminJobs({db,get,all,run,check,str,num,allowed,publish,rules}),
   feedAd,
   onlineCount: presence.count,
+  traffic,
   db,
   get,
   run,
@@ -974,6 +984,8 @@ if (
     adminHost.hostname === new URL(env.SITE_URL).hostname)
 )
   throw Error("Use separate HTTPS ADMIN_URL and SITE_URL hosts");
+const publicOrigin = env.SITE_URL ? new URL(env.SITE_URL).origin : "http://localhost:" + (env.PORT || 3000);
+const publicPage = seo({origin:publicOrigin,all,hash,rules,sandbox});
 const http = createServer(async (req, res) => {
   const requestId = randomUUID();
   res.setHeader("X-Request-Id", requestId);
@@ -999,6 +1011,15 @@ const http = createServer(async (req, res) => {
       check(false, 404, "Страница не найдена");
     if (isAdmin && !sandbox && !env.ADMIN_KEY) check(false,404,"Страница не найдена");
     if (isAdmin) return await adminPanel(req, res, url);
+    if (/^\/(?:robots\.txt$|sitemap\.xml$|(?:jobs|companies|company|vacancy|resume)(?:\/|$))/.test(url)) {
+      check(["GET","HEAD"].includes(req.method),404);
+      const body = publicPage(url);
+      check(body,404,"Страница не найдена");
+      const type = url.endsWith(".xml") ? "application/xml" : url.endsWith(".txt") ? "text/plain" : "text/html";
+      res.setHeader("Content-Type",type+"; charset=utf-8");
+      res.setHeader("Cache-Control","no-cache");
+      return res.end(body);
+    }
     const cover = /^\/vacancy-cover\/(\d+)\/(\d+)$/.exec(url);
     if (cover) {
       const row = get("SELECT image FROM job_covers JOIN vacancies ON job=id WHERE job=? AND json_extract(data,'$.revision')=? AND coalesce(json_extract(data,'$.blocked'),0)=0",+cover[1],+cover[2]);
@@ -1015,6 +1036,7 @@ const http = createServer(async (req, res) => {
       return res.end();
     }
     if (url === "/reset/") {
+      res.setHeader("X-Robots-Tag", "noindex");
       res.setHeader("Referrer-Policy", "no-referrer");
       url = "/index.html";
     }
@@ -1054,6 +1076,12 @@ const http = createServer(async (req, res) => {
             cities.map((c) => "<option>" + esc(c) + "</option>").join("") +
             "</select>",
         );
+    }
+    if (["/index.html","/rabota/index.html","/rabotodatelyam/index.html"].includes(url)) {
+      const canonical = publicOrigin + url.slice(0,-10);
+      file = file.replace(/<link rel="canonical"[^>]*>|<meta property="og:url"[^>]*>/g,"")
+        .replace("</head>",()=>`<link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}"></head>`);
+      if (url === "/rabota/index.html") file = file.replace("</footer>",'<a href="/jobs/">Подборки вакансий</a> · <a href="/companies/">Компании</a> · <a href="/resume/">Создать резюме</a></footer>');
     }
     res.setHeader("Content-Type", mime[extname(url)]);
     res.setHeader(

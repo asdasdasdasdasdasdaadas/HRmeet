@@ -187,7 +187,7 @@ try {
   await check("F01","Вход: заголовок, ошибка номера связана с полем, подтверждение и возврат",async()=>{
     const login=await openPage(narrow,"light");
     await goto(login,base,"#/login");
-    await login.getByRole("heading",{level:1,name:"Вход и регистрация"}).waitFor();
+    await login.getByRole("heading",{level:1,name:"Вход в HRmeet"}).waitFor();
     await login.getByRole("button", { name: "Войти по телефону", exact: true }).click();
     const tel=login.getByRole("textbox",{name:"Номер телефона"});
     await tel.fill("12");

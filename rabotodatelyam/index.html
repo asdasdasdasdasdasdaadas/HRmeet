@@ -39,13 +39,7 @@
         "inLanguage": "ru-RU"
       }
     </script>
-    <script>
-      try {
-        const mode = localStorage.getItem("hrmeet-theme");
-        if (["light", "dark"].includes(mode))
-          document.documentElement.dataset.theme = mode;
-      } catch {}
-    </script>
+    <script src="/theme-init.js"></script>
     <link rel="stylesheet" href="../rabota/landing.css" />
     <link rel="stylesheet" href="./employer.css" />
     <script type="module" src="./employer.js"></script>

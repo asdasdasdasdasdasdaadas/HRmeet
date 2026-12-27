@@ -62,6 +62,7 @@ async function advance(ms, ...pages) {
 async function stop() {
   if (!server || server.exitCode !== null || server.signalCode !== null) return;
   const exited = once(server, "exit");
+  if (server.connected) server.disconnect();
   server.kill();
   await exited;
 }

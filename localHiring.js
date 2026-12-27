@@ -6,15 +6,17 @@ const base = online ? 0 : jobs.length;
 const read = (key, fallback) => readJSON(localStorage, key, fallback);
 const listings = "hrmeet-listings";
 export function hydrate(firms) {
+  if (online) jobs.length = 0;
   (online ? remote.listings : read(listings, [])).forEach(({ assignment: retiredAssignment, ...job }, i) => {
-    jobs[base + i] = {
+    const id = online ? job.id : base + i;
+    jobs[id] = {
       ...job,
       test: selectionTerms(job.test),
-      id: base + i,
+      id,
       age: Math.max(0, Math.floor((Date.now() - job.published) / 60000)),
     };
     if (job.owner !== "demo")
-      firms[job.company] = ["local-" + job.owner, job.field, job.about];
+      firms[job.company] = ["local-" + job.owner, job.field || "Работодатель", job.about || "Описание компании пока не добавлено."];
   });
 }
 export function publishJob(firms, owner, company, p, info) {
@@ -41,6 +43,7 @@ export function publishJob(firms, owner, company, p, info) {
     },
     title: p.title,
     city: p.location,
+    address: p.address, point: p.point,
     format: p.format,
     exp: p.exp,
     min: p.min / 1000,

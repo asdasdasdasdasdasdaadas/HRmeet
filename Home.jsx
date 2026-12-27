@@ -1,9 +1,10 @@
+import { normalizeQuery } from "./jobSearch";
 import { RequestLink } from "./Recovery";
 import { Acceptance, LegalLinks } from "./Legal.jsx";
 import { isFast } from "./replySpeed";
 import { online, remote, api, bootstrap, flush } from "./remote";
 import "./notifications.css";
-import Theme from "./Theme";
+import { GearIcon } from "@phosphor-icons/react";
 import { RowsIcon as Rows, CardsIcon as Cards } from "@phosphor-icons/react";
 import { Strip } from "./Strip";
 import { Select } from "./Feedback";
@@ -75,22 +76,23 @@ export function Dashboard({
     document.addEventListener("keydown", quick);
     return () => document.removeEventListener("keydown", quick);
   }, []);
-  const q = text.trim().toLowerCase().replaceAll("ё", "е");
-  const suggestions = [
-    ...new Set(opportunities.flatMap((x) => [x.title, x.company])),
-  ];
-  const history = recent.filter((t) =>
-    t.toLowerCase().replaceAll("ё", "е").includes(q),
-  );
-  const list = [
-    ...history,
-    ...suggestions.filter(
-      (t) =>
-        !history.includes(t) &&
-        t.toLowerCase().replaceAll("ё", "е").includes(q),
-    ),
-  ].slice(0, 6);
+  const q = normalizeQuery(text);
+  const history = recent.filter((t) => normalizeQuery(t).includes(q));
+  const seen = new Set();
+  const list = [];
+  for (const item of [...history, ...opportunities.flatMap((x) => [x.title, x.company])]) {
+    const key = normalizeQuery(item);
+    if (!key || seen.has(key) || !key.includes(q)) continue;
+    list.push(item);
+    seen.add(key);
+    if (list.length === 6) break;
+  }
   const open = expanded && list.length > 0;
+  React.useLayoutEffect(() => {
+    if (open && active >= 0) {
+      document.getElementById("sug-" + active)?.scrollIntoView({ block: "nearest" });
+    }
+  }, [open, active]);
   return (
     <>
       <div className="heroWrap">
@@ -139,6 +141,7 @@ export function Dashboard({
                   highlight(-1);
                 }}
                 onKeyDown={(e) => {
+                  if (e.nativeEvent.isComposing) return;
                   if (e.key === "Escape" && open) {
                     e.preventDefault();
                     toggle(false);
@@ -257,6 +260,7 @@ function notificationTime(at) {
 }
 
 export function Menus({
+  searchNews=[], readSearchNews, openJob,
   Logo,
   viewCv,
   create,
@@ -297,7 +301,7 @@ export function Menus({
       return { id: a.id, job: jobs[a.id], at, label, key, unread };
     })
     .sort((a, b) => b.at - a.at);
-  const unreadCount = events.filter((e) => e.unread).length;
+  const unreadCount = events.filter((e) => e.unread).length + searchNews.length;
   function markRead(id) {
     const readEvents = Object.fromEntries(
       events
@@ -305,6 +309,7 @@ export function Menus({
         .map((e) => [e.id, e.key]),
     );
     update({
+      ...(id==null && searchNews.length?{searches:readSearchNews()}:{}),
       readEvents,
       read: Object.keys(readEvents).length === events.length,
     });
@@ -435,7 +440,6 @@ export function Menus({
                   <X />
                 </button>
               </div>
-              <Theme />
               {db.cvs.length > 0 && (
                 <div className="cvShort">
                   {db.cvs.slice(0, 3).map((c) => (
@@ -459,6 +463,8 @@ export function Menus({
                 [FileText, "Мои резюме", 3],
                 [Heart, "Избранное", 2],
                 [EyeOff, "Скрытые вакансии", "Скрытые вакансии"],
+                [EyeOff, "Чёрный список", "Чёрный список"],
+                [GearIcon, "Настройки", "Настройки"],
                 [CircleHelp, "Помощь", 10],
               ].map(([Icon, label, action]) => (
                 <button
@@ -502,13 +508,15 @@ export function Menus({
                 </button>
               </div>
               <div className="noteList">
-                {!events.length && (
+                {!events.length && !searchNews.length && (
                   <div className="noteEmpty">
                     <Bell size={29} />
                     <strong>Пока тихо</strong>
                     Здесь появятся просмотры резюме и ответы работодателей.
                   </div>
                 )}
+                {searchNews.map(job=><button className="noteItem" key={"news"+job.id} onClick={()=>{update({searches:readSearchNews(job.id)});toggle("");openJob(job.id)}}>
+                <Logo company={job.company}/><div className="noteCopy"><strong>Новое по подписке</strong><div className="noteRole">{job.title}</div><small>{job.company} · {job.city}</small></div></button>)}
                 {events.map(({ id, job, at, label, unread }) => {
                   const invitation = ["Приглашение", "Собеседование"].includes(
                     label,

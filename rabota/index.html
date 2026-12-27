@@ -35,13 +35,7 @@
         "isPartOf": { "@type": "WebSite", "name": "HRmeet", "url": "/" }
       }
     </script>
-    <script>
-      try {
-        const t = localStorage.getItem("hrmeet-theme");
-        if (t === "light" || t === "dark")
-          document.documentElement.dataset.theme = t;
-      } catch {}
-    </script>
+    <script src="/theme-init.js"></script>
     <link rel="stylesheet" href="./landing.css" />
     <script type="module" src="./landing.js"></script>
     <noscript

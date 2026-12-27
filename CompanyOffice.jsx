@@ -1,3 +1,5 @@
+import { MapPanel } from "./Commute";
+import {coordinates} from "./workplace";
 import {JobDesign, DesignEditor} from "./JobDesign";
 import {remote} from "./remote";
 import { PrivacyLink } from "./Privacy";
@@ -41,7 +43,7 @@ import {
   FileText,
   X,
 } from "./Icons";
-import Theme from "./Theme";
+import { GearIcon } from "@phosphor-icons/react";
 import {
   ChartNoAxesColumn,
   LogOut,
@@ -75,6 +77,7 @@ const draftOf = (t) => ({
 export default function CompanyOffice({
   demo,
   switchRole,
+  openSettings,
   logout,
   db,
   update,
@@ -595,7 +598,9 @@ export default function CompanyOffice({
           ))}
         </div>
         <div className="railBottom">
-          <Theme />
+          <button onClick={openSettings}>
+            <GearIcon size={21} /> Настройки
+          </button>
           <button onClick={() => leave(switchRole)}>
             <UserSwitchIcon size={21} />
             Сменить роль
@@ -1305,6 +1310,10 @@ function Editor({
   const [error, warn] = useState(""),
     [preview, display] = useState(null),
     [working, setWorking] = useState("");
+  const [place,setPlace]=useState(draft.point||"");
+  const [mapCity,setMapCity]=useState(draft.location||"Москва");
+  const [mapOpen,toggleMap]=useState(false);
+  const [jobFormat,setJobFormat]=useState(draft.format||formats[0]);
   const [branding,setBranding]=useState(draft.branding||null);
   const designCache = React.useRef(draft.branding);
   const formRef=React.useRef(null);
@@ -1353,6 +1362,7 @@ function Editor({
         [field.getAttribute("aria-describedby"), salary ? errorId + "-salary" : errorId].filter(Boolean).join(" "));
       field.focus();
     };
+    if(p.point&&!coordinates(p.point))return invalid("point","Укажите широту и долготу или выберите точку на карте.");
     if (!p.title) return invalid("title", "Укажите должность.");
     if (mode !== "draft") {
       if (+p.min > +p.max && p.min && p.max)
@@ -1459,7 +1469,7 @@ function Editor({
               <label>
                 Город
                 <input
-                  name="location"
+                  name="location" onChange={e=>setMapCity(e.target.value)}
                   defaultValue={draft.location}
                   placeholder="Москва"
                   required
@@ -1472,7 +1482,7 @@ function Editor({
                 ].map(([l, k, list]) => (
                   <label key={k}>
                     {l}
-                    <select name={k} defaultValue={draft[k]}>
+                    <select name={k} onChange={k==="format"?e=>setJobFormat(e.target.value):undefined} defaultValue={draft[k]}>
                       {list.map((v) => (
                         <option key={v}>{v}</option>
                       ))}
@@ -1488,6 +1498,12 @@ function Editor({
                 />
                 Подработка
               </label>
+              <fieldset className="officeLocation" hidden={jobFormat==="Удалённо"} disabled={jobFormat==="Удалённо"}>
+                <label>Адрес работы<input name="address" maxLength={200} defaultValue={draft.address} placeholder="Улица, дом"/></label>
+                <label>Координаты<input name="point" maxLength={80} value={place} onChange={e=>setPlace(e.target.value)} placeholder="Широта, долгота"/></label>
+                <button type="button" className="soft" onClick={()=>toggleMap(!mapOpen)}>{mapOpen?"Свернуть карту":"Указать на карте"}</button>
+                {mapOpen&&jobFormat!=="Удалённо"&&<React.Suspense fallback="Загружаем карту…"><MapPanel pick region={mapCity} origin={coordinates(place)} onOrigin={pair=>{setPlace(pair.map(n=>n.toFixed(6)).join(", "));dirty.current=true;display(null);warn("");resetFieldError()}}/></React.Suspense>}
+              </fieldset>
               <h2>Оформление вакансии</h2>
               <DesignEditor value={branding} company={scope} title={jobTitle} loading={uploading} setLoading={setUploading}
                 change={next=>{

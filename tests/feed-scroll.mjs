@@ -14,6 +14,15 @@ try {
     });
     p.setDefaultTimeout(4500);
     p.on("pageerror", (e) => console.log(e.message));
+    // Exercise the slot even if no campaign is enabled in this local database.
+    await p.route("**/api/state", async route => {
+      const response = await route.fetch();
+      if (response.status() !== 200) return route.fulfill({ response });
+      const state = await response.json();
+      state.catalog.feedAd = {active:true, title:"Тест", advertiser:"HRmeet",
+        description:"Подбор вакансий", link:"/#/vacancies", button:"Найти", theme:"lime"};
+      return route.fulfill({ response, json:state });
+    });
     await p.goto("http://127.0.0.1:3000/");
     const cards = p.locator(".jobShelf article");
     const ad = p.locator(".homeGrid .feedAd");

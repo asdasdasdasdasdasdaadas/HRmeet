@@ -74,10 +74,13 @@ async function run(dark,employer,mobile,forced=false) {
     assert((await post("verify",{id:challenge.id,pin:challenge.code,name:"Пример Тестов"})).ok);
     await p.goto(base+"#/login"+(employer?"/employer":""));
     await p.getByRole("button",{name:"Вернуться в кабинет",exact:true}).waitFor();
-    assert.equal(await p.getByRole("button",{name:employer?"Работодатель":"Ищу работу",exact:true}).getAttribute("aria-pressed"),"true");
+    if (employer) {
+      await p.getByRole("heading", {name:"Кабинет работодателя", level:1}).waitFor();
+      assert.equal(await p.locator(".accessModes [aria-pressed=true]").textContent(),"Вход");
+    } else assert.equal(await p.getByRole("button",{name:"Ищу работу",exact:true}).getAttribute("aria-pressed"),"true");
     await p.getByRole("button", { name: "Войти по телефону", exact: true }).click();
     const phone=p.getByRole("textbox",{name:"Номер телефона",exact:true});
-    const roleButton=p.getByRole("button",{name:"Работодатель",exact:true});
+    const roleButton=employer ? p.locator(".authBrand a") : p.getByRole("button",{name:"Работодатель",exact:true});
     await roleButton.focus();
     const resting=(await phone.evaluate(style)).outer.color;
     await p.keyboard.press("Tab");

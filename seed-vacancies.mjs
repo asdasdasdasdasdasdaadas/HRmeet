@@ -1,3 +1,4 @@
+import {demoOffice} from "./demo-offices.mjs";
 // Local sandbox only. Repeated runs skip positions already present.
 import { randomBytes } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -489,6 +490,7 @@ for (const [i, [name, field, rows]] of groups.entries()) {
     await api("jobs", {
       job: {
         company: name,
+        ...demoOffice(i,k,city,formats[fmt]),
         position,
         title,
         city,

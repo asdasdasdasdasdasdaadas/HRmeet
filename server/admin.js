@@ -1,4 +1,11 @@
 const $ = (q) => document.querySelector(q);
+const theme = $("#adminTheme");
+function syncTheme() {
+  theme.value = document.documentElement.dataset.preference || "light";
+}
+theme.onchange = () => window.applyTheme(theme.value);
+window.addEventListener("themechange", syncTheme);
+syncTheme();
 function el(tag, text) {
   const x = document.createElement(tag);
   x.textContent = text;
@@ -44,6 +51,8 @@ function reset(message = "", focus = false) {
   offset = 0;
   query = "";
   $("dialog").close();
+  $("#jobEditor").close();
+  $("#jobForm").reset();
   $("#decision").reset();
   $("#proofReply").hidden = true;
   $("#filter").reset();
@@ -198,12 +207,26 @@ function show(r) {
     el("p", r.detail),
   );
   const bar = el("div", "");
-  if (r.job) {
-    const a = el("a", "Вакансия №" + r.job + " ↗");
-    a.href = site + "/#/vacancy/" + r.job;
+  if (r.job != null && !r.blocked) {
+    const a = el("a", "Вакансия №" + (1001+r.job) + " ↗");
+    a.href = site + "/#/vacancy/" + (1001+r.job);
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     bar.append(a);
+  }
+  if (tab==="jobs" && isAdmin && r.manual && !r.blocked) {
+    const edit=el("button","Редактировать");
+    edit.onclick=()=>openJob(r);
+    const status=el("button",r.closed?"Возобновить набор":"Закрыть набор");
+    status.onclick=async()=>{
+      status.disabled=true;
+      try {
+        const result=await request("job-status",{id:r.id,revision:r.revision,closed:!r.closed});
+        if(tab==="jobs")await load(result.action);
+      } catch(error){$("#info").textContent=error.message}
+      finally {status.disabled=false}
+    };
+    bar.append(edit,status);
   }
   for (const a of r.actions) {
     const b = el("button", actions[a]);
@@ -240,6 +263,7 @@ async function load(message = "", focus = false) {
   $("#onlineNow").hidden = !dashboard;
   if (dashboard) showPresence(null);
   $("#period").hidden = !dashboard;
+  $("#createJob").hidden = !isAdmin || tab !== "jobs";
   $("#filter").hidden = dashboard || tab === "ads";
   for (const b of $("#period").children)
     b.ariaPressed = String(+b.dataset.days === days);
@@ -344,7 +368,7 @@ window.addEventListener("pageshow", (e) => {
 });
 init();
 
-function renderOverview({ series, top, totals, counts, now }) {
+function renderOverview({ traffic, series, top, totals, counts, now }) {
   const current = series.slice(days),
     previous = series.slice(0, days);
   const number = (n) => n.toLocaleString("ru-RU");
@@ -497,7 +521,7 @@ function renderOverview({ series, top, totals, counts, now }) {
   if (!top.length) ranking.append(el("p", "За этот период откликов пока нет."));
   for (const r of top) {
     const row = el("a", "");
-    row.href = site + "/#/vacancy/" + r.id;
+    row.href = site + "/#/vacancy/" + (1001+r.id);
     row.target = "_blank";
     row.rel = "noopener noreferrer";
     const item = el("span", r.title);
@@ -526,7 +550,7 @@ function renderOverview({ series, top, totals, counts, now }) {
   main.append(chart, ranking);
   side.append(queue, speed, summary);
   layout.append(main, side);
-  $("#list").replaceChildren(metrics, comparison, layout);
+  $("#list").replaceChildren(trafficCard(traffic), metrics, comparison, layout);
 }
 
 function showPresence(n) {
@@ -587,12 +611,23 @@ function renderAd(ad) {
       (data.button || "Подробнее") + " ↗";
   }
   draw();
-  form.oninput = draw;
+  let edits = 0;
+  form.oninput = () => {
+    edits++;
+    form.querySelector("[role=alert]").textContent = "";
+    if (!form.querySelector("button").disabled) {
+      form.querySelector("button").textContent = "Сохранить";
+    }
+    $("#info").textContent = "Есть несохранённые изменения";
+    draw();
+  };
   form.onsubmit = async (e) => {
     e.preventDefault();
+    const submitted = edits;
     const submit = form.querySelector("button");
     const error = form.querySelector("[role=alert]");
     submit.disabled = true;
+    submit.textContent = "Сохраняем…";
     error.textContent = "";
     try {
       const result = await request("save-ad", {
@@ -602,17 +637,275 @@ function renderAd(ad) {
       });
       if (!form.isConnected) return;
       ad = result.ad;
-      $("#info").textContent = "Сохранено · " + status();
+      if (edits === submitted) $("#info").textContent = "Сохранено · " + status();
       $("nav [data-tab=audit] span").textContent = result.counts.audit;
-      submit.textContent = "Сохранено";
-      form.oninput = () => {
-        submit.textContent = "Сохранить";
-        draw();
-      };
+      submit.textContent = edits === submitted ? "Сохранено" : "Сохранить";
     } catch (e) {
       error.textContent = e.message;
+      submit.textContent = "Сохранить";
     } finally {
       submit.disabled = false;
     }
   };
+}
+
+const editor = $("#jobEditor"),
+  jobForm = $("#jobForm");
+const field = (name) => jobForm.elements.namedItem(name);
+const jobError = $("#jobForm [role=alert]");
+let editing,
+  savingJob = false;
+function jobMode() {
+  const internal = !!field("owner").value;
+  $("#directFields").disabled = $("#directFields").hidden = internal;
+  $("#internalFields").disabled = $("#internalFields").hidden = !internal;
+  field("trialPay").required = internal && +field("trial").value > 0;
+  field("trialPay").disabled = !field("trialPay").required;
+}
+function jobStep(preview) {
+  $("#jobFields").hidden = preview;
+  $("#jobPreview").hidden = $("#jobBack").hidden = !preview;
+  $("#jobSubmit").textContent = preview
+    ? editing
+      ? "Сохранить изменения"
+      : "Опубликовать"
+    : "Предпросмотр";
+  editor.scrollTop = 0;
+  jobError.textContent = "";
+}
+async function openJob(row) {
+  const version = seq;
+  try {
+    const options = await request(
+      "job-form",
+      row ? { id: row.id, revision: row.revision } : {},
+    );
+    if (seq !== version || editor.open) return;
+    editing = row;
+    jobForm.reset();
+    $("#jobTitle").textContent = row
+      ? "Редактирование вакансии"
+      : "Новая вакансия";
+    for (const [name, list] of Object.entries({
+      format: options.formats,
+      exp: options.experiences,
+      test: options.tests,
+      contract: options.contracts,
+    })) {
+      field(name).replaceChildren(...list.map((v) => new Option(v, v)));
+    }
+    field("test").value = options.tests[1];
+    field("owner").replaceChildren(
+      new Option("Напрямую работодателю", ""),
+      ...options.companies.map(
+        (c) => new Option(c.name + " · HRmeet", c.owner),
+      ),
+    );
+    field("owner").disabled = !!row;
+    const j = options.job;
+    if (
+      options.owner &&
+      !options.companies.some((c) => c.owner === options.owner)
+    )
+      throw Error("Сначала подтвердите компанию");
+    if (j) {
+      const values = {
+        ...j,
+        ...j.passport,
+        min: Math.round(j.min * 1000),
+        max: Math.round(j.max * 1000),
+        part: j.part ? "yes" : "",
+        contact: j.applyTo?.replace(/^mailto:/, "") || "",
+        owner: options.owner || "",
+      };
+      for (const [key, value] of Object.entries(values)) {
+        if (field(key) && value != null) field(key).value = value;
+      }
+    }
+    jobMode();
+    jobStep(false);
+    editor.showModal();
+    (row ? field("title") : field("company")).focus();
+  } catch (error) {
+    $("#info").textContent = error.message;
+  }
+}
+$("#createJob").onclick = () => openJob(null);
+$("#jobCancel").onclick = () => editor.close();
+editor.oncancel = (e) => {
+  if (savingJob) e.preventDefault();
+};
+field("owner").onchange = field("trial").oninput = jobMode;
+$("#jobBack").onclick = () => {
+  jobStep(false);
+  field("title").focus();
+};
+jobForm.onsubmit = async (e) => {
+  e.preventDefault();
+  if (savingJob) return;
+  const data = Object.fromEntries(new FormData(jobForm));
+  data.owner = field("owner").value;
+  data.part = !!data.part;
+  for (const key of [
+    "min",
+    "max",
+    "days",
+    "stages",
+    "trial",
+    "trialPay",
+    "places",
+  ])
+    if (key in data) data[key] = Number(data[key]);
+  data.max ||= data.min;
+  if (!$("#jobFields").hidden) {
+    if (data.min > data.max) {
+      jobError.textContent = "Верхняя граница зарплаты ниже оклада";
+      field("max").focus();
+      return;
+    }
+    const preview = $("#jobPreview");
+    const amount = (n) => n.toLocaleString("ru-RU");
+    preview.replaceChildren(
+      el(
+        "small",
+        data.company || field("owner").selectedOptions[0].textContent,
+      ),
+      el("h2", data.title),
+      el(
+        "strong",
+        amount(data.min) +
+          (data.max === data.min ? "" : " – " + amount(data.max)) +
+          " ₽ на руки",
+      ),
+      el(
+        "p",
+        [
+          data.city,
+          ...(data.format==='Удалённо'?[]:[data.address,data.point].filter(Boolean)),
+          data.format,
+          data.exp,
+          data.part ? "Частичная занятость" : "Полная занятость",
+          data.schedule,
+          data.contract,
+          data.test,
+        ].join(" · "),
+      ),
+      el("h3", "Задачи и условия"),
+      el("p", data.task),
+      el("h3", "Требования"),
+      el("p", data.skills),
+      el("h3", "Отклики"),
+      el(
+        "p",
+        data.contact ||
+          "В кабинет компании · срок ответа в днях — " + data.days,
+      ),
+    );
+    if (data.owner)
+      preview.append(
+        el(
+          "p",
+          [
+            "Этапов — " + data.stages,
+            "Мест — " + data.places,
+            data.reason,
+            "Переработки — " + data.overtime,
+            data.trial
+              ? "Испытание " +
+                data.trial +
+                " мес. · " +
+                amount(data.trialPay) +
+                " ₽"
+              : "Без испытания",
+          ].join(" · "),
+        ),
+      );
+    jobStep(true);
+    preview.focus();
+    return;
+  }
+  savingJob =
+    $("#jobCancel").disabled =
+    $("#jobBack").disabled =
+    $("#jobSubmit").disabled =
+      true;
+  try {
+    const result = await request("save-job", {
+      ...data,
+      id: editing?.id,
+      revision: editing?.revision,
+    });
+    editor.close();
+    if (!editing) {
+      offset = 0;
+      query = "";
+      $("#filter").reset();
+    }
+    await load(result.action + " · №" + (1001 + result.id), true);
+  } catch (error) {
+    jobError.textContent = error.message;
+    jobError.scrollIntoView({ block: "nearest" });
+  } finally {
+    savingJob =
+      $("#jobCancel").disabled =
+      $("#jobBack").disabled =
+      $("#jobSubmit").disabled =
+        false;
+  }
+};
+
+let trafficPeriod = "week";
+function trafficCard({periods,start}) {
+  const card = el("section");
+  card.className = "surface traffic";
+  const head = el("div"), tabs = el("div"), summary = el("div");
+  head.className = summary.className = "chartHead";
+  tabs.className = "visitTabs";
+  head.append(el("h2","Посещения всего сайта"), tabs);
+  const total = el("strong"), detail = el("span"), graph = el("div");
+  graph.className = "visitGraph";
+  summary.append(total, detail);
+  const axis = el("div");
+  axis.className = "chartHead";
+  const format = (time, options) => new Date(time).toLocaleString("ru-RU",{timeZone:"UTC",...options});
+  const day = {day:"numeric",month:"short"};
+  const labels = {day:"24 часа",week:"7 дней",month:"30 дней",year:"12 месяцев"};
+  function draw(key) {
+    trafficPeriod = key;
+    for (const tab of tabs.children) tab.setAttribute("aria-pressed",String(tab.dataset.period===key));
+    const rows = periods[key];
+    const max = Math.max(1,...rows.map(r=>r.visits));
+    const sum = rows.reduce((n,r)=>n+(r.visits??0),0);
+    total.textContent = sum.toLocaleString("ru-RU")+" · "+labels[key];
+    const options = key==="year"?{month:"short",year:"numeric"}:
+      key==="day"?{...day,hour:"2-digit",minute:"2-digit"}:day;
+    graph.replaceChildren();
+    rows.forEach(({time,visits},i)=>{
+      const button = el("button");
+      const caption = format(time,options)+" · "+(visits===null?"нет данных":"визитов "+visits);
+      button.setAttribute("aria-label",caption);
+      const show = () => {
+        detail.textContent = caption;
+        for (const bar of graph.children) bar.classList.toggle("selected",bar===button);
+      };
+      button.onfocus = button.onpointerenter = button.onclick = show;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("height",visits?Math.max(4,100*visits/max)+"%":"3");
+      svg.setAttribute("width","100%");
+      if (!visits) button.className = visits===null?"unknown":"zero";
+      button.append(svg);
+      graph.append(button);
+      if (i===rows.length-1) show();
+    });
+    axis.replaceChildren(el("span",format(rows[0].time,options)),el("span","МСК"),el("span",format(rows.at(-1).time,options)));
+  }
+  for (const [key,title] of Object.entries({day:"День",week:"Неделя",month:"Месяц",year:"Год"})) {
+    const tab = el("button",title);
+    tab.dataset.period = key;
+    tab.onclick = () => draw(key);
+    tabs.append(tab);
+  }
+  draw(trafficPeriod);
+  card.append(head,summary,graph,axis,el("small","Сбор с "+format(start,{...day,year:"numeric"})+". Новый визит после 30 минут без активности. Учитываются и гости."));
+  return card;
 }

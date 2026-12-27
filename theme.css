@@ -85,8 +85,6 @@
   border-color: #ffffff19;
   box-shadow: 0 20px 60px #0008, 0 3px 12px #0003;
 }
-.themeChooser,
-.themeChooser > div,
 .locationHint,
 .locationHint > div,
 .detected > div {
@@ -94,38 +92,50 @@
   align-items: center;
   gap: 8px;
 }
-.themeChooser {
-  justify-content: space-between;
-  padding: 8px 10px;
-  font-size: 14px;
-  font-weight: 650;
+body .dialog[data-active-modal="Настройки"] {
+  width: min(100%, 430px);
 }
-.themeChooser > div {
-  background: var(--control);
-  padding: 4px;
-  gap: 2px;
-  border-radius: 16px;
-}
-body .themeChooser button,
-body .themeCycle {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 34px;
+.appearance {
   padding: 0;
-  border-radius: 12px;
-  color: var(--gray);
+  border: 0;
 }
-body .themeChooser button:hover,
-body .themeCycle:hover {
+.appearance h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.appearance > div {
+  display: grid;
+  gap: 8px;
+}
+body .dialog[data-active-modal="Настройки"] button { transition: none; }
+body .appearance button {
+  width: 100%;
+  min-height: 54px;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
   color: var(--ink);
-  background: var(--canvas);
 }
-body .themeChooser button[aria-pressed="true"] {
-  color: var(--ink);
-  background: var(--canvas);
-  box-shadow: 0 1px 5px #0002;
+body .appearance button:hover { background: var(--control); }
+body .appearance button[aria-pressed="true"] {
+  background: var(--highlight);
+  border-color: color-mix(in srgb, var(--lime) 65%, var(--ink));
 }
+.appearance button svg + svg { margin-left: auto; }
+body .appearance p {
+  color: var(--muted);
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+.officeActions .officeSettings {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.officeActions .officeSettings:hover { background: var(--control); }
 .locationHint {
   justify-content: space-between;
   flex-wrap: wrap;
@@ -232,17 +242,6 @@ body .confirmPlace:hover {
   background: var(--lime);
   color: #141519;
 }
-.bar .account .themeChooser > span {
-  display: inline;
-}
-.bar .account .themeChooser button {
-  justify-content: center;
-  justify-items: center;
-}
-.bar .account .themeChooser button svg {
-  margin: 0;
-  width: 19px;
-}
 .geo .regionList .locate:hover {
   opacity: .78;
 }
@@ -328,7 +327,6 @@ body .confirmPlace:hover {
 [data-theme="dark"] body :is(
   .homeGrid .picks .shortcuts button[aria-pressed="true"],
   .shortcuts button[aria-pressed="true"],
-  .themeChooser button[aria-pressed="true"],
   .threadFilters button[aria-pressed="true"],
   .relatedModes button[aria-pressed="true"],
   .wizLinks button[aria-current],

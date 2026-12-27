@@ -1,3 +1,8 @@
+import {JobTools,Fit} from "./JobTools";
+import {coordinates,km} from "./workplace";
+import {MapPanel,Commute} from "./Commute";
+import { GearIcon } from "@phosphor-icons/react";
+import { normalizeQuery as normalize, jobMatcher } from "./jobSearch";
 import {JobDesign} from "./JobDesign";
 import { ResetPassword } from "./Recovery";
 import { clearChatDrafts } from "./chatDrafts.js";
@@ -425,7 +430,8 @@ function App() {
   const newPath = "#/resume/new";
   const [regionAnchor, anchorRegion] = useState(null);
   const jobPath = (i) => "#/vacancy/" + (1001 + i);
-  const jobIndex = () => jobs.findIndex((x) => jobPath(x.id) === location.hash);
+  const shareJob = id => new URL(online ? "/vacancy/" + (1001 + id) + "/" : jobPath(id), location.href).href;
+  const jobIndex = () => jobs.findIndex((x) => x && jobPath(x.id) === location.hash);
   const newPosition = () =>
     /^#\/employer\/new(?:\/(coffee|sales|design))?$/.exec(location.hash);
   const employerEntry = () =>
@@ -571,12 +577,14 @@ function App() {
       : load(key);
     const candidate = key && !key.startsWith("company:");
     if (candidate && guest) {
-      for (const field of ["saved", "viewed", "queries", "follows", "hidden"]) {
+      for (const field of ["saved", "viewed", "queries", "follows", "hidden", "blockedCompanies"]) {
         nextUser[field] = [
           ...new Set([...(db[field] || []), ...(nextUser[field] || [])]),
         ];
       }
-      nextUser.viewed = nextUser.viewed.slice(0, 15);
+      nextUser.viewed = nextUser.viewed.slice(0, 50);
+      nextUser.viewTimes = {...nextUser.viewTimes,...db.viewTimes};
+      nextUser.searches = [...(nextUser.searches||[]),...(db.searches||[]).filter(s=>!nextUser.searches?.some(v=>v.key===s.key))];
       nextUser.queries = nextUser.queries.slice(0, 4);
       if (db.region) nextUser.region = db.region;
       localStorage.removeItem(guestStore);
@@ -721,6 +729,16 @@ function App() {
     );
   }
   const { saved, profile } = db;
+  const [mapMode,setMapMode]=useState(false);
+  const [origin,setOrigin]=useState(null);
+  useEffect(()=>{setOrigin(null);setMapMode(false)},[account]);
+  const blockedCompanies=db.blockedCompanies||[];
+  const blocked=name=>blockedCompanies.includes(name);
+  function toggleCompany(name){
+    update({blockedCompanies:toggle(blockedCompanies,name)});
+    say(blocked(name)?"Вакансии компании снова видны":"Компания добавлена в чёрный список");
+  }
+  const blockLabel=name=>blocked(name)?"Убрать из чёрного списка":"В чёрный список";
   const hidden = db.hidden.filter((i) => jobs[i]);
   const [threads, setThreads] = useState(readThreads);
   const [review, reviewing] = useState(null);
@@ -911,16 +929,17 @@ function App() {
     if (account)
       localStorage.setItem("user" + storeKey(account), JSON.stringify(db));
     else {
-      const { region, saved, viewed, queries, follows, hidden, compact } = db;
+      const { region, saved, viewed, viewTimes, searches, queries, follows, hidden, blockedCompanies, compact } = db;
       localStorage.setItem(
         guestStore,
         JSON.stringify({
           region,
           saved,
-          viewed,
+          viewed, viewTimes, searches,
           queries,
           follows,
           hidden,
+          blockedCompanies,
           compact,
         }),
       );
@@ -957,7 +976,8 @@ function App() {
     const target = continueJob;
     resumeJob(null);
     if (apps.some((a) => a.id === target)) return nav(1, target);
-    if (closed.includes(target)) return say("Набор уже закрыт");
+    if (!jobs[target] || closed.includes(target)) return say("Набор уже закрыт");
+    if (jobs[target].funnel?.pause) return say("Приём откликов приостановлен");
     if (cvs.length) return open("Отклик на вакансию", target);
     const visitorCv = readDraft("hrmeet-guest-cv");
     editCv(
@@ -1132,7 +1152,7 @@ function App() {
         queries: [
           value,
           ...(db.queries || []).filter(
-            (t) => t.toLowerCase() !== value.toLowerCase(),
+            (t) => normalize(t) !== normalize(value),
           ),
         ].slice(0, 4),
       });
@@ -1149,11 +1169,12 @@ function App() {
   useEffect(() => {
     if (page !== 8) return;
     const i = jobIndex();
-    if (i >= 0)
-      set((old) => ({
-        ...old,
-        viewed: [i, ...(old.viewed || []).filter((v) => v !== i)].slice(0, 15),
-      }));
+    if (i >= 0 && !employer && !closed.includes(i))
+      set(old=>{
+        const viewed=[i,...(old.viewed||[]).filter(v=>v!==i)].slice(0,50);
+        const times={...old.viewTimes,[i]:Date.now()};
+        return {...old,viewed,viewTimes:Object.fromEntries(viewed.filter(v=>times[v]).map(v=>[v,times[v]]))};
+      });
   }, [page, account, location.hash]);
   function showJob(i) {
     remember();
@@ -1309,7 +1330,7 @@ function App() {
     });
   }
   const has = (arr, v) => !arr.length || arr.includes(v);
-  const normalize = (value) => value.toLowerCase().replaceAll("ё", "е").trim();
+
   const term = normalize(f.q);
   const unique = new Map();
   function vacancyKey(x) {
@@ -1333,7 +1354,7 @@ function App() {
       .replace(/\s+/g, " ");
   }
   for (const x of jobs) {
-    if (closed.includes(x.id)) continue;
+    if (!x || closed.includes(x.id)) continue;
     const key = vacancyKey(x);
     const previous = unique.get(key);
     const publicationOrder =
@@ -1360,33 +1381,12 @@ function App() {
   const hint = !db.region && (
     <LocationHint guess={guess} choose={chooseRegion} pick={pickRegion} />
   );
-  const results =
-    page === 2
-      ? jobs.filter((x) => saved.includes(x.id))
-      : [...unique.values()].filter(
-          (x) =>
-            !hidden.includes(x.id) &&
+  function predicate(f,region){
+    const matchesQuery=jobMatcher(f.q);
+    return (x) =>
+            !blocked(x.company) && !hidden.includes(x.id) &&
             (!online || !!x.passport?.reserve === f.pool) &&
-            term
-              .split(/\s+/)
-              .every((word) =>
-                [
-                  x.title,
-                  x.company,
-                  x.skills,
-                  x.contract,
-                  x.test,
-                  x.city,
-                  x.format,
-                  x.title.startsWith("Стажёр") ? "стажировка стажировки" : "",
-                  x.exp,
-                  x.part ? "подработка" : "",
-                ]
-                  .join(" ")
-                  .toLowerCase()
-                  .replaceAll("ё", "е")
-                  .includes(word),
-              ) &&
+            matchesQuery(x) &&
             inRegion(x.city, region) &&
             x.min * 1000 >= Number(f.salary) &&
             has(f.format, x.format) &&
@@ -1395,13 +1395,20 @@ function App() {
             has(f.exp, x.exp) &&
             has(f.type, x.part ? "Частичная" : "Полная") &&
             (!f.fast || isFast(x)) &&
-            matchesReputation(x.company, db.ratings?.[x.company], f.minRating, f.minCourtesy),
-        );
+            matchesReputation(x.company, db.ratings?.[x.company], f.minRating, f.minCourtesy);
+  }
+  const available=[...unique.values()];
+  const results=page===2?jobs.filter(x=>saved.includes(x.id)):available.filter(predicate(f,region));
+
+  function distanceTo(x){
+    const point=coordinates(x.point);
+    return point&&origin?km(origin,point):Infinity;
+  }
   results.sort(
     (a, b) =>
       Number(!!a.funnel?.pause) - Number(!!b.funnel?.pause) ||
       Number(!!a.passport?.reserve) - Number(!!b.passport?.reserve) ||
-      (sort === "Сначала новые"
+      (sort === "Ближе ко мне" && origin ? (distanceTo(a)-distanceTo(b)||a.age-b.age) : sort === "Сначала новые"
         ? a.age - b.age
         : sort === "По зарплате"
           ? b.min - a.min
@@ -1436,7 +1443,7 @@ function App() {
     .filter(
       (x) =>
         inRegion(x.city, region) &&
-        !hidden.includes(x.id) &&
+        !blocked(x.company) && !hidden.includes(x.id) &&
         !closed.includes(x.id) &&
         !x.funnel?.pause &&
         !x.passport?.reserve &&
@@ -1454,7 +1461,7 @@ function App() {
       (x) =>
         x &&
         !closed.includes(x.id) &&
-        !hidden.includes(x.id) &&
+        !blocked(x.company) && !hidden.includes(x.id) &&
         (guest || inRegion(x.city, region)),
     );
   const selectedFilters = [
@@ -1469,6 +1476,35 @@ function App() {
     ...(f.pool ? [["pool", "Кадровый резерв"]] : []),
     ...(f.fast ? [["fast", "Первый ответ за 24 ч"]] : []),
   ];
+  const allViewed=(db.viewed||[]).map(id=>jobs[id]).filter(x=>x&&!closed.includes(x.id)&&!blocked(x.company)&&!hidden.includes(x.id));
+  const snapshot={...f,q:query.trim()};
+  const searchKey=JSON.stringify([snapshot,region]);
+  const savedSearches=db.searches||[];
+  const cursorNow={cursor:jobs.reduce((max,j)=>Math.max(max,j?.id??-1),-1)};
+  const subscriptions=savedSearches.map(item=>{
+    const test=predicate(item.filters,item.region);
+    const news=item.subscribed?available.filter(j=>j.id>item.cursor&&!item.readIds?.includes(j.id)&&!j.funnel?.pause&&test(j)).reverse():[];
+    return {item,news};
+  });
+  const searchNews=[...new Map(subscriptions.flatMap(s=>s.news.map(j=>[j.id,j]))).values()];
+  function saveSearch(){
+    if(savedSearches.length>=30)return say("Можно сохранить до 30 поисков");
+    change({q:snapshot.q});
+    update({searches:[{id:crypto.randomUUID(),key:searchKey,filters:snapshot,labels:selectedFilters.map(([k,v])=>k==="type"?v+" занятость":v),region,subscribed:false,...cursorNow},...savedSearches]});
+    say("Поиск сохранён");
+  }
+  function restoreSearch(s){
+    update({region:s.region});
+    filter(s.filters);type(s.filters.q);nav(0);
+  }
+  function readSearchNews(id){
+    return savedSearches.map(s=>{
+      if(!s.subscribed)return s;
+      if(id==null)return {...s,...cursorNow,readIds:[]};
+      if(!subscriptions.some(group=>group.item===s&&group.news.some(j=>j.id===id)))return s;
+      return {...s,readIds:[...new Set([...(s.readIds||[]),id])]};
+    });
+  }
   const clearFilters = () => filter({ ...blank, q: f.q });
   const filters = (compact = false) => (
     <React.Fragment key={compact ? "filter-dialog" : "filter-aside"}>
@@ -1573,6 +1609,14 @@ function App() {
     </React.Fragment>
   );
   function action(x) {
+    if (x.applyTo && !closed.includes(x.id)) {
+      const mail = x.applyTo.startsWith("mailto:");
+      return <a className="lime directApply" href={x.applyTo}
+        target={mail ? undefined : "_blank"} rel="noopener noreferrer"
+        onClick={e => e.stopPropagation()}>
+        {mail ? "Написать на почту" : "На сайт работодателя ↗"}
+      </a>;
+    }
     const applied = apps.find((a) => a.id === x.id);
     return (
       <button
@@ -1804,7 +1848,7 @@ function App() {
                 onClick={async () => {
                   try {
                     await navigator.clipboard.writeText(
-                      new URL(jobPath(x.id), location.href).href,
+                      shareJob(x.id),
                     );
                     say("Ссылка скопирована");
                   } catch {
@@ -1833,6 +1877,7 @@ function App() {
                 <EyeOff size={18} />
                 {hidden.includes(x.id) ? "Вернуть в поиск" : "Скрыть из поиска"}
               </button>
+              <button onClick={()=>toggleCompany(x.company)}><EyeOff size={18}/>{blockLabel(x.company)}</button>
             </ActionMenu>
           </div>
         </div>
@@ -1841,6 +1886,8 @@ function App() {
         )}
         {page === 6 && <h3>{titleLink(x)}</h3>}
         {info(x)}
+        {!employer&&page!==6&&<Fit job={x} cvs={cvs}/>}
+        <Commute job={x} origin={origin}/>
         {page === 6 && <p className="jobBrief">{x.task}</p>}
         <div className="row bottom">
           <div className="stats">
@@ -2022,7 +2069,9 @@ function App() {
                 />
               </button>
               <div className="officeActions">
-                <Theme compact />
+                <button className="officeSettings" aria-label="Настройки" title="Настройки" onClick={() => show("Настройки")}>
+                  <GearIcon size={22} />
+                </button>
                 <button
                   className="soft"
                   onClick={() => show("Вход и регистрация")}
@@ -2127,7 +2176,7 @@ function App() {
                     show("Резюме", origin);
                   }}
                   create={createCv}
-                  db={{ ...db, apps }}
+                  db={{ ...db, apps }} searchNews={searchNews} readSearchNews={readSearchNews} openJob={showJob}
                   account={account}
                   nav={nav}
                   show={show}
@@ -2182,7 +2231,7 @@ function App() {
         )}
         {page === 12 && (
           <Directory
-            items={jobs.filter((x) => !closed.includes(x.id))}
+            items={jobs.filter((x) => !blocked(x.company) && !closed.includes(x.id))}
             link={companyLink}
             Logo={Logo}
           />
@@ -2208,7 +2257,7 @@ function App() {
             forget={() => update({ queries: [] })}
             opportunities={[...unique.values()].filter(
               (x) =>
-                !hidden.includes(x.id) &&
+                !blocked(x.company) && !hidden.includes(x.id) &&
                 !closed.includes(x.id) &&
                 inRegion(x.city, region),
             )}
@@ -2291,7 +2340,7 @@ function App() {
                     items={jobs.filter(
                       (x) =>
                         !closed.includes(x.id) &&
-                        !hidden.includes(x.id) &&
+                        !blocked(x.company) && !hidden.includes(x.id) &&
                         inRegion(x.city, region),
                     )}
                   />
@@ -2304,7 +2353,7 @@ function App() {
                 items={recentlyViewed}
                 Logo={Logo}
                 open={showJob}
-                clear={() => update({ viewed: [] })}
+                clear={() => update({ viewed: [],viewTimes:{} })}
               />
             )}
             {!!recommended.length && (
@@ -2315,7 +2364,7 @@ function App() {
                 items={[...unique.values()].filter(
                   (x) =>
                     !closed.includes(x.id) &&
-                    !hidden.includes(x.id) &&
+                    !blocked(x.company) && !hidden.includes(x.id) &&
                     inRegion(x.city, region),
                 )}
                 open={(salary) => {
@@ -2363,7 +2412,7 @@ function App() {
                       aria-label="Скопировать ссылку"
                       onClick={async () => {
                         try {
-                          await navigator.clipboard.writeText(location.href);
+                          await navigator.clipboard.writeText(shareJob(vacancy.id));
                           say("Ссылка скопирована");
                         } catch {
                           open("Ссылка на вакансию", vacancy.id);
@@ -2374,6 +2423,7 @@ function App() {
                     </button>
                   </div>
                   <h1>{vacancy.title}</h1>
+                  {!employer&&<Fit key={vacancy.id} job={vacancy} cvs={cvs} full/>}
                   <div className="vacancySalary">
                     <strong>
                       {money(vacancy.min)}
@@ -2413,6 +2463,8 @@ function App() {
                       {vacancy.part ? "Частичная занятость" : "Полная занятость"}
                     </span>
                   </div>
+                  <Commute job={vacancy} origin={origin}/>
+                  {vacancy.applyTo && <p>{vacancy.schedule}</p>}
                   {!vacancy.passport && (
                     <div className="jobConditions">
                       {vacancy.contract} · {taskTerms(vacancy)}
@@ -2461,10 +2513,17 @@ function App() {
                   </div>
                   <div className="jobTrust">
                     <h2>О работодателе</h2>
+                    {!employer&&<button className="blockCompany" onClick={()=>toggleCompany(vacancy.company)}><EyeOff size={17}/>{blockLabel(vacancy.company)}</button>}
                     {reputation(vacancy, true)}
-                    <div className="replyInfo">
+                    {vacancy.applyTo ? (
+                      <div className="directInfo">
+                        <strong>Отклик напрямую</strong>
+                        <p>{vacancy.applyTo.startsWith("mailto:") ? vacancy.applyTo.slice(7) : new URL(vacancy.applyTo).hostname}</p>
+                        <small>HRmeet не отправляет резюме автоматически. Такой отклик не появится в кабинете.</small>
+                      </div>
+                    ) : <div className="replyInfo">
                       <ReplyMetrics job={vacancy} open={open} />
-                    </div>
+                    </div>}
                   </div>
                 </div>
                 <div className="vacancyBody">
@@ -2504,7 +2563,7 @@ function App() {
                 pool={[...unique.values()].filter(
                   (x) =>
                     vacancyKey(x) !== vacancyKey(vacancy) &&
-                    !hidden.includes(x.id) &&
+                    !blocked(x.company) && !hidden.includes(x.id) &&
                     !closed.includes(x.id) &&
                     !apps.some((a) => a.id === x.id) &&
                     (x.city === vacancy.city ||
@@ -2653,6 +2712,7 @@ function App() {
             </button>
           </form>
         )}
+        {(page===0||page===2)&&!employer&&<JobTools db={db} update={update} openJob={showJob} searches={subscriptions} save={saveSearch} restore={restoreSearch} history={allViewed} guest={guest} current={savedSearches.some(s=>s.key===searchKey)} allowSave={page===0} cursorNow={cursorNow}/>}
         {page === 0 && hint}
         {page === 0 && (
           <Strip label="Быстрые фильтры" className="searchOptions">
@@ -2723,6 +2783,10 @@ function App() {
           <div className={page === 0 ? "grid" : "single"}>
             {page === 0 && <aside>{filters()}</aside>}
             <div>
+              {page===0&&<div className="viewTools">
+                <div>{["Список","На карте"].map((v,i)=><button key={v} aria-pressed={mapMode===!!i} onClick={()=>setMapMode(!!i)}>{i===1&&<MapPin size={17}/>}{v}</button>)}</div>
+                <button onClick={()=>show("Чёрный список")}>Чёрный список{blockedCompanies.length?" · "+blockedCompanies.length:""}</button>
+              </div>}
               <div className="row result">
                 <h2>
                   {page === 2 ? "Сохранённые" : "Вакансии"}{" "}
@@ -2747,11 +2811,12 @@ function App() {
                     "Сначала новые",
                     "По зарплате",
                     "По скорости ответа",
+                    ...(origin?["Ближе ко мне"]:[]),
                   ]}
                   onChange={order}
                 />
               </div>
-              {results.map(card)}
+              {page===0&&mapMode&&results.length>0?<React.Suspense fallback="Загружаем карту…"><MapPanel items={results} region={region} origin={origin} onOrigin={p=>{setOrigin(p);if(!p&&sort==="Ближе ко мне")order("По релевантности")}} open={showJob}/></React.Suspense>:results.map(card)}
               {!results.length &&
                 (page === 0 ? (
                   <SearchEmpty
@@ -2759,7 +2824,7 @@ function App() {
                     filtered={selectedFilters.length > 0}
                     hasJobs={jobs.some((x) => !closed.includes(x.id))}
                     clear={clearFilters}
-                    clearText={reset}
+                    clearText={() => { type(""); change({ q: "" }); }}
                     create={createCv}
                     pick={pickRegion}
                     showHidden={
@@ -2847,6 +2912,7 @@ function App() {
           <React.Suspense fallback={<p role="status">Загружаем кабинет…</p>}>
             <CompanyOffice
               key={account}
+              openSettings={() => show("Настройки")}
               switchRole={() => show("Вход и регистрация")}
               logout={() => login("")}
               db={db}
@@ -3106,14 +3172,10 @@ function App() {
             {!employer && <>
             <a href="/rabota/">Работа в России</a>
             <button onClick={() => nav(10)}>Помощь</button>
+            {online && guest && <><a href="/jobs/">Подборки вакансий</a><a href="/companies/">Компании</a><a href="/resume/">Как составить резюме</a></>}
             <a href="/rabotodatelyam/">Работодателям</a>
-            {guest ? (
-              <Theme />
-            ) : online ? (
-              <Theme />
-            ) : (
-              <button onClick={() => nav(5)}>Агентству</button>
-          )}
+            {guest && <button onClick={() => show("Настройки")}>Настройки</button>}
+            {!guest && !online && <button onClick={() => nav(5)}>Агентству</button>}
             </>}
             <div className="legalFooter"><LegalLinks/><Details/></div>
           </footer>
@@ -3170,6 +3232,7 @@ function App() {
             </div>
 
             {modal !== "Фильтры" && <div id="modal-notice-slot" />}
+            {modal === "Настройки" && <Theme />}
             {modal === reputationTitle && (
               <ReputationDialog
                 company={j.company}
@@ -3199,6 +3262,10 @@ function App() {
                 ? <p>Копия резюме удалена. История отклика сохранена.</p>
                 : <Preview p={app.cv} />
             )}
+            {modal==="Чёрный список"&&<>
+              <p>Вакансии этих компаний скрыты в поиске, на карте и в рекомендациях. Избранное и переписка сохраняются.</p>
+              {blockedCompanies.length===0?<p>Здесь пока нет компаний.</p>:blockedCompanies.map(name=><div className="blockedRow" key={name}><strong>{name}</strong><button className="soft" onClick={()=>toggleCompany(name)}>Вернуть</button></div>)}
+            </>}
             {modal === "Скрытые вакансии" && (
               <>
                 {!hidden.length && <p>Скрытых вакансий нет.</p>}
@@ -3343,7 +3410,7 @@ function App() {
                 className="copyInput"
                 aria-label="Ссылка на вакансию"
                 readOnly
-                value={new URL(jobPath(id), location.href).href}
+                value={shareJob(id)}
                 onFocus={(e) => e.target.select()}
               />
             )}

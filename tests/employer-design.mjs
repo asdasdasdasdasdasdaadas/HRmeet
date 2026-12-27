@@ -66,11 +66,18 @@ try {
       await e.screenshot({ path: "/tmp/hr-" + name + ".png" });
   };
   await e.locator(".deskStart").waitFor();
+  await e.setViewportSize({width:1280,height:650});
+  assert(await e.locator(".hrOrg").evaluate(el=>el.scrollHeight<=el.clientHeight+1));
   await shot("start");
   await e.locator(".deskCheck button").click();
   await e.fill("[name=inn]", "9999999998");
   await e.selectOption(".proofPanel select", { index: 1 });
   await e.fill("[name=reference]", "Тестовый документ");
+  await e.fill("[name=inn]", "9999999990");
+  await e.click(".proofPanel button");
+  await e.locator("[name=inn][aria-invalid=true]").waitFor();
+  await e.fill("[name=inn]", "9999999998");
+  assert.equal(await e.inputValue("[name=reference]"), "Тестовый документ");
   await shot("verify");
   await e.click(".proofPanel button");
   await e
@@ -85,7 +92,16 @@ try {
 
   await e.fill("[name=title]", "Дизайнер");
   await e.fill("[name=location]", "Москва");
+  await e.selectOption("[name=format]","Гибрид");
+  await e.getByText("Указать на карте",{exact:true}).click();
+  await e.locator(".mapSurface").click({position:{x:140,y:115}});
+  const point=await e.inputValue("[name=point]");
+  assert(point.includes(","));
   await e.fill("[name=skills]", "Figma");
+  assert(await e.isDisabled("[name=trialPay]"));
+  await e.fill("[name=trial]", "2");
+  assert(await e.isEnabled("[name=trialPay]"));
+  await e.fill("[name=trial]", "0");
   await e.fill("[name=schedule]", "Пн–пт 10–19");
   await e.selectOption("[name=overtime]", { index: 1 });
   await e.check("[name=active]");
@@ -102,6 +118,9 @@ try {
     ".blockEdit textarea",
     "Гибкий график\nБюджет на обучение\nМедстраховка",
   );
+  await e.locator(".blockEdit").getByText("Удалить", { exact: true }).click();
+  await e.locator(".restoreDesign button").click();
+  assert.equal(await e.inputValue(".blockEdit input"), "В команде");
   await e.click("[value=draft]");
   await e
     .getByRole("button", { name: "Продолжить", exact: true })
@@ -126,6 +145,7 @@ try {
   await e.click("[value=publish]");
   await e.waitForSelector(".jobListing");
   const j = (await state(e)).listings.at(-1);
+  assert.equal(j.point,point);
   assert(j.branding.image.startsWith("/vacancy-cover/"));
   const guest = await b.newPage();
   guest.setDefaultTimeout(5000);
